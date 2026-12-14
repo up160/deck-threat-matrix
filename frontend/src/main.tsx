@@ -13,7 +13,11 @@ import { LibraryTools } from "./LibraryTools";
 import { comparisonDecks } from "./services/comparisons";
 import { ProfileEditor } from "./ProfileEditor";
 import type { OpponentProfile } from "./profiles";
-import { forgetDeletedDeck, hasUnsavedEdits } from "./deckPanels";
+import {
+  forgetDeletedDeck,
+  hasUnsavedEdits,
+  unsavedPanelsWarning,
+} from "./deckPanels";
 
 const blank = (): Deck => ({
   name: "",
@@ -843,6 +847,7 @@ function App() {
         <LibraryTools
           busy={!!busy}
           onError={setError}
+          unsavedWarning={unsavedPanelsWarning(opponent, mine, library)}
           onChanged={async () => {
             setLibrary(await api<Deck[]>("/decks"));
             await loadProfiles();

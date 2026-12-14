@@ -6,10 +6,13 @@ export function LibraryTools({
   busy,
   onError,
   onChanged,
+  unsavedWarning,
 }: {
   busy: boolean;
   onError: (s: string) => void;
   onChanged: () => Promise<void>;
+  /** Set when either deck panel holds unsaved work an import would clear. */
+  unsavedWarning: string | null;
 }) {
   const [state, setState] = useState<LibraryState | null>(null),
     [persistent, setPersistent] = useState("Checking…"),
@@ -83,6 +86,8 @@ export function LibraryTools({
   }
   async function restore() {
     if (!preview) return;
+    if (unsavedWarning && !window.confirm(unsavedWarning + " Replace anyway?"))
+      return;
     try {
       setWorking(true);
       await store.replace(preview.decks, preview.profiles);
@@ -177,6 +182,11 @@ export function LibraryTools({
             libraries or import card cache. Export your current library first if
             you want to keep it.
           </p>
+          {unsavedWarning && (
+            <p>
+              <strong>{unsavedWarning}</strong>
+            </p>
+          )}
           <p>
             {preview.profiles
               ? "Your opponent profiles on this device are replaced too."
