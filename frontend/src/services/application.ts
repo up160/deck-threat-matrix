@@ -1,6 +1,5 @@
 import { BrowserStore } from "./storage";
 import { validateDeck } from "./backup";
-import { profiles } from "../analysis/matchup";
 import { parseDraft } from "../draft";
 import { builtInProfiles, upsertProfile, validateProfile } from "../profiles";
 const store = new BrowserStore();
@@ -49,8 +48,7 @@ export async function api<T>(
 ): Promise<T> {
   const verb = method || (body ? "POST" : "GET");
   let result: unknown;
-  if (path === "/config") result = profiles;
-  else if (path === "/profiles" && verb === "GET")
+  if (path === "/profiles" && verb === "GET")
     result = { built_in: builtInProfiles(), user: await store.profiles() };
   else if (path === "/profiles" && verb === "PUT") {
     const { profile, replacing } = (body ?? {}) as {
