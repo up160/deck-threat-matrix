@@ -8,6 +8,7 @@ import { api } from "./services/application";
 import { MatchupOverview } from "./MatchupOverview";
 import { swapDecks } from "./swapDecks";
 import { tabKeyTarget } from "./tabKeys";
+import { Notices } from "./Notices";
 import { LibraryTools } from "./LibraryTools";
 import { comparisonDecks } from "./services/comparisons";
 import { ProfileEditor } from "./ProfileEditor";
@@ -831,6 +832,14 @@ function App() {
         </div>
       </header>
       <main>
+        <Notices
+          error={error}
+          message={message}
+          onDismiss={() => {
+            setError("");
+            setMessage("");
+          }}
+        />
         <LibraryTools
           busy={!!busy}
           onError={setError}
@@ -1002,16 +1011,6 @@ function App() {
             {busy} Resolving card names, checking roles and collecting evidence.
             Please keep this window open. Analysis runs on this device.
           </p>
-        )}
-        {error && (
-          <div className="error" role="alert">
-            {error}
-          </div>
-        )}
-        {message && (
-          <div className="notice" role="status">
-            {message}
-          </div>
         )}
         {dirty && (report || bulk.length > 0) && (
           <div className="notice">
