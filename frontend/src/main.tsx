@@ -5,6 +5,7 @@ import "./style.css";
 import { api } from "./services/application";
 import { MatchupOverview } from "./MatchupOverview";
 import { LibraryTools } from "./LibraryTools";
+import { forgetDeletedDeck } from "./deckPanels";
 
 const blank = (): Deck => ({
   name: "",
@@ -690,8 +691,14 @@ function App() {
     try {
       await api("/decks/" + deck.id, undefined, "DELETE");
       setLibrary(await api<Deck[]>("/decks"));
-      if (deck === opponent) setOpponent(blank());
-      else setMine(blank());
+      // The other panel may hold the same saved deck; keep its list as unsaved.
+      if (deck === opponent) {
+        setOpponent(blank());
+        setMine(forgetDeletedDeck(mine, deck.id!));
+      } else {
+        setMine(blank());
+        setOpponent(forgetDeletedDeck(opponent, deck.id!));
+      }
       setMessage("Saved deck deleted.");
     } catch (e) {
       setError(String(e));
