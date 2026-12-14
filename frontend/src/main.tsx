@@ -3,10 +3,13 @@ import { createRoot } from "react-dom/client";
 import { listSummary } from "./listSummary";
 import type { Deck, Report, Analysis, Row } from "./types";
 import "./style.css";
+import { draftHasContent, reconcileDraft, type Draft } from "./draft";
 import { api } from "./services/application";
 import { MatchupOverview } from "./MatchupOverview";
+import { swapDecks } from "./swapDecks";
 import { tabKeyTarget } from "./tabKeys";
 import { LibraryTools } from "./LibraryTools";
+import { comparisonDecks } from "./services/comparisons";
 import { forgetDeletedDeck, hasUnsavedEdits } from "./deckPanels";
 
 const blank = (): Deck => ({
@@ -664,6 +667,7 @@ function App() {
   const [error, setError] = useState("");
   const [message, setMessage] = useState("");
   const [dirty, setDirty] = useState(false);
+  const [draftReady, setDraftReady] = useState(false);
   useEffect(() => {
     void api<Deck[]>("/decks")
       .then(setLibrary)
@@ -672,6 +676,37 @@ function App() {
       .then((c) => setProfiles(Object.keys(c.opponents)))
       .catch((e) => setError(String(e)));
   }, []);
+  // Bring back unsaved inputs after a reload (Safari often reloads background tabs).
+  useEffect(() => {
+    let cancelled = false;
+    void Promise.all([api<Draft | null>("/draft"), api<Deck[]>("/decks")])
+      .then(([stored, decks]) => {
+        if (cancelled || !stored) return;
+        const draft = reconcileDraft(stored, decks);
+        setOpponent(draft.opponent);
+        setMine(draft.mine);
+        setEnvironment(draft.environment);
+        setProfile(draft.profile);
+        if (draftHasContent(draft))
+          setMessage("Restored your unsaved inputs from this device.");
+      })
+      .catch(() => undefined) // The draft is best effort; the library is unaffected.
+      .finally(() => {
+        if (!cancelled) setDraftReady(true);
+      });
+    return () => {
+      cancelled = true;
+    };
+  }, []);
+  useEffect(() => {
+    if (!draftReady) return;
+    const timer = setTimeout(() => {
+      void api("/draft", { opponent, mine, environment, profile }, "PUT").catch(
+        () => undefined,
+      );
+    }, 400);
+    return () => clearTimeout(timer);
+  }, [draftReady, opponent, mine, environment, profile]);
   const alterOpponent = (d: Deck) => {
     setOpponent(d);
     setDirty(true);
@@ -841,6 +876,20 @@ function App() {
               busy={!!busy}
               onError={setError}
             />
+            <button
+              type="button"
+              className="secondary swap-decks"
+              aria-label="Swap opponent and my deck"
+              title="Swap opponent and my deck"
+              onClick={() => {
+                const next = swapDecks(opponent, mine);
+                setOpponent(next.opponent);
+                setMine(next.mine);
+                setDirty(true);
+              }}
+            >
+              <span aria-hidden="true">⇄</span> Swap
+            </button>
             <DeckPanel
               side="My"
               deck={mine}
@@ -869,7 +918,7 @@ function App() {
             >
               Analyse against all my decks{" "}
               <span className="count">
-                {library.filter((d) => d.include_in_comparisons).length}
+                {comparisonDecks(library, opponent.id).length}
               </span>
             </button>
           </div>
