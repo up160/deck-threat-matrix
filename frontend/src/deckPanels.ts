@@ -29,3 +29,19 @@ export function hasUnsavedEdits(panel: Deck, library: Deck[]): boolean {
   if (!saved) return true;
   return savedFields.some((field) => panel[field] !== saved[field]);
 }
+/**
+ * Warning for actions that blank both panels (a library import), naming the
+ * panels that hold unsaved work; null when nothing would be lost.
+ */
+export function unsavedPanelsWarning(
+  opponent: Deck,
+  mine: Deck,
+  library: Deck[],
+): string | null {
+  const panels = [
+    hasUnsavedEdits(opponent, library) ? "opponent" : "",
+    hasUnsavedEdits(mine, library) ? "my deck" : "",
+  ].filter(Boolean);
+  if (!panels.length) return null;
+  return `Replacing the library clears both deck panels. The ${panels.join(" and ")} panel${panels.length > 1 ? "s hold" : " holds"} unsaved inputs that will be lost; save them first if you want to keep them.`;
+}

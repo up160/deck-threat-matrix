@@ -1,5 +1,9 @@
 import { it, expect } from "vitest";
-import { forgetDeletedDeck, hasUnsavedEdits } from "../src/deckPanels";
+import {
+  forgetDeletedDeck,
+  hasUnsavedEdits,
+  unsavedPanelsWarning,
+} from "../src/deckPanels";
 import type { Deck } from "../src/types";
 const saved: Deck = {
   id: 3,
@@ -69,4 +73,13 @@ it("compares a saved panel with its library copy", () => {
 });
 it("treats a saved panel whose deck has gone from the library as unsaved work", () => {
   expect(hasUnsavedEdits({ ...saved }, [])).toBe(true);
+});
+it("warns before an import clears panels holding unsaved work, and only then", () => {
+  expect(unsavedPanelsWarning(blankPanel, { ...saved }, [saved])).toBeNull();
+  expect(
+    unsavedPanelsWarning({ ...blankPanel, text: "1 Sol Ring" }, saved, [saved]),
+  ).toMatch(/The opponent panel holds unsaved inputs/);
+  expect(
+    unsavedPanelsWarning({ ...blankPanel, text: "1 Sol Ring" }, saved, []),
+  ).toMatch(/The opponent and my deck panels hold unsaved inputs/);
 });
