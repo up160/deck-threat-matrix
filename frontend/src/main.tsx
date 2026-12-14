@@ -7,7 +7,7 @@ import { api } from "./services/application";
 import { MatchupOverview } from "./MatchupOverview";
 import { tabKeyTarget } from "./tabKeys";
 import { LibraryTools } from "./LibraryTools";
-import { forgetDeletedDeck } from "./deckPanels";
+import { forgetDeletedDeck, hasUnsavedEdits } from "./deckPanels";
 
 const blank = (): Deck => ({
   name: "",
@@ -85,6 +85,16 @@ function DeckPanel({
           disabled={busy}
           onChange={(e) => {
             const found = library.find((d) => d.id === Number(e.target.value));
+            if (
+              hasUnsavedEdits(deck, library) &&
+              !window.confirm(
+                (found
+                  ? `Load “${found.name}” into this panel?`
+                  : "Clear this panel for a new deck?") +
+                  " Unsaved changes here will be lost.",
+              )
+            )
+              return;
             setDeck(found ? { ...found } : blank());
           }}
         >
