@@ -77,8 +77,14 @@ it("honours rate limit cooldown without retry storms", async () => {
   expect(fetcher).toHaveBeenCalledTimes(1);
 });
 
-it('uses positive cached data without any network while offline',async()=>{
- const store=cache();await store.cache(fixture.cards[0].name,fixture.cards[0] as CardData);
- const fetcher=vi.fn().mockRejectedValue(new Error('offline'));const client=new ScryfallClient(store,fetcher);
- await client.prefetch([fixture.cards[0].name]);expect((await client.resolve(fixture.cards[0].name))[0]?.name).toBe(fixture.cards[0].name);expect(fetcher).not.toHaveBeenCalled();
+it("uses positive cached data without any network while offline", async () => {
+  const store = cache();
+  await store.cache(fixture.cards[0].name, fixture.cards[0] as CardData);
+  const fetcher = vi.fn().mockRejectedValue(new Error("offline"));
+  const client = new ScryfallClient(store, fetcher);
+  await client.prefetch([fixture.cards[0].name]);
+  expect((await client.resolve(fixture.cards[0].name))[0]?.name).toBe(
+    fixture.cards[0].name,
+  );
+  expect(fetcher).not.toHaveBeenCalled();
 });
