@@ -213,12 +213,16 @@ export function compare(
   opponent: DeckAnalysis,
   mine: DeckAnalysis,
   profile: string,
+  profileWeights?: Record<string, number>,
 ): Matchup {
   const config = scoring.matchup;
+  // A user profile (ADR 0004) supplies its own weights; otherwise use the built-in.
   const weights =
-    (profiles.opponents as Record<string, { weights: Record<string, number> }>)[
-      profile
-    ]?.weights || {};
+    profileWeights ??
+    ((
+      profiles.opponents as Record<string, { weights: Record<string, number> }>
+    )[profile]?.weights ||
+      {});
   const rows: Matchup["rows"] = [];
   for (const [axis, categories] of Object.entries(axes)) {
     const threat = Math.max(...categories.map((c) => opponent.scores[c].score));
@@ -242,7 +246,11 @@ export function compare(
           : coverage >= 0.4 * threat
             ? "Weak"
             : "Critical";
-    const multiplier = Math.min(config.profile_max, weights[axis] ?? 1);
+    // Profiles may only raise an evidenced threat's weight, up to the cap.
+    const multiplier = Math.min(
+      config.profile_max,
+      Math.max(1, weights[axis] ?? 1),
+    );
     rows.push({
       axis,
       threat,

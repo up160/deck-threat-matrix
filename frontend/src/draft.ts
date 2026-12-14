@@ -1,5 +1,4 @@
 import type { Deck } from "./types";
-import { profiles } from "./analysis/matchup";
 import { forgetDeletedDeck } from "./deckPanels";
 /** Unsaved panel inputs kept on this device so a reload does not lose them. */
 export type Draft = {
@@ -53,8 +52,9 @@ export function parseDraft(value: unknown): Draft | null {
     mine = panel(value.mine);
   if (!opponent || !mine) return null;
   const environment = value.environment === "B3" ? "B3" : "B2";
+  // Built-in or user profile name; the app drops it if that profile has gone.
   const profile =
-    typeof value.profile === "string" && value.profile in profiles.opponents
+    typeof value.profile === "string" && value.profile.length <= 60
       ? value.profile
       : "";
   return { opponent, mine, environment, profile };

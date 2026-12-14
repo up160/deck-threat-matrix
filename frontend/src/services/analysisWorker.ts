@@ -6,29 +6,53 @@ import { recommend } from "../analysis/recommendations";
 import { blast, bracketAdvisory, markdown } from "../analysis/report";
 import type { DeckAnalysis, DeckInput, Report } from "../analysis/model";
 import { overview } from "../analysis/overview";
+import { validateWeights } from "../profiles";
 import { comparisonDecks, comparisonGap } from "./comparisons";
 const store = new BrowserStore(),
   client = new ScryfallClient(store);
 let busy = false;
+/** Weights for this analysis: built-ins from configuration, user profiles as sent. */
+function profileWeights(
+  profile: string,
+  supplied: unknown,
+): Record<string, number> {
+  if (!profile) return {};
+  if (typeof profile !== "string" || profile.length > 60)
+    throw new Error("Unknown opponent profile.");
+  if (Object.hasOwn(profiles.opponents, profile))
+    return {
+      ...(
+        profiles.opponents as Record<
+          string,
+          { weights: Record<string, number> }
+        >
+      )[profile].weights,
+    };
+  if (supplied === undefined) throw new Error("Unknown opponent profile.");
+  return validateWeights(supplied);
+}
 type Input = {
   opponent: DeckInput & { id?: unknown };
   mine: DeckInput;
   environment: "B2" | "B3";
   profile: string;
+  profile_weights?: unknown;
 };
 async function build(
   opponent: DeckAnalysis,
   input: DeckInput,
   env: "B2" | "B3",
   profile: string,
+  weights: Record<string, number>,
 ): Promise<Report> {
   const mine = await analyseDeck(input, client),
-    matchup = compare(opponent, mine, profile);
+    matchup = compare(opponent, mine, profile, weights);
   const result = {
     opponent,
     mine,
     environment: env,
     profile,
+    profile_weights: weights,
     matchup,
     recommendations: await recommend(mine, matchup, env, client),
     bracket_advisory: bracketAdvisory(mine),
@@ -52,8 +76,7 @@ globalThis.onmessage = async (
   try {
     if (input.environment !== "B2" && input.environment !== "B3")
       throw new Error("Unknown environment.");
-    if (input.profile && !(input.profile in profiles.opponents))
-      throw new Error("Unknown opponent profile.");
+    const weights = profileWeights(input.profile, input.profile_weights);
     if (!input.opponent.text.trim() || input.opponent.text.length > 60000)
       throw new Error("Opponent list must contain text, up to 60 KB.");
     const library = all ? await store.decks() : [];
@@ -69,6 +92,7 @@ globalThis.onmessage = async (
           deck,
           input.environment,
           input.profile,
+          weights,
         );
         results.push({
           id: deck.id!,
@@ -94,6 +118,7 @@ globalThis.onmessage = async (
           input.mine,
           input.environment,
           input.profile,
+          weights,
         ),
       });
     }

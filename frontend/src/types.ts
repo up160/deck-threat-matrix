@@ -123,6 +123,8 @@ export type Report = {
   mine: Analysis;
   environment: string;
   profile: string;
+  /** Multipliers applied for the selected opponent profile (ADR 0004). */
+  profile_weights?: Record<string, number>;
   generated: string;
   matchup: {
     readiness: number | null;

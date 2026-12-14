@@ -187,5 +187,16 @@ describe("plain English matchup overview", () => {
     expect(text).toContain("Is their deck overpowered compared with mine?");
     expect(text).toContain("Is their deck too powerful for the environment?");
     expect(text).toContain("Zero suggestions does not mean zero problems");
+    expect(text).toContain("Opponent profile: none");
+    const tuned = markdown({
+      ...core,
+      profile: "Thursday group",
+      profile_weights: { "Graveyard recursion": 1.15 },
+      summary: overview(r),
+      blast: blast(core),
+    });
+    expect(tuned).toContain(
+      "Opponent profile: Thursday group (Graveyard recursion ×1.15)",
+    );
   });
 });

@@ -59,11 +59,19 @@ export function blast(
 }
 const md = (text: string) =>
   text.replace(/[\\`*_{}[\]<>|]/g, "\\$&").replace(/[\r\n]+/g, " ");
+function profileLine(report: Omit<Report, "markdown">): string {
+  if (!report.profile) return "Opponent profile: none (list evidence only).";
+  const weights = Object.entries(report.profile_weights ?? {})
+    .map(([axis, weight]) => `${md(axis)} ×${weight}`)
+    .join(", ");
+  return `Opponent profile: ${md(report.profile)}${weights ? ` (${weights})` : ""}. Applied only to threats evidenced in the list.`;
+}
 export function markdown(report: Omit<Report, "markdown">): string {
   const { opponent, mine, matchup } = report;
   const lines = [
     `# Deck Threat Matrix: ${md(opponent.name)} vs ${md(mine.name)}`,
     `Environment: ${report.environment}. Scoring version: ${matchup.version}.`,
+    profileLine(report),
     `Observed readiness: ${matchup.readiness === null ? "Unavailable" : matchup.readiness + "%"} (not win probability).`,
     matchup.note,
     `Overreaction risk: ${matchup.overreaction.risk}`,

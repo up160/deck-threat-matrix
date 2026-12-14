@@ -2,6 +2,7 @@ import { BrowserStore } from "./storage";
 import { validateDeck } from "./backup";
 import { profiles } from "../analysis/matchup";
 import { parseDraft } from "../draft";
+import { builtInProfiles, upsertProfile, validateProfile } from "../profiles";
 const store = new BrowserStore();
 let worker: Worker | undefined;
 let nextId = 0;
@@ -49,7 +50,27 @@ export async function api<T>(
   const verb = method || (body ? "POST" : "GET");
   let result: unknown;
   if (path === "/config") result = profiles;
-  else if (path === "/draft" && verb === "GET")
+  else if (path === "/profiles" && verb === "GET")
+    result = { built_in: builtInProfiles(), user: await store.profiles() };
+  else if (path === "/profiles" && verb === "PUT") {
+    const { profile, replacing } = (body ?? {}) as {
+      profile?: unknown;
+      replacing?: unknown;
+    };
+    const valid = validateProfile(profile);
+    result = await store.updateProfiles((list) =>
+      upsertProfile(
+        list,
+        valid,
+        typeof replacing === "string" ? replacing : undefined,
+      ),
+    );
+  } else if (path === "/profiles" && verb === "DELETE") {
+    const name = String((body as { name?: unknown } | undefined)?.name ?? "");
+    result = await store.updateProfiles((list) =>
+      list.filter((p) => p.name.toLowerCase() !== name.toLowerCase()),
+    );
+  } else if (path === "/draft" && verb === "GET")
     result = parseDraft(await store.draft());
   else if (path === "/draft" && verb === "PUT") {
     const draft = parseDraft(body);

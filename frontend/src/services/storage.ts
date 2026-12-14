@@ -1,5 +1,6 @@
 import type { Deck } from "../types";
 import type { CardData, CardStore } from "../analysis/model";
+import { readStoredProfiles, type OpponentProfile } from "../profiles";
 const DB_NAME = "deck-threat-matrix";
 export type LibraryState = {
   revision: number;
@@ -113,14 +114,58 @@ export class BrowserStore implements CardStore {
     this.bump(tx);
     await done;
   }
-  async snapshot(): Promise<{ decks: Deck[]; state: LibraryState }> {
+  async snapshot(): Promise<{
+    decks: Deck[];
+    profiles: OpponentProfile[];
+    state: LibraryState;
+  }> {
     const db = await this.db();
     const tx = db.transaction(["decks", "meta"]);
-    const [decks, state] = await Promise.all([
+    const [decks, state, profiles] = await Promise.all([
       request(tx.objectStore("decks").getAll()),
       request(tx.objectStore("meta").get("library")),
+      request(tx.objectStore("meta").get("profiles")),
     ]);
-    return { decks: decks as Deck[], state: state ?? { ...emptyState } };
+    return {
+      decks: decks as Deck[],
+      profiles: readStoredProfiles(profiles),
+      state: state ?? { ...emptyState },
+    };
+  }
+  /** User opponent profiles (ADR 0004), kept in the meta store with the library. */
+  async profiles(): Promise<OpponentProfile[]> {
+    const db = await this.db();
+    return readStoredProfiles(
+      await request(db.transaction("meta").objectStore("meta").get("profiles")),
+    );
+  }
+  /** Reads, changes and writes the profile list in one transaction; counts as a library change. */
+  async updateProfiles(
+    change: (current: OpponentProfile[]) => OpponentProfile[],
+  ): Promise<OpponentProfile[]> {
+    const db = await this.db();
+    const tx = db.transaction("meta", "readwrite");
+    const done = complete(tx);
+    const meta = tx.objectStore("meta");
+    let next: OpponentProfile[] = [];
+    let failure: unknown;
+    const req = meta.get("profiles");
+    req.onsuccess = () => {
+      try {
+        next = change(readStoredProfiles(req.result));
+        meta.put(next, "profiles");
+        this.bump(tx);
+      } catch (error) {
+        failure = error;
+        tx.abort();
+      }
+    };
+    try {
+      await done;
+    } catch (error) {
+      throw failure ?? error;
+    }
+    return next;
   }
   async markExported(revision: number): Promise<void> {
     const db = await this.db();
@@ -141,7 +186,8 @@ export class BrowserStore implements CardStore {
     };
     await done;
   }
-  async replace(decks: Deck[]): Promise<void> {
+  /** Replaces saved decks, and profiles too when given (version 2 backups). */
+  async replace(decks: Deck[], profiles?: OpponentProfile[]): Promise<void> {
     const db = await this.db();
     const tx = db.transaction(["decks", "meta"], "readwrite");
     const done = complete(tx);
@@ -150,6 +196,7 @@ export class BrowserStore implements CardStore {
       store.clear();
       let nextId = Math.max(0, ...decks.map((d) => d.id || 0)) + 1;
       for (const deck of decks) store.put({ ...deck, id: deck.id ?? nextId++ });
+      if (profiles) tx.objectStore("meta").put(profiles, "profiles");
       this.bump(tx);
     } catch (error) {
       tx.abort();

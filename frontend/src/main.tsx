@@ -10,6 +10,8 @@ import { swapDecks } from "./swapDecks";
 import { tabKeyTarget } from "./tabKeys";
 import { LibraryTools } from "./LibraryTools";
 import { comparisonDecks } from "./services/comparisons";
+import { ProfileEditor } from "./ProfileEditor";
+import type { OpponentProfile } from "./profiles";
 import { forgetDeletedDeck, hasUnsavedEdits } from "./deckPanels";
 
 const blank = (): Deck => ({
@@ -650,7 +652,10 @@ function App() {
   const [library, setLibrary] = useState<Deck[]>([]);
   const [environment, setEnvironment] = useState<"B2" | "B3">("B2");
   const [profile, setProfile] = useState("");
-  const [profiles, setProfiles] = useState<string[]>(["Opponent"]);
+  const [builtIns, setBuiltIns] = useState<OpponentProfile[]>([]);
+  const [userProfiles, setUserProfiles] = useState<OpponentProfile[]>([]);
+  const [profilesLoaded, setProfilesLoaded] = useState(false);
+  const [editingProfiles, setEditingProfiles] = useState(false);
   const [report, setReport] = useState<Report | null>(null);
   const [bulk, setBulk] = useState<
     {
@@ -672,10 +677,31 @@ function App() {
     void api<Deck[]>("/decks")
       .then(setLibrary)
       .catch((e) => setError(String(e)));
-    void api<{ opponents: Record<string, unknown> }>("/config")
-      .then((c) => setProfiles(Object.keys(c.opponents)))
-      .catch((e) => setError(String(e)));
+    void loadProfiles();
   }, []);
+  async function loadProfiles() {
+    try {
+      const result = await api<{
+        built_in: OpponentProfile[];
+        user: OpponentProfile[];
+      }>("/profiles");
+      setBuiltIns(result.built_in);
+      setUserProfiles(result.user);
+    } catch (e) {
+      setError(String(e));
+    } finally {
+      setProfilesLoaded(true);
+    }
+  }
+  // A selected (or restored) profile that no longer exists falls back to none.
+  useEffect(() => {
+    if (
+      profilesLoaded &&
+      profile &&
+      ![...builtIns, ...userProfiles].some((p) => p.name === profile)
+    )
+      setProfile("");
+  }, [profilesLoaded, profile, builtIns, userProfiles]);
   // Bring back unsaved inputs after a reload (Safari often reloads background tabs).
   useEffect(() => {
     let cancelled = false;
@@ -753,7 +779,12 @@ function App() {
     setMessage("");
     setBusy(all ? "Comparing your library…" : "Analysing matchup…");
     try {
-      const base = { opponent, environment, profile };
+      const base = {
+        opponent,
+        environment,
+        profile,
+        profile_weights: userProfiles.find((p) => p.name === profile)?.weights,
+      };
       if (all) {
         const result = await api<{ decks: typeof bulk }>("/analyse-all", base);
         setBulk(result.decks);
@@ -805,6 +836,7 @@ function App() {
           onError={setError}
           onChanged={async () => {
             setLibrary(await api<Deck[]>("/decks"));
+            await loadProfiles();
             setOpponent(blank());
             setMine(blank());
             setDirty(true);
@@ -851,11 +883,28 @@ function App() {
                 }}
               >
                 <option value="">No profile — list evidence only</option>
-                {profiles.map((p) => (
-                  <option key={p}>{p}</option>
-                ))}
+                <optgroup label="Built-in">
+                  {builtIns.map((p) => (
+                    <option key={p.name}>{p.name}</option>
+                  ))}
+                </optgroup>
+                {userProfiles.length > 0 && (
+                  <optgroup label="My profiles">
+                    {userProfiles.map((p) => (
+                      <option key={p.name}>{p.name}</option>
+                    ))}
+                  </optgroup>
+                )}
               </select>
             </label>
+            <button
+              className="text-button"
+              aria-expanded={editingProfiles}
+              disabled={!!busy}
+              onClick={() => setEditingProfiles(!editingProfiles)}
+            >
+              {editingProfiles ? "Hide profiles" : "View and edit profiles"}
+            </button>
             <small>
               {environment === "B2"
                 ? "Thematic. Explosive. Minimal tutors."
@@ -864,6 +913,26 @@ function App() {
             </small>
           </div>
         </div>
+        {editingProfiles && (
+          <ProfileEditor
+            key={
+              profile +
+              ":" +
+              (userProfiles.find((p) => p.name === profile)?.updated ?? "")
+            }
+            builtIns={builtIns}
+            userProfiles={userProfiles}
+            selected={profile}
+            busy={!!busy}
+            onSaved={(list, select) => {
+              setUserProfiles(list);
+              setProfile(select);
+              setDirty(true);
+            }}
+            onMessage={setMessage}
+            onError={setError}
+          />
+        )}
         <fieldset disabled={!!busy} className="input-fieldset">
           <div className="deck-grid">
             <DeckPanel

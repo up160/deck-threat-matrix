@@ -55,7 +55,7 @@ it("falls back to safe settings and drops invalid identifiers", () => {
   const parsed = parseDraft({
     ...draft,
     environment: "B5",
-    profile: "Somebody else",
+    profile: "x".repeat(61),
     mine: { ...savedDeck, id: -2 },
   });
   expect(parsed?.environment).toBe("B2");

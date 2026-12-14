@@ -1,9 +1,16 @@
 import type { Deck } from "../types";
+import { validateProfiles, type OpponentProfile } from "../profiles";
+/**
+ * Version 2 adds user opponent profiles (ADR 0004). Version 1 backups still
+ * import: they carry no profiles, so `profiles` is undefined and the device's
+ * profiles are left alone.
+ */
 export type LibraryBackup = {
   format: "deck-threat-matrix-library";
-  version: 1;
+  version: 1 | 2;
   exported_at: string;
   decks: Deck[];
+  profiles?: OpponentProfile[];
 };
 function record(value: unknown): value is Record<string, unknown> {
   return typeof value === "object" && value !== null && !Array.isArray(value);
@@ -52,12 +59,16 @@ export function validateDeck(value: unknown): Deck {
     ...(value.updated ? { updated: value.updated as string } : {}),
   };
 }
-export function makeBackup(decks: Deck[]): LibraryBackup {
+export function makeBackup(
+  decks: Deck[],
+  profiles: OpponentProfile[] = [],
+): LibraryBackup {
   return {
     format: "deck-threat-matrix-library",
-    version: 1,
+    version: 2,
     exported_at: new Date().toISOString(),
     decks: decks.map(validateDeck),
+    profiles: validateProfiles(profiles),
   };
 }
 export function parseBackup(text: string): LibraryBackup {
@@ -72,23 +83,27 @@ export function parseBackup(text: string): LibraryBackup {
   if (
     !record(value) ||
     value.format !== "deck-threat-matrix-library" ||
-    value.version !== 1 ||
+    (value.version !== 1 && value.version !== 2) ||
+    (value.version === 2 && !Array.isArray(value.profiles)) ||
     !Array.isArray(value.decks) ||
     value.decks.length > 1000 ||
     typeof value.exported_at !== "string" ||
     !Number.isFinite(Date.parse(value.exported_at))
   )
     throw new Error(
-      "Unsupported library backup. Choose a version 1 library export, not a report JSON.",
+      "Unsupported library backup. Choose a library export, not a report JSON.",
     );
   const decks = value.decks.map(validateDeck);
   const ids = decks.flatMap((d) => (d.id === undefined ? [] : [d.id]));
   if (new Set(ids).size !== ids.length)
     throw new Error("Backup contains duplicate deck identifiers.");
+  const profiles =
+    value.version === 2 ? validateProfiles(value.profiles) : undefined;
   return {
     format: "deck-threat-matrix-library",
-    version: 1,
+    version: value.version,
     exported_at: value.exported_at,
     decks,
+    ...(profiles ? { profiles } : {}),
   };
 }
