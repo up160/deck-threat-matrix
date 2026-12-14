@@ -5,6 +5,7 @@ import type { Deck, Report, Analysis, Row } from "./types";
 import "./style.css";
 import { api } from "./services/application";
 import { MatchupOverview } from "./MatchupOverview";
+import { swapDecks } from "./swapDecks";
 import { tabKeyTarget } from "./tabKeys";
 import { LibraryTools } from "./LibraryTools";
 import { comparisonDecks } from "./services/comparisons";
@@ -842,6 +843,20 @@ function App() {
               busy={!!busy}
               onError={setError}
             />
+            <button
+              type="button"
+              className="secondary swap-decks"
+              aria-label="Swap opponent and my deck"
+              title="Swap opponent and my deck"
+              onClick={() => {
+                const next = swapDecks(opponent, mine);
+                setOpponent(next.opponent);
+                setMine(next.mine);
+                setDirty(true);
+              }}
+            >
+              <span aria-hidden="true">⇄</span> Swap
+            </button>
             <DeckPanel
               side="My"
               deck={mine}
