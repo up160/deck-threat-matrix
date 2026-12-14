@@ -2,6 +2,7 @@ import React, { useEffect, useState } from "react";
 import { createRoot } from "react-dom/client";
 import type { Deck, Report, Analysis, Row } from "./types";
 import "./style.css";
+import { draftHasContent, reconcileDraft, type Draft } from "./draft";
 import { api } from "./services/application";
 import { MatchupOverview } from "./MatchupOverview";
 import { LibraryTools } from "./LibraryTools";
@@ -655,6 +656,7 @@ function App() {
   const [error, setError] = useState("");
   const [message, setMessage] = useState("");
   const [dirty, setDirty] = useState(false);
+  const [draftReady, setDraftReady] = useState(false);
   useEffect(() => {
     void api<Deck[]>("/decks")
       .then(setLibrary)
@@ -663,6 +665,37 @@ function App() {
       .then((c) => setProfiles(Object.keys(c.opponents)))
       .catch((e) => setError(String(e)));
   }, []);
+  // Bring back unsaved inputs after a reload (Safari often reloads background tabs).
+  useEffect(() => {
+    let cancelled = false;
+    void Promise.all([api<Draft | null>("/draft"), api<Deck[]>("/decks")])
+      .then(([stored, decks]) => {
+        if (cancelled || !stored) return;
+        const draft = reconcileDraft(stored, decks);
+        setOpponent(draft.opponent);
+        setMine(draft.mine);
+        setEnvironment(draft.environment);
+        setProfile(draft.profile);
+        if (draftHasContent(draft))
+          setMessage("Restored your unsaved inputs from this device.");
+      })
+      .catch(() => undefined) // The draft is best effort; the library is unaffected.
+      .finally(() => {
+        if (!cancelled) setDraftReady(true);
+      });
+    return () => {
+      cancelled = true;
+    };
+  }, []);
+  useEffect(() => {
+    if (!draftReady) return;
+    const timer = setTimeout(() => {
+      void api("/draft", { opponent, mine, environment, profile }, "PUT").catch(
+        () => undefined,
+      );
+    }, 400);
+    return () => clearTimeout(timer);
+  }, [draftReady, opponent, mine, environment, profile]);
   const alterOpponent = (d: Deck) => {
     setOpponent(d);
     setDirty(true);

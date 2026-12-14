@@ -1,6 +1,7 @@
 import { BrowserStore } from "./storage";
 import { validateDeck } from "./backup";
 import { profiles } from "../analysis/matchup";
+import { parseDraft } from "../draft";
 const store = new BrowserStore();
 let worker: Worker | undefined;
 let nextId = 0;
@@ -48,7 +49,14 @@ export async function api<T>(
   const verb = method || (body ? "POST" : "GET");
   let result: unknown;
   if (path === "/config") result = profiles;
-  else if (path === "/decks" && verb === "GET") result = await store.decks();
+  else if (path === "/draft" && verb === "GET")
+    result = parseDraft(await store.draft());
+  else if (path === "/draft" && verb === "PUT") {
+    const draft = parseDraft(body);
+    if (!draft) throw new Error("Draft could not be kept on this device.");
+    await store.saveDraft(draft);
+    result = draft;
+  } else if (path === "/decks" && verb === "GET") result = await store.decks();
   else if (path === "/decks" && verb === "POST") {
     const deck = validateDeck(body);
     delete deck.id;

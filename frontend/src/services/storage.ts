@@ -158,6 +158,18 @@ export class BrowserStore implements CardStore {
     }
     await done;
   }
+  /** The unsaved-inputs draft. Not part of the library, its revisions or backups. */
+  async draft(): Promise<unknown> {
+    const db = await this.db();
+    return request(db.transaction("meta").objectStore("meta").get("draft"));
+  }
+  async saveDraft(draft: unknown): Promise<void> {
+    const db = await this.db();
+    const tx = db.transaction("meta", "readwrite");
+    const done = complete(tx);
+    tx.objectStore("meta").put(draft, "draft");
+    await done;
+  }
   async cached(name: string): Promise<{ hit: boolean; card: CardData | null }> {
     const db = await this.db();
     const row = await request(
