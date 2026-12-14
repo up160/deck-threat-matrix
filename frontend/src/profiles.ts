@@ -155,3 +155,22 @@ export function uniqueName(base: string, taken: string[]): string {
 export function copyName(name: string, taken: string[]): string {
   return uniqueName(name.trim().slice(0, 50) + " copy", taken);
 }
+/** Puts a just-deleted profile back at its old position (Undo). */
+export function restoreProfile(
+  list: OpponentProfile[],
+  profile: OpponentProfile,
+  index: number,
+): OpponentProfile[] {
+  const restored = validateProfile(profile);
+  if (list.some((p) => p.name.toLowerCase() === restored.name.toLowerCase()))
+    throw new Error(`A profile called “${restored.name}” already exists.`);
+  const next = [...list];
+  next.splice(
+    Number.isSafeInteger(index)
+      ? Math.max(0, Math.min(index, next.length))
+      : next.length,
+    0,
+    restored,
+  );
+  return validateProfiles(next);
+}

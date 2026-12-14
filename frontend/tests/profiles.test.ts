@@ -8,6 +8,7 @@ import {
   clampWeight,
   copyName,
   readStoredProfiles,
+  restoreProfile,
   uniqueName,
   upsertProfile,
   validateProfile,
@@ -166,4 +167,24 @@ it("rejects version 2 backups with missing or invalid profiles", () => {
   expect(() =>
     parseBackup(JSON.stringify({ ...good, profiles: [profile, profile] })),
   ).toThrow("unique");
+});
+it("puts a deleted profile back in its old place, never over a newer one", async () => {
+  const other = { ...profile, name: "Friday group" };
+  const store = new BrowserStore(new IDBFactory(), "profile-undo");
+  let list = await store.updateProfiles((l) =>
+    upsertProfile(upsertProfile(l, profile), other),
+  );
+  const deleted = list[0];
+  list = await store.updateProfiles((l) =>
+    l.filter((p) => p.name !== deleted.name),
+  );
+  list = await store.updateProfiles((l) => restoreProfile(l, deleted, 0));
+  expect(list.map((p) => p.name)).toEqual(["Thursday group", "Friday group"]);
+  expect(list[0].updated).toBe(deleted.updated);
+  expect(() => restoreProfile(list, deleted, 0)).toThrow("already exists");
+  expect(
+    restoreProfile([other], { ...profile, name: "Late" }, 99).map(
+      (p) => p.name,
+    ),
+  ).toEqual(["Friday group", "Late"]);
 });

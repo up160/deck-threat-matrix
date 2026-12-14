@@ -975,6 +975,31 @@ function App() {
               setProfile(select);
               setDirty(true);
             }}
+            onDeleted={(deleted, index, list) => {
+              setUserProfiles(list);
+              setProfile("");
+              setDirty(true);
+              notifyWithUndo(
+                `Deleted the profile “${deleted.name}”.`,
+                async () => {
+                  try {
+                    setUserProfiles(
+                      await api<OpponentProfile[]>(
+                        "/profiles/restore",
+                        { profile: deleted, index },
+                        "POST",
+                      ),
+                    );
+                    // Re-select it unless another profile was chosen since.
+                    setProfile((current) => current || deleted.name);
+                    setDirty(true);
+                    setMessage(`Restored the profile “${deleted.name}”.`);
+                  } catch (e) {
+                    setError(String(e));
+                  }
+                },
+              );
+            }}
             onMessage={setMessage}
             onError={setError}
           />
