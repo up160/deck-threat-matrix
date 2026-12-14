@@ -1,5 +1,6 @@
 import React, { useEffect, useState } from "react";
 import { createRoot } from "react-dom/client";
+import { listSummary } from "./listSummary";
 import type { Deck, Report, Analysis, Row } from "./types";
 import "./style.css";
 import { api } from "./services/application";
@@ -147,10 +148,7 @@ function DeckPanel({
             }}
           />
         </label>
-        <span className="muted">
-          {deck.text.split("\n").filter((l) => l.trim()).length} lines · full or
-          partial
-        </span>
+        <span className="muted">{listSummary(deck.text, deck.commander)}</span>
         <button
           className="text-button"
           onClick={() => setMeta(!meta)}
