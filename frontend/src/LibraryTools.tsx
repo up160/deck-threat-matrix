@@ -47,7 +47,13 @@ export function LibraryTools({
       setWorking(true);
       const snapshot = await store.snapshot();
       const blob = new Blob(
-        [JSON.stringify(makeBackup(snapshot.decks), null, 2)],
+        [
+          JSON.stringify(
+            makeBackup(snapshot.decks, snapshot.profiles),
+            null,
+            2,
+          ),
+        ],
         { type: "application/json" },
       );
       const url = URL.createObjectURL(blob);
@@ -79,7 +85,7 @@ export function LibraryTools({
     if (!preview) return;
     try {
       setWorking(true);
-      await store.replace(preview.decks);
+      await store.replace(preview.decks, preview.profiles);
       setPreview(null);
       await onChanged();
       await refresh();
@@ -156,7 +162,12 @@ export function LibraryTools({
           role="region"
           aria-label="Library import preview"
         >
-          <strong>Import {preview.decks.length} deck(s)</strong>
+          <strong>
+            Import {preview.decks.length} deck(s)
+            {preview.profiles
+              ? ` and ${preview.profiles.length} opponent profile(s)`
+              : ""}
+          </strong>
           <p>
             From {new Date(preview.exported_at).toLocaleString("en-GB")}:{" "}
             {preview.decks.map((d) => d.name).join(", ") || "Empty library"}.
@@ -165,6 +176,11 @@ export function LibraryTools({
             This replaces this device’s saved library. It does not merge
             libraries or import card cache. Export your current library first if
             you want to keep it.
+          </p>
+          <p>
+            {preview.profiles
+              ? "Your opponent profiles on this device are replaced too."
+              : "This older backup has no opponent profiles, so your profiles on this device are kept."}
           </p>
           <button
             className="secondary"

@@ -74,6 +74,25 @@ describe("Python reference parity", () => {
       ).toEqual(scenario.expected.recommendations);
     });
 });
+it("applies user profile weights only within 1 to 1.15 (ADR 0004)", async () => {
+  const scenario = fixture.cases[0],
+    client = provider(),
+    opponent = await analyseDeck(scenario.opponent, client),
+    mine = await analyseDeck(scenario.mine, client);
+  const plain = compare(opponent, mine, "");
+  expect(plain.rows.length).toBeGreaterThan(0);
+  const [first, second] = plain.rows.map((r) => r.axis);
+  const tuned = compare(opponent, mine, "Mine", {
+    [first]: 3,
+    ...(second ? { [second]: 0.2 } : {}),
+  });
+  const row = (axis: string) => tuned.rows.find((r) => r.axis === axis)!;
+  expect(row(first).profile_multiplier).toBe(1.15);
+  if (second) expect(row(second).profile_multiplier).toBe(1);
+  expect(compare(opponent, mine, "Opponent")).toEqual(
+    compare(opponent, mine, "Opponent", undefined),
+  );
+});
 it("preserves parser noise handling and commander counting", () => {
   const parsed = parseDeck(
     "// COMMANDER\n1 Commander (SET) 123 *F*\n\n2x Forest\nSol Ring\nSIDEBOARD\nCounterspell",
@@ -122,9 +141,20 @@ it("does not turn token reminder text into a sacrifice engine", () => {
   expect(tagCard(card)).not.toHaveProperty("death payoff");
 });
 
-it('retains known evidence and reports uncached slots when the service is offline',async()=>{
- const {CardServiceError}=await import('../src/services/scryfall');const client=provider();
- client.prefetch=async()=>{throw new CardServiceError('offline');};
- const result=await analyseDeck({text:'Sol Ring\nUnavailable Card',commander:'Test Commander'},client);
- expect(result.resolved).toBe(2);expect(result.unmatched).toEqual([{input:'Unavailable Card',quantity:1,reason:'service unavailable'}]);expect(result.scores.Acceleration.score).toBeGreaterThan(0);expect(result.confidence.level).toBe('Low');
+it("retains known evidence and reports uncached slots when the service is offline", async () => {
+  const { CardServiceError } = await import("../src/services/scryfall");
+  const client = provider();
+  client.prefetch = async () => {
+    throw new CardServiceError("offline");
+  };
+  const result = await analyseDeck(
+    { text: "Sol Ring\nUnavailable Card", commander: "Test Commander" },
+    client,
+  );
+  expect(result.resolved).toBe(2);
+  expect(result.unmatched).toEqual([
+    { input: "Unavailable Card", quantity: 1, reason: "service unavailable" },
+  ]);
+  expect(result.scores.Acceleration.score).toBeGreaterThan(0);
+  expect(result.confidence.level).toBe("Low");
 });
