@@ -4,6 +4,7 @@ import type { Deck, Report, Analysis, Row } from "./types";
 import "./style.css";
 import { api } from "./services/application";
 import { MatchupOverview } from "./MatchupOverview";
+import { tabKeyTarget } from "./tabKeys";
 import { LibraryTools } from "./LibraryTools";
 import { forgetDeletedDeck } from "./deckPanels";
 
@@ -991,8 +992,20 @@ function App() {
                   aria-controls="report-panel"
                   aria-selected={tab === t}
                   key={t}
+                  tabIndex={tab === t ? 0 : -1}
                   className={tab === t ? "active" : ""}
                   onClick={() => setTab(t)}
+                  onKeyDown={(e) => {
+                    const next = tabKeyTarget(
+                      e.key,
+                      tabs.indexOf(t),
+                      tabs.length,
+                    );
+                    if (next === null) return;
+                    e.preventDefault();
+                    setTab(tabs[next]);
+                    document.getElementById("tab-" + next)?.focus();
+                  }}
                 >
                   {t}
                 </button>
