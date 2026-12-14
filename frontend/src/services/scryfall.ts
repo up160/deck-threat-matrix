@@ -59,8 +59,10 @@ export class ScryfallClient implements CardProvider {
           signal: controller.signal,
         });
       } catch (error) {
-        const detail=error instanceof Error ? error.message : String(error);
-        throw new CardServiceError(`Scryfall could not be reached (${detail}); cached cards still work.`);
+        const detail = error instanceof Error ? error.message : String(error);
+        throw new CardServiceError(
+          `Scryfall could not be reached (${detail}); cached cards still work.`,
+        );
       } finally {
         clearTimeout(timeout);
       }
