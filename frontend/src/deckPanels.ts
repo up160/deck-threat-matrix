@@ -45,3 +45,18 @@ export function unsavedPanelsWarning(
   if (!panels.length) return null;
   return `Replacing the library clears both deck panels. The ${panels.join(" and ")} panel${panels.length > 1 ? "s hold" : " holds"} unsaved inputs that will be lost; save them first if you want to keep them.`;
 }
+/** Same panel contents and saved-deck link. */
+function samePanel(a: Deck, b: Deck): boolean {
+  return a.id === b.id && savedFields.every((field) => a[field] === b[field]);
+}
+/**
+ * Panel contents after undoing a delete: a panel still exactly as the delete
+ * left it goes back to how it was before; one edited since is left alone.
+ */
+export function undoDeletedPanel(
+  before: Deck,
+  afterDelete: Deck,
+  current: Deck,
+): Deck {
+  return samePanel(current, afterDelete) ? before : current;
+}

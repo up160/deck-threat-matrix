@@ -2,6 +2,7 @@ import { it, expect } from "vitest";
 import {
   forgetDeletedDeck,
   hasUnsavedEdits,
+  undoDeletedPanel,
   unsavedPanelsWarning,
 } from "../src/deckPanels";
 import type { Deck } from "../src/types";
@@ -82,4 +83,11 @@ it("warns before an import clears panels holding unsaved work, and only then", (
   expect(
     unsavedPanelsWarning({ ...blankPanel, text: "1 Sol Ring" }, saved, []),
   ).toMatch(/The opponent and my deck panels hold unsaved inputs/);
+});
+it("undoing a delete restores untouched panels and keeps later edits", () => {
+  const afterDelete = forgetDeletedDeck(saved, 3);
+  expect(undoDeletedPanel(saved, afterDelete, { ...afterDelete })).toBe(saved);
+  expect(undoDeletedPanel(saved, blankPanel, { ...blankPanel })).toBe(saved);
+  const edited = { ...blankPanel, text: "1 Mana Crypt" };
+  expect(undoDeletedPanel(saved, blankPanel, edited)).toBe(edited);
 });

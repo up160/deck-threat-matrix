@@ -82,7 +82,9 @@ export async function api<T>(
     const deck = validateDeck(body);
     delete deck.id;
     result = await store.save(deck);
-  } else if (/^\/decks\/\d+$/.test(path)) {
+  } else if (path === "/decks/restore" && verb === "POST")
+    result = await store.restore(validateDeck(body));
+  else if (/^\/decks\/\d+$/.test(path)) {
     const id = Number(path.split("/").pop());
     if (!(await store.decks()).some((d) => d.id === id))
       throw new Error("Deck not found");

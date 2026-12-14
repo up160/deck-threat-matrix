@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from "react";
+import React, { useEffect, useRef, useState } from "react";
 import { createRoot } from "react-dom/client";
 import { listSummary } from "./listSummary";
 import type { Deck, Report, Analysis, Row } from "./types";
@@ -16,6 +16,7 @@ import type { OpponentProfile } from "./profiles";
 import {
   forgetDeletedDeck,
   hasUnsavedEdits,
+  undoDeletedPanel,
   unsavedPanelsWarning,
 } from "./deckPanels";
 
@@ -248,14 +249,7 @@ function DeckPanel({
             <button
               className="text-button danger"
               disabled={busy}
-              onClick={() => {
-                if (
-                  window.confirm(
-                    "Delete this saved deck? This cannot be undone.",
-                  )
-                )
-                  void onDelete(deck);
-              }}
+              onClick={() => void onDelete(deck)}
             >
               Delete
             </button>
@@ -676,6 +670,17 @@ function App() {
   const [busy, setBusy] = useState("");
   const [error, setError] = useState("");
   const [message, setMessage] = useState("");
+  // Undo offered on the message it was created with; a newer message hides it.
+  const [undo, setUndo] = useState<{
+    message: string;
+    run: () => Promise<void> | void;
+  } | null>(null);
+  const panels = useRef({ opponent, mine });
+  panels.current = { opponent, mine };
+  function notifyWithUndo(text: string, run: () => Promise<void> | void) {
+    setMessage(text);
+    setUndo({ message: text, run });
+  }
   const [dirty, setDirty] = useState(false);
   const [draftReady, setDraftReady] = useState(false);
   useEffect(() => {
@@ -764,17 +769,32 @@ function App() {
   }
   async function remove(deck: Deck) {
     try {
-      await api("/decks/" + deck.id, undefined, "DELETE");
+      const id = deck.id!;
+      const stored = library.find((d) => d.id === id) ?? deck;
+      const before = { opponent, mine };
+      await api("/decks/" + id, undefined, "DELETE");
       setLibrary(await api<Deck[]>("/decks"));
       // The other panel may hold the same saved deck; keep its list as unsaved.
-      if (deck === opponent) {
-        setOpponent(blank());
-        setMine(forgetDeletedDeck(mine, deck.id!));
-      } else {
-        setMine(blank());
-        setOpponent(forgetDeletedDeck(opponent, deck.id!));
-      }
-      setMessage("Saved deck deleted.");
+      const after =
+        deck === opponent
+          ? { opponent: blank(), mine: forgetDeletedDeck(mine, id) }
+          : { opponent: forgetDeletedDeck(opponent, id), mine: blank() };
+      setOpponent(after.opponent);
+      setMine(after.mine);
+      notifyWithUndo(`Deleted “${stored.name}”.`, async () => {
+        try {
+          await api("/decks/restore", stored, "POST");
+          setLibrary(await api<Deck[]>("/decks"));
+          const now = panels.current;
+          setOpponent(
+            undoDeletedPanel(before.opponent, after.opponent, now.opponent),
+          );
+          setMine(undoDeletedPanel(before.mine, after.mine, now.mine));
+          setMessage(`Restored “${stored.name}”.`);
+        } catch (e) {
+          setError(String(e));
+        }
+      });
     } catch (e) {
       setError(String(e));
     }
@@ -839,9 +859,21 @@ function App() {
         <Notices
           error={error}
           message={message}
+          action={
+            undo && undo.message === message
+              ? {
+                  label: "Undo",
+                  run: () => {
+                    setUndo(null);
+                    void undo.run();
+                  },
+                }
+              : undefined
+          }
           onDismiss={() => {
             setError("");
             setMessage("");
+            setUndo(null);
           }}
         />
         <LibraryTools
@@ -969,6 +1001,13 @@ function App() {
                 setOpponent(next.opponent);
                 setMine(next.mine);
                 setDirty(true);
+                notifyWithUndo("Swapped the deck panels.", () => {
+                  const now = panels.current;
+                  const back = swapDecks(now.opponent, now.mine);
+                  setOpponent(back.opponent);
+                  setMine(back.mine);
+                  setMessage("Swapped back.");
+                });
               }}
             >
               <span aria-hidden="true">⇄</span> Swap

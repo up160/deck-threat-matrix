@@ -6,10 +6,13 @@
 export function Notices({
   error,
   message,
+  action,
   onDismiss,
 }: {
   error: string;
   message: string;
+  /** Optional button on the message, e.g. Undo after a delete or swap. */
+  action?: { label: string; run: () => void };
   onDismiss: () => void;
 }) {
   return (
@@ -28,6 +31,11 @@ export function Notices({
         {message && (
           <div className="notice">
             {message}{" "}
+            {action && (
+              <button className="secondary" onClick={action.run}>
+                {action.label}
+              </button>
+            )}{" "}
             <button className="text-button" onClick={onDismiss}>
               Dismiss
             </button>

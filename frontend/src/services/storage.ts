@@ -114,6 +114,23 @@ export class BrowserStore implements CardStore {
     this.bump(tx);
     await done;
   }
+  /** Puts a just-deleted deck back with its id and dates (Undo). */
+  async restore(deck: Deck): Promise<Deck> {
+    if (deck.id === undefined)
+      throw new Error("Only a saved deck can be restored.");
+    const db = await this.db();
+    const tx = db.transaction(["decks", "meta"], "readwrite");
+    const done = complete(tx);
+    // add() fails rather than overwrite if the id has been reused meanwhile.
+    tx.objectStore("decks").add(deck);
+    this.bump(tx);
+    try {
+      await done;
+    } catch {
+      throw new Error("This deck could not be restored; it may already exist.");
+    }
+    return deck;
+  }
   async snapshot(): Promise<{
     decks: Deck[];
     profiles: OpponentProfile[];
