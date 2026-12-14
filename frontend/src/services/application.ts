@@ -1,7 +1,12 @@
 import { BrowserStore } from "./storage";
 import { validateDeck } from "./backup";
 import { parseDraft } from "../draft";
-import { builtInProfiles, upsertProfile, validateProfile } from "../profiles";
+import {
+  builtInProfiles,
+  restoreProfile,
+  upsertProfile,
+  validateProfile,
+} from "../profiles";
 const store = new BrowserStore();
 let worker: Worker | undefined;
 let nextId = 0;
@@ -61,6 +66,19 @@ export async function api<T>(
         list,
         valid,
         typeof replacing === "string" ? replacing : undefined,
+      ),
+    );
+  } else if (path === "/profiles/restore" && verb === "POST") {
+    const { profile, index } = (body ?? {}) as {
+      profile?: unknown;
+      index?: unknown;
+    };
+    const valid = validateProfile(profile);
+    result = await store.updateProfiles((list) =>
+      restoreProfile(
+        list,
+        valid,
+        typeof index === "number" ? index : list.length,
       ),
     );
   } else if (path === "/profiles" && verb === "DELETE") {

@@ -21,6 +21,7 @@ export function ProfileEditor({
   selected,
   busy,
   onSaved,
+  onDeleted,
   onMessage,
   onError,
 }: {
@@ -29,6 +30,12 @@ export function ProfileEditor({
   selected: string;
   busy: boolean;
   onSaved: (list: OpponentProfile[], select: string) => void;
+  /** Called after a delete with the profile and its old position, for Undo. */
+  onDeleted: (
+    profile: OpponentProfile,
+    index: number,
+    list: OpponentProfile[],
+  ) => void;
   onMessage: (s: string) => void;
   onError: (s: string) => void;
 }) {
@@ -113,23 +120,15 @@ export function ProfileEditor({
   }
   async function remove() {
     if (!mine) return;
-    if (
-      !window.confirm(
-        `Delete the profile “${mine.name}”? This cannot be undone.`,
-      )
-    )
-      return;
+    const index = userProfiles.indexOf(mine);
     setWorking(true);
     try {
-      onSaved(
-        await api<OpponentProfile[]>(
-          "/profiles",
-          { name: mine.name },
-          "DELETE",
-        ),
-        "",
+      const list = await api<OpponentProfile[]>(
+        "/profiles",
+        { name: mine.name },
+        "DELETE",
       );
-      onMessage("Profile deleted.");
+      onDeleted(mine, index, list);
     } catch (e) {
       onError(String(e));
     } finally {
