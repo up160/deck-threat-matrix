@@ -73,3 +73,17 @@ it("does not overwrite decks when imported records omit some IDs", async () => {
   await store.replace([{ ...deck }, { ...deck, id: 1, name: "Explicit" }]);
   expect(await store.decks()).toHaveLength(2);
 });
+it("restores a just-deleted deck with its id and dates, without overwriting", async () => {
+  const store = new BrowserStore(new IDBFactory(), "undo");
+  const kept = await store.save(deck);
+  await store.delete(kept.id!);
+  const revision = (await store.state()).revision;
+  expect(await store.restore(kept)).toEqual(kept);
+  expect(await store.decks()).toEqual([kept]);
+  expect((await store.state()).revision).toBe(revision + 1);
+  await expect(store.restore({ ...kept, name: "Clash" })).rejects.toThrow(
+    "could not be restored",
+  );
+  expect((await store.decks())[0].name).toBe("Answers");
+  await expect(store.restore({ ...deck })).rejects.toThrow("saved deck");
+});
