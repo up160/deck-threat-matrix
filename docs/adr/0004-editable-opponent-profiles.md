@@ -1,8 +1,8 @@
 # ADR 0004: Editable opponent profiles stored with the device library
 
-**Status:** Proposed
+**Status:** Accepted by the owner on 14 December 2026
 **Date:** 14 December 2026
-**Decider:** Owner (approval pending)
+**Decider:** Owner
 **Builds on:** ADR 0003 (browser-local storage and backups). ADR 0002 is unchanged.
 
 ## Context
