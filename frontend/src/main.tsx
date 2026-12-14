@@ -7,6 +7,7 @@ import { api } from "./services/application";
 import { MatchupOverview } from "./MatchupOverview";
 import { tabKeyTarget } from "./tabKeys";
 import { LibraryTools } from "./LibraryTools";
+import { comparisonDecks } from "./services/comparisons";
 import { forgetDeletedDeck, hasUnsavedEdits } from "./deckPanels";
 
 const blank = (): Deck => ({
@@ -869,7 +870,7 @@ function App() {
             >
               Analyse against all my decks{" "}
               <span className="count">
-                {library.filter((d) => d.include_in_comparisons).length}
+                {comparisonDecks(library, opponent.id).length}
               </span>
             </button>
           </div>

@@ -6,11 +6,12 @@ import { recommend } from "../analysis/recommendations";
 import { blast, bracketAdvisory, markdown } from "../analysis/report";
 import type { DeckAnalysis, DeckInput, Report } from "../analysis/model";
 import { overview } from "../analysis/overview";
+import { comparisonDecks, comparisonGap } from "./comparisons";
 const store = new BrowserStore(),
   client = new ScryfallClient(store);
 let busy = false;
 type Input = {
-  opponent: DeckInput;
+  opponent: DeckInput & { id?: unknown };
   mine: DeckInput;
   environment: "B2" | "B3";
   profile: string;
@@ -55,13 +56,10 @@ globalThis.onmessage = async (
       throw new Error("Unknown opponent profile.");
     if (!input.opponent.text.trim() || input.opponent.text.length > 60000)
       throw new Error("Opponent list must contain text, up to 60 KB.");
-    const decks = all
-      ? (await store.decks()).filter((d) => d.include_in_comparisons)
-      : [];
-    if (all && !decks.length)
-      throw new Error(
-        "Save at least one deck with Include in my comparisons enabled.",
-      );
+    const library = all ? await store.decks() : [];
+    const decks = comparisonDecks(library, input.opponent.id);
+    const gap = all ? comparisonGap(library, input.opponent.id) : null;
+    if (gap) throw new Error(gap);
     const opponent = await analyseDeck(input.opponent, client);
     if (all) {
       const results = [];
