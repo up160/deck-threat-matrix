@@ -15,7 +15,7 @@ A local-first Commander deck analysis app that explains observed threats, releva
 - Curated recommendation catalogue with editable rules. Up to five suggested changes, including zero. Exact candidate cuts have reasons and uncertainty. Partial-list recommendations are provisional; never cut the commander, basic mana infrastructure or an identified core engine simply for low tag count.
 - Small verified combo catalogue; all other detected patterns explicitly labelled synergy or engine. Distinguish combo from deterministic win and describe prerequisites and limitations.
 - Save decks with name, commander, bracket, owner, list, notes, updated date and explicit inclusion in personal bulk comparisons. Support editing and deletion.
-- Export reports as copied Markdown and downloadable JSON.
+- Export reports as copied Markdown and downloadable JSON. Export the library comparison table as a downloadable CSV (cells that start with a formula character are neutralised) or copied Markdown.
 - Calibration uses synthetic test decks and real user lists when available. No simulated multiplayer results are claimed.
 
 ## Card data and parsing

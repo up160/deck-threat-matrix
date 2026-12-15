@@ -441,6 +441,9 @@ textarea {
   gap: 8px;
   flex-wrap: wrap;
 }
+.results > .export-buttons {
+  margin: 0 0 14px;
+}
 .tabs {
   display: flex;
   gap: 3px;

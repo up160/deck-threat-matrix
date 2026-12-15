@@ -3,6 +3,7 @@ import { createRoot } from "react-dom/client";
 import { listSummary } from "./listSummary";
 import { readDeckFile } from "./deckFile";
 import { openAllDetails } from "./printing";
+import { comparisonCsv, comparisonMarkdown } from "./comparisonExport";
 import { fixCardName } from "./fixCardName";
 import { revealResults } from "./revealResults";
 import { reportFilename } from "./reportFilename";
@@ -1238,6 +1239,35 @@ function App() {
               Observed coverage rankings, not predicted win rates. Confidence
               and missing cards matter.
             </p>
+            <div className="export-buttons">
+              <button
+                className="secondary"
+                onClick={() =>
+                  download(
+                    comparisonCsv(bulk),
+                    "deck-threat-library-comparison.csv",
+                    "text/csv",
+                  )
+                }
+              >
+                Download CSV
+              </button>
+              <button
+                className="secondary"
+                onClick={() => {
+                  navigator.clipboard
+                    .writeText(comparisonMarkdown(bulk))
+                    .then(() => setMessage("Comparison table copied."))
+                    .catch(() =>
+                      setError(
+                        "Clipboard unavailable. Use Download CSV instead.",
+                      ),
+                    );
+                }}
+              >
+                Copy Markdown
+              </button>
+            </div>
             <div className="table-wrap">
               <table>
                 <thead>
