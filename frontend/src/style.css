@@ -296,6 +296,8 @@ textarea {
 }
 .upload {
   display: inline-flex;
+  align-items: center;
+  justify-content: center;
   cursor: pointer;
   padding: 7px 10px;
   border: 1px solid #3a485f;
