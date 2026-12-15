@@ -56,3 +56,17 @@ it("labels the skipped duplicate too", () => {
     "Includes Atraxa (Priya). Skipping Atraxa (Sam), the opponent's own deck.",
   );
 });
+import { comparisonToggle } from "../src/services/comparisons";
+it("offers Leave out for an included deck and Include for a left-out one", () => {
+  expect(comparisonToggle(library, 1)).toEqual({
+    label: "Leave out",
+    include: false,
+  });
+  expect(comparisonToggle(library, 3)).toEqual({
+    label: "Include",
+    include: true,
+  });
+});
+it("offers no toggle for a deck that is no longer saved", () => {
+  expect(comparisonToggle(library, 99)).toBeNull();
+});

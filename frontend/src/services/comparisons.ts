@@ -56,3 +56,17 @@ export function comparisonNote(library: Deck[], opponentId?: unknown): string {
     ? `${list} Skipping ${skippedLabels.join(", ")}, the opponent's own deck.`
     : list;
 }
+/**
+ * What the toggle on a results row should offer for a saved deck: null when
+ * the deck is no longer in the library.
+ */
+export function comparisonToggle(
+  library: Deck[],
+  id: number,
+): { label: "Leave out" | "Include"; include: boolean } | null {
+  const deck = library.find((d) => d.id === id);
+  if (!deck) return null;
+  return deck.include_in_comparisons
+    ? { label: "Leave out", include: false }
+    : { label: "Include", include: true };
+}

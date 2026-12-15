@@ -7,6 +7,7 @@ import { fixCardName, fixCommanderField } from "./fixCardName";
 import { revealResults } from "./revealResults";
 import { reportFilename } from "./reportFilename";
 import type { Deck, Report, Analysis, Row } from "./types";
+import { comparisonToggle } from "./services/comparisons";
 import { comparisonCsv, comparisonMarkdown } from "./comparisonExport";
 import "./style.css";
 import "./print.css";
@@ -943,6 +944,30 @@ function App() {
       setError(String(e));
     }
   }
+  async function setIncluded(id: number, include: boolean) {
+    const stored = library.find((d) => d.id === id);
+    if (!stored) return;
+    setError("");
+    try {
+      await api<Deck>(
+        "/decks/" + id,
+        { ...stored, include_in_comparisons: include },
+        "PUT",
+      );
+      setLibrary(await api<Deck[]>("/decks"));
+      const sync = (d: Deck) =>
+        d.id === id ? { ...d, include_in_comparisons: include } : d;
+      setOpponent(sync);
+      setMine(sync);
+      setMessage(
+        include
+          ? `“${stored.name}” will be included in library comparisons.`
+          : `“${stored.name}” will be left out of future library comparisons.`,
+      );
+    } catch (e) {
+      setError(String(e));
+    }
+  }
   async function remove(deck: Deck) {
     try {
       const id = deck.id!;
@@ -1339,16 +1364,33 @@ function App() {
                       <td>{row.confidence}</td>
                       <td>{row.weakness}</td>
                       <td>
-                        <button
-                          className="secondary"
-                          onClick={() => {
-                            setReport(row.report);
-                            setTab(tabs[0]);
-                            setReveal("report");
-                          }}
-                        >
-                          Open report
-                        </button>
+                        <div className="row-actions">
+                          <button
+                            className="secondary"
+                            onClick={() => {
+                              setReport(row.report);
+                              setTab(tabs[0]);
+                              setReveal("report");
+                            }}
+                          >
+                            Open report
+                          </button>
+                          {(() => {
+                            const toggle = comparisonToggle(library, row.id);
+                            return (
+                              toggle && (
+                                <button
+                                  className="secondary"
+                                  onClick={() =>
+                                    void setIncluded(row.id, toggle.include)
+                                  }
+                                >
+                                  {toggle.label}
+                                </button>
+                              )
+                            );
+                          })()}
+                        </div>
                       </td>
                     </tr>
                   ))}
