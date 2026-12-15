@@ -1,10 +1,12 @@
 import React, { useEffect, useRef, useState } from "react";
 import { createRoot } from "react-dom/client";
 import { listSummary } from "./listSummary";
+import { openAllDetails } from "./printing";
 import { revealResults } from "./revealResults";
 import { reportFilename } from "./reportFilename";
 import type { Deck, Report, Analysis, Row } from "./types";
 import "./style.css";
+import "./print.css";
 import { draftHasContent, reconcileDraft, type Draft } from "./draft";
 import { api } from "./services/application";
 import { MatchupOverview } from "./MatchupOverview";
@@ -701,6 +703,22 @@ function App() {
     );
     setReveal(null);
   }, [reveal]);
+  useEffect(() => {
+    let close: (() => void) | null = null;
+    const before = () => {
+      close = openAllDetails(document);
+    };
+    const after = () => {
+      close?.();
+      close = null;
+    };
+    window.addEventListener("beforeprint", before);
+    window.addEventListener("afterprint", after);
+    return () => {
+      window.removeEventListener("beforeprint", before);
+      window.removeEventListener("afterprint", after);
+    };
+  }, []);
   const panels = useRef({ opponent, mine });
   panels.current = { opponent, mine };
   function notifyWithUndo(text: string, run: () => Promise<void> | void) {
@@ -1196,6 +1214,9 @@ function App() {
                 </small>
               </div>
               <div className="export-buttons">
+                <button className="secondary" onClick={() => window.print()}>
+                  Print / save as PDF
+                </button>
                 <button className="secondary" onClick={() => void copy()}>
                   Copy Markdown
                 </button>

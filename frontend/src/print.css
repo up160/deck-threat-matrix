@@ -1,0 +1,67 @@
+@media print {
+  :root {
+    color-scheme: light;
+  }
+  html,
+  body {
+    background: #fff !important;
+    color: #000;
+    font-size: 11pt;
+  }
+  header,
+  footer,
+  .intro,
+  .input-fieldset,
+  .analyse-bar,
+  .empty-state,
+  .export-buttons,
+  .tabs,
+  .notices,
+  .library-tools,
+  .swap-decks,
+  [data-print="hide"] {
+    display: none !important;
+  }
+  main {
+    max-width: none;
+    padding: 0;
+  }
+  .results {
+    border: 0;
+    padding: 0;
+    margin: 0;
+  }
+  .report-content {
+    padding-top: 12pt;
+  }
+  *:not(html):not(body) {
+    background: transparent !important;
+    color: #000 !important;
+    box-shadow: none !important;
+    border-color: #777 !important;
+  }
+  .badge {
+    border: 1px solid #000 !important;
+  }
+  .stats,
+  .blast-grid,
+  .evidence-columns {
+    grid-template-columns: 1fr 1fr;
+  }
+  .change-card,
+  .evidence-card,
+  .engine-card,
+  .score-row,
+  .match-row,
+  tr {
+    break-inside: avoid;
+  }
+  h2,
+  h3,
+  h4 {
+    break-after: avoid;
+  }
+  a {
+    text-decoration: underline;
+  }
+}
