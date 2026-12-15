@@ -333,11 +333,13 @@ function Warnings({
         const found = suggestions[c.input];
         const done = typeof found === "object" ? found.fixed : undefined;
         return (
-          <p key={c.input}>
-            <strong>Unresolved:</strong> {c.quantity} {c.input} — {c.reason}
+          <p key={c.input} className="unresolved-row">
+            <strong>Unresolved:</strong>
+            <span>
+              {c.quantity} {c.input} — {c.reason}
+            </span>
             {c.reason !== "service unavailable" && !done && (
               <>
-                {" "}
                 <button
                   type="button"
                   className="text-button"
@@ -348,7 +350,9 @@ function Warnings({
                 </button>
               </>
             )}
-            {done && <> Replaced with {done}. Analyse again to update.</>}
+            {done && (
+              <span>Replaced with {done}. Analyse again to update.</span>
+            )}
             {typeof found === "object" && !done && (
               <span className="suggestions">
                 {found.names.length === 0 && " No similar names found."}
