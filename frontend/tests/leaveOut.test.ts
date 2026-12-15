@@ -31,3 +31,17 @@ describe("leaveOutLabel", () => {
     expect(leaveOutLabel(deck(1, { name: " " }))).toBe("Unnamed deck");
   });
 });
+
+import { includeAgain } from "../src/leaveOut";
+describe("includeAgain", () => {
+  it("switches the flag back on for the matching panel deck only", () => {
+    const off = deck(1, { include_in_comparisons: false });
+    expect(includeAgain(off, 1).include_in_comparisons).toBe(true);
+    const other = deck(2, { include_in_comparisons: false });
+    expect(includeAgain(other, 1)).toBe(other);
+  });
+  it("undoes leaveOut", () => {
+    const d = deck(1);
+    expect(includeAgain(leaveOut(d, 1), 1)).toEqual(d);
+  });
+});
