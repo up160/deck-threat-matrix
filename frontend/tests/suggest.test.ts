@@ -78,3 +78,32 @@ describe("fixCardName", () => {
     );
   });
 });
+
+import { fixCommanderField } from "../src/fixCardName";
+
+describe("fixCommanderField", () => {
+  it("replaces the matching name, ignoring case", () => {
+    expect(
+      fixCommanderField(
+        "kenrith the returned",
+        "Kenrith The Returned",
+        "Kenrith, the Returned King",
+      ),
+    ).toBe("Kenrith, the Returned King");
+  });
+  it("replaces one partner and keeps the other", () => {
+    expect(
+      fixCommanderField(
+        "Tymna the Weaver; Thrasios Triton",
+        "Thrasios Triton",
+        "Thrasios, Triton Hero",
+      ),
+    ).toBe("Tymna the Weaver; Thrasios, Triton Hero");
+  });
+  it("leaves the field untouched when nothing matches", () => {
+    expect(fixCommanderField("Atraxa;  Sol", "Zzz", "Yyy")).toBe(
+      "Atraxa;  Sol",
+    );
+    expect(fixCommanderField("", "Zzz", "Yyy")).toBe("");
+  });
+});

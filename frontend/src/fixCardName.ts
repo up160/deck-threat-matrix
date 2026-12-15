@@ -17,3 +17,21 @@ export function fixCardName(text: string, from: string, to: string): string {
     })
     .join("\n");
 }
+/**
+ * Replace a name in the Commander field, which holds partners separated by
+ * semicolons. Matches ignoring case and surrounding spaces; other entries and
+ * the field itself are left alone when nothing matches.
+ */
+export function fixCommanderField(
+  commander: string,
+  from: string,
+  to: string,
+): string {
+  const wanted = from.trim().toLowerCase();
+  if (!commander.split(";").some((n) => n.trim().toLowerCase() === wanted))
+    return commander;
+  return commander
+    .split(";")
+    .map((n) => (n.trim().toLowerCase() === wanted ? to : n.trim()))
+    .join("; ");
+}

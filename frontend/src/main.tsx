@@ -3,7 +3,7 @@ import { createRoot } from "react-dom/client";
 import { listSummary } from "./listSummary";
 import { readDeckFile } from "./deckFile";
 import { openAllDetails } from "./printing";
-import { fixCardName } from "./fixCardName";
+import { fixCardName, fixCommanderField } from "./fixCardName";
 import { revealResults } from "./revealResults";
 import { reportFilename } from "./reportFilename";
 import type { Deck, Report, Analysis, Row } from "./types";
@@ -1345,6 +1345,7 @@ function App() {
                 alterOpponent({
                   ...opponent,
                   text: fixCardName(opponent.text, from, to),
+                  commander: fixCommanderField(opponent.commander, from, to),
                 });
                 setMessage(
                   `Replaced “${from}” with “${to}” in the opponent list.`,
@@ -1356,7 +1357,11 @@ function App() {
               label="My deck"
               onError={setError}
               onFix={(from, to) => {
-                alterMine({ ...mine, text: fixCardName(mine.text, from, to) });
+                alterMine({
+                  ...mine,
+                  text: fixCardName(mine.text, from, to),
+                  commander: fixCommanderField(mine.commander, from, to),
+                });
                 setMessage(`Replaced “${from}” with “${to}” in my deck list.`);
               }}
             />
