@@ -1118,3 +1118,15 @@ textarea.dropping {
   gap: 6px;
   vertical-align: middle;
 }
+.leave-out {
+  display: block;
+  margin-left: auto;
+  text-align: right;
+}
+@media (max-width: 650px) {
+  .leave-out {
+    margin-left: 0;
+    text-align: left;
+    padding-left: 0;
+  }
+}

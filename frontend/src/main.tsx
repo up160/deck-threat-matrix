@@ -18,6 +18,7 @@ import { tabKeyTarget } from "./tabKeys";
 import { Notices } from "./Notices";
 import { LibraryTools } from "./LibraryTools";
 import { comparisonDecks, comparisonNote } from "./services/comparisons";
+import { leaveOut, leaveOutLabel } from "./leaveOut";
 import { ProfileEditor } from "./ProfileEditor";
 import type { OpponentProfile } from "./profiles";
 import {
@@ -909,6 +910,22 @@ function App() {
       setError(String(e));
     }
   }
+  async function leaveOutOfComparisons(stored: Deck) {
+    setError("");
+    try {
+      await api<Deck>(
+        "/decks/" + stored.id,
+        { ...stored, include_in_comparisons: false },
+        "PUT",
+      );
+      setLibrary(await api<Deck[]>("/decks"));
+      setOpponent((d) => leaveOut(d, stored.id!));
+      setMine((d) => leaveOut(d, stored.id!));
+      setMessage(`Left “${stored.name}” out of library comparisons.`);
+    } catch (e) {
+      setError(String(e));
+    }
+  }
   async function remove(deck: Deck) {
     try {
       const id = deck.id!;
@@ -1221,6 +1238,16 @@ function App() {
             Only uncached card names are sent to Scryfall.
             <br />
             {comparisonNote(library, opponent.id)}
+            {comparisonDecks(library, opponent.id).map((d) => (
+              <button
+                type="button"
+                className="text-button leave-out"
+                key={d.id}
+                onClick={() => void leaveOutOfComparisons(d)}
+              >
+                Leave out {leaveOutLabel(d)}
+              </button>
+            ))}
           </small>
         </div>
         {busy && (
