@@ -7,6 +7,7 @@ import { fixCardName, fixCommanderField } from "./fixCardName";
 import { revealResults } from "./revealResults";
 import { reportFilename } from "./reportFilename";
 import type { Deck, Report, Analysis, Row } from "./types";
+import { comparisonToggle } from "./services/comparisons";
 import { comparisonCsv, comparisonMarkdown } from "./comparisonExport";
 import "./style.css";
 import "./print.css";
@@ -17,11 +18,7 @@ import { swapDecks } from "./swapDecks";
 import { tabKeyTarget } from "./tabKeys";
 import { Notices } from "./Notices";
 import { LibraryTools } from "./LibraryTools";
-import {
-  comparisonDecks,
-  comparisonNote,
-  comparisonToggle,
-} from "./services/comparisons";
+import { comparisonDecks, comparisonNote } from "./services/comparisons";
 import { leaveOut, leaveOutLabel } from "./leaveOut";
 import { ProfileEditor } from "./ProfileEditor";
 import type { OpponentProfile } from "./profiles";
