@@ -36,3 +36,23 @@ it("says so when no decks are included", () => {
     "No saved decks are included yet.",
   );
 });
+it("tells decks with the same name apart by owner, then by number", () => {
+  const a = { ...deck(1), name: "Atraxa", owner: "Sam" };
+  const b = { ...deck(2), name: "Atraxa", owner: "Priya" };
+  const c = { ...deck(3), name: "Atraxa", owner: "Priya" };
+  const d = { ...deck(4), name: "Atraxa", owner: "" };
+  expect(comparisonNote([a, b])).toBe("Includes Atraxa (Sam), Atraxa (Priya).");
+  expect(comparisonNote([b, c])).toBe(
+    "Includes Atraxa (Priya) #1, Atraxa (Priya) #2.",
+  );
+  expect(comparisonNote([a, d])).toBe(
+    "Includes Atraxa (Sam), Atraxa (no owner).",
+  );
+});
+it("labels the skipped duplicate too", () => {
+  const a = { ...deck(1), name: "Atraxa", owner: "Sam" };
+  const b = { ...deck(2), name: "Atraxa", owner: "Priya" };
+  expect(comparisonNote([a, b], 1)).toBe(
+    "Includes Atraxa (Priya). Skipping Atraxa (Sam), the opponent's own deck.",
+  );
+});
