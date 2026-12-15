@@ -60,3 +60,21 @@ export function undoDeletedPanel(
 ): Deck {
   return samePanel(current, afterDelete) ? before : current;
 }
+/**
+ * Panel contents after undoing a Clear: a panel still empty gets its old
+ * contents back; one filled in since is left alone.
+ */
+export function undoClearedPanel(before: Deck, current: Deck): Deck {
+  const empty =
+    current.id === undefined &&
+    [
+      current.name,
+      current.commander,
+      current.text,
+      current.owner,
+      current.notes,
+    ]
+      .map((value) => value.trim())
+      .every((value) => !value);
+  return empty ? before : current;
+}
