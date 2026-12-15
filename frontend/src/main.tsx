@@ -7,6 +7,7 @@ import { fixCardName, fixCommanderField } from "./fixCardName";
 import { revealResults } from "./revealResults";
 import { reportFilename } from "./reportFilename";
 import type { Deck, Report, Analysis, Row } from "./types";
+import { comparisonCsv, comparisonMarkdown } from "./comparisonExport";
 import "./style.css";
 import "./print.css";
 import { draftHasContent, reconcileDraft, type Draft } from "./draft";
@@ -1244,6 +1245,35 @@ function App() {
               Observed coverage rankings, not predicted win rates. Confidence
               and missing cards matter.
             </p>
+            <div className="export-buttons">
+              <button
+                className="secondary"
+                onClick={() =>
+                  download(
+                    comparisonCsv(bulk),
+                    "deck-threat-library-comparison.csv",
+                    "text/csv",
+                  )
+                }
+              >
+                Download CSV
+              </button>
+              <button
+                className="secondary"
+                onClick={() => {
+                  navigator.clipboard
+                    .writeText(comparisonMarkdown(bulk))
+                    .then(() => setMessage("Comparison table copied."))
+                    .catch(() =>
+                      setError(
+                        "Clipboard unavailable. Use Download CSV instead.",
+                      ),
+                    );
+                }}
+              >
+                Copy Markdown
+              </button>
+            </div>
             <div className="table-wrap">
               <table>
                 <thead>
