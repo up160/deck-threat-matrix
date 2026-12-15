@@ -1,4 +1,5 @@
 import { BrowserStore } from "./storage";
+import { ScryfallClient } from "./scryfall";
 import { validateDeck } from "./backup";
 import { parseDraft } from "../draft";
 import {
@@ -8,6 +9,7 @@ import {
   validateProfile,
 } from "../profiles";
 const store = new BrowserStore();
+let suggestions: ScryfallClient | undefined;
 let worker: Worker | undefined;
 let nextId = 0;
 const pending = new Map<
@@ -110,6 +112,10 @@ export async function api<T>(
     } else if (verb === "PUT")
       result = await store.save({ ...validateDeck(body), id });
     else throw new Error("Unsupported library operation.");
+  } else if (path === "/suggest" && verb === "POST") {
+    suggestions ??= new ScryfallClient(store);
+    const name = String((body as { name?: unknown } | undefined)?.name ?? "");
+    result = await suggestions.suggest(name);
   } else if (path === "/analyse" || path === "/analyse-all")
     result = await analyse(body, path === "/analyse-all");
   else throw new Error("Unknown local application operation.");

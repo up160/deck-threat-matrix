@@ -120,6 +120,48 @@ export class ScryfallClient implements CardProvider {
       }
     }
   }
+  /**
+   * Card names that might be what an unresolved name meant, from Scryfall's
+   * autocomplete. Only called when the user asks, so nothing extra is sent
+   * automatically. Retries with a shorter prefix when the full name finds
+   * nothing: fewer trailing words, or a shorter prefix of a one-word name.
+   */
+  async suggest(name: string): Promise<string[]> {
+    const trimmed = name.trim();
+    if (trimmed.length < 2) return [];
+    const queries = [trimmed];
+    const words = trimmed.split(/\s+/);
+    if (words.length === 1) {
+      const prefix = trimmed.slice(
+        0,
+        Math.max(4, Math.ceil(trimmed.length * 0.6)),
+      );
+      if (prefix.length < trimmed.length) queries.push(prefix);
+    } else
+      for (let n = words.length - 1; n >= Math.max(1, words.length - 2); n--) {
+        const shorter = words.slice(0, n).join(" ");
+        if (shorter.length >= 4) queries.push(shorter);
+      }
+    for (const q of queries) {
+      const response = await this.request(
+        "GET",
+        "/cards/autocomplete?" + new URLSearchParams({ q }),
+      );
+      if (response.status !== 200) continue;
+      let data: unknown;
+      try {
+        data = await response.json();
+      } catch {
+        throw new CardServiceError("Scryfall returned unreadable data.");
+      }
+      const names = (data as { data?: unknown }).data;
+      if (Array.isArray(names) && names.length)
+        return names
+          .filter((n): n is string => typeof n === "string")
+          .slice(0, 5);
+    }
+    return [];
+  }
   async resolve(name: string): Promise<[CardData | null, string]> {
     const cached = await this.store.cached(name);
     if (cached.hit) {
