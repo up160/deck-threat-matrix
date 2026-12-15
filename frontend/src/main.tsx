@@ -16,7 +16,7 @@ import { swapDecks } from "./swapDecks";
 import { tabKeyTarget } from "./tabKeys";
 import { Notices } from "./Notices";
 import { LibraryTools } from "./LibraryTools";
-import { comparisonDecks } from "./services/comparisons";
+import { comparisonDecks, comparisonNote } from "./services/comparisons";
 import { ProfileEditor } from "./ProfileEditor";
 import type { OpponentProfile } from "./profiles";
 import {
@@ -1218,6 +1218,8 @@ function App() {
             Stored on this device. No connection to your Mac.
             <br />
             Only uncached card names are sent to Scryfall.
+            <br />
+            {comparisonNote(library, opponent.id)}
           </small>
         </div>
         {busy && (
