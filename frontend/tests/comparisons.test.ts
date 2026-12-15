@@ -22,3 +22,17 @@ it("explains when nothing is left to compare", () => {
   expect(comparisonGap([deck(1)], 1)).toMatch(/opponent's own saved deck/);
   expect(comparisonGap([deck(3, false)])).toMatch(/Save at least one deck/);
 });
+import { comparisonNote } from "../src/services/comparisons";
+it("lists the decks that will be compared", () => {
+  expect(comparisonNote(library)).toBe("Includes Deck 1, Deck 2.");
+});
+it("names the opponent's own deck as skipped", () => {
+  expect(comparisonNote(library, 1)).toBe(
+    "Includes Deck 2. Skipping Deck 1, the opponent's own deck.",
+  );
+});
+it("says so when no decks are included", () => {
+  expect(comparisonNote([deck(1, false)])).toBe(
+    "No saved decks are included yet.",
+  );
+});
