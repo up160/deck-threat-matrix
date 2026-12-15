@@ -1,6 +1,7 @@
 import React, { useEffect, useRef, useState } from "react";
 import { createRoot } from "react-dom/client";
 import { listSummary } from "./listSummary";
+import { reportFilename } from "./reportFilename";
 import type { Deck, Report, Analysis, Row } from "./types";
 import "./style.css";
 import { draftHasContent, reconcileDraft, type Draft } from "./draft";
@@ -1155,7 +1156,11 @@ function App() {
                   onClick={() =>
                     download(
                       report.markdown,
-                      "deck-threat-report.md",
+                      reportFilename(
+                        report.opponent.name,
+                        report.mine.name,
+                        "md",
+                      ),
                       "text/markdown",
                     )
                   }
@@ -1167,7 +1172,11 @@ function App() {
                   onClick={() =>
                     download(
                       JSON.stringify(report, null, 2),
-                      "deck-threat-report.json",
+                      reportFilename(
+                        report.opponent.name,
+                        report.mine.name,
+                        "json",
+                      ),
                       "application/json",
                     )
                   }
