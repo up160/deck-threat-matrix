@@ -1100,3 +1100,11 @@ textarea.dropping {
   outline: 3px dashed #78c8f3;
   outline-offset: 2px;
 }
+
+.suggestions {
+  display: inline-flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-left: 8px;
+  vertical-align: middle;
+}
