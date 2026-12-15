@@ -1,6 +1,7 @@
 import React, { useEffect, useRef, useState } from "react";
 import { createRoot } from "react-dom/client";
 import { listSummary } from "./listSummary";
+import { readDeckFile } from "./deckFile";
 import { revealResults } from "./revealResults";
 import { reportFilename } from "./reportFilename";
 import type { Deck, Report, Analysis, Row } from "./types";
@@ -75,6 +76,7 @@ function DeckPanel({
   onError: (s: string) => void;
 }) {
   const [meta, setMeta] = useState(false);
+  const [dropping, setDropping] = useState(false);
   const change = (key: keyof Deck, value: unknown) =>
     setDeck({ ...deck, [key]: value });
   return (
@@ -141,8 +143,27 @@ function DeckPanel({
         </label>
       </div>
       <label className="list-label">
-        Deck list <span>Plain text · quantities optional</span>
+        Deck list{" "}
+        <span>Plain text · quantities optional · drop a .txt file here</span>
         <textarea
+          className={dropping ? "dropping" : undefined}
+          onDragOver={(e) => {
+            if (!e.dataTransfer.types.includes("Files")) return;
+            e.preventDefault();
+            setDropping(true);
+          }}
+          onDragLeave={() => setDropping(false)}
+          onDrop={async (e) => {
+            setDropping(false);
+            const file = e.dataTransfer.files[0];
+            if (!file) return;
+            e.preventDefault();
+            try {
+              change("text", await readDeckFile(file));
+            } catch (error) {
+              onError(String(error));
+            }
+          }}
           aria-label={side + " deck list"}
           spellCheck={false}
           value={deck.text}
@@ -161,13 +182,7 @@ function DeckPanel({
             onChange={async (e) => {
               try {
                 const file = e.target.files?.[0];
-                if (file) {
-                  if (file.size > 60000)
-                    throw new Error(
-                      "Please use a text file smaller than 60 KB.",
-                    );
-                  change("text", await file.text());
-                }
+                if (file) change("text", await readDeckFile(file));
               } catch (error) {
                 onError(String(error));
               }
