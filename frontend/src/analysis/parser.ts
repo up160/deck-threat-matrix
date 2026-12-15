@@ -8,14 +8,22 @@ export function cleanLine(line: string): [string, number] {
   const match = line
     .trim()
     .replace(/^\uFEFF/, "")
-    .match(/^(\d+)\s*x?\s+(.+)$/i);
-  const quantity = match ? Number(match[1]) : 1;
-  const name = (match ? match[2] : line.trim())
+    .match(/^(\d+)\s*[x\u00d7]?\s+(.+)$/i);
+  const trailing = match
+    ? null
+    : line.trim().match(/^(.+?)\s+[x\u00d7]\s*(\d+)$/i);
+  const quantity = match
+    ? Number(match[1])
+    : trailing
+      ? Number(trailing[2])
+      : 1;
+  const name = (match ? match[2] : trailing ? trailing[1] : line.trim())
     .replace(
       /\s+(?:\([A-Za-z0-9]{2,8}\)|\[[A-Za-z0-9]{2,8}\])(?:\s+[A-Za-z0-9★-]+)?(?:\s+.*)?$/,
       "",
     )
     .replace(/\s+(?:\*[^*]*\*|#.*|!.*|\[foil\]|\(foil\))\s*$/i, "")
+    .replace(/\s+\^[^^]*\^\s*$/, "")
     .trim();
   return [name, quantity];
 }
@@ -31,6 +39,7 @@ export function parseDeck(text: string, commander = ""): ParsedDeck {
     const line = raw.trim();
     if (!line) {
       if (section === "commander" && result.commanders.length) section = "main";
+      if (section === "meta") section = "main";
       continue;
     }
     const heading = line
@@ -50,6 +59,27 @@ export function parseDeck(text: string, commander = ""): ParsedDeck {
       continue;
     }
     if (line.startsWith("#") || line.startsWith("//")) continue;
+    if (/^about$/i.test(line)) {
+      section = "meta";
+      continue;
+    }
+    if (section === "meta") continue;
+    const inline = line.match(/^commanders?\s*:\s*(.+)$/i);
+    if (inline) {
+      for (const part of inline[1].split(";")) {
+        const [name] = cleanLine(part);
+        if (!name) continue;
+        if (!result.commanders.includes(name)) result.commanders.push(name);
+        result.cards.set(name, 1);
+      }
+      continue;
+    }
+    if (
+      /^(?:total\s*:.*|(?:creatures?|instants?|sorcer(?:y|ies)|artifacts?|enchantments?|planeswalkers?|lands?|battles?|other|spells?)\s*\(\d+\))$/i.test(
+        line,
+      )
+    )
+      continue;
     if (section === "excluded" || line.toUpperCase().startsWith("SB:")) {
       result.excluded.push(line);
       continue;
