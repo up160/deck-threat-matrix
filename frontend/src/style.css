@@ -1130,3 +1130,8 @@ textarea.dropping {
     padding-left: 0;
   }
 }
+.row-actions {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
