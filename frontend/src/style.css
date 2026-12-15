@@ -1090,3 +1090,5 @@ footer p {
 }
 
 h2[tabindex="-1"]{scroll-margin-top:72px}h2[tabindex="-1"]:focus{outline:none}
+
+.suggestions{display:inline-flex;flex-wrap:wrap;gap:6px;margin-left:8px;vertical-align:middle}

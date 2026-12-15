@@ -1,6 +1,7 @@
 import React, { useEffect, useRef, useState } from "react";
 import { createRoot } from "react-dom/client";
 import { listSummary } from "./listSummary";
+import { fixCardName } from "./fixCardName";
 import { revealResults } from "./revealResults";
 import { reportFilename } from "./reportFilename";
 import type { Deck, Report, Analysis, Row } from "./types";
@@ -273,7 +274,31 @@ function DeckPanel({
     </section>
   );
 }
-function Warnings({ deck, label }: { deck: Analysis; label: string }) {
+type Suggestion = { names: string[]; fixed?: string } | "loading" | "error";
+function Warnings({
+  deck,
+  label,
+  onFix,
+  onError,
+}: {
+  deck: Analysis;
+  label: string;
+  onFix: (from: string, to: string) => void;
+  onError: (message: string) => void;
+}) {
+  const [suggestions, setSuggestions] = useState<Record<string, Suggestion>>(
+    {},
+  );
+  async function suggest(input: string) {
+    setSuggestions((s) => ({ ...s, [input]: "loading" }));
+    try {
+      const names = await api<string[]>("/suggest", { name: input });
+      setSuggestions((s) => ({ ...s, [input]: { names } }));
+    } catch (e) {
+      setSuggestions((s) => ({ ...s, [input]: "error" }));
+      onError(String(e));
+    }
+  }
   return (
     <details className="notice">
       <summary>
@@ -287,11 +312,50 @@ function Warnings({ deck, label }: { deck: Analysis; label: string }) {
       {deck.warnings.map((w, i) => (
         <p key={i}>{w}</p>
       ))}
-      {deck.unmatched.map((c) => (
-        <p key={c.input}>
-          <strong>Unresolved:</strong> {c.quantity} {c.input} — {c.reason}
-        </p>
-      ))}
+      {deck.unmatched.map((c) => {
+        const found = suggestions[c.input];
+        const done = typeof found === "object" ? found.fixed : undefined;
+        return (
+          <p key={c.input}>
+            <strong>Unresolved:</strong> {c.quantity} {c.input} — {c.reason}
+            {c.reason !== "service unavailable" && !done && (
+              <>
+                {" "}
+                <button
+                  type="button"
+                  className="text-button"
+                  disabled={found === "loading"}
+                  onClick={() => void suggest(c.input)}
+                >
+                  {found === "loading" ? "Looking…" : "Did you mean…?"}
+                </button>
+              </>
+            )}
+            {done && <> Replaced with {done}. Analyse again to update.</>}
+            {typeof found === "object" && !done && (
+              <span className="suggestions">
+                {found.names.length === 0 && " No similar names found."}
+                {found.names.map((name) => (
+                  <button
+                    type="button"
+                    className="secondary"
+                    key={name}
+                    onClick={() => {
+                      onFix(c.input, name);
+                      setSuggestions((s) => ({
+                        ...s,
+                        [c.input]: { names: found.names, fixed: name },
+                      }));
+                    }}
+                  >
+                    {name}
+                  </button>
+                ))}
+              </span>
+            )}
+          </p>
+        );
+      })}
       {deck.normalisations.map((c) => (
         <p key={c.input}>
           <strong>Normalised:</strong> {c.input} → {c.matched} ({c.method})
@@ -1233,8 +1297,29 @@ function App() {
                 </button>
               </div>
             </div>
-            <Warnings deck={report.opponent} label="Opponent" />
-            <Warnings deck={report.mine} label="My deck" />
+            <Warnings
+              deck={report.opponent}
+              label="Opponent"
+              onError={setError}
+              onFix={(from, to) => {
+                alterOpponent({
+                  ...opponent,
+                  text: fixCardName(opponent.text, from, to),
+                });
+                setMessage(
+                  `Replaced “${from}” with “${to}” in the opponent list.`,
+                );
+              }}
+            />
+            <Warnings
+              deck={report.mine}
+              label="My deck"
+              onError={setError}
+              onFix={(from, to) => {
+                alterMine({ ...mine, text: fixCardName(mine.text, from, to) });
+                setMessage(`Replaced “${from}” with “${to}” in my deck list.`);
+              }}
+            />
             <div className="tabs" role="tablist" aria-label="Report views">
               {tabs.map((t) => (
                 <button
