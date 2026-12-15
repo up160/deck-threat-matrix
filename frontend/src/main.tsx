@@ -18,7 +18,7 @@ import { tabKeyTarget } from "./tabKeys";
 import { Notices } from "./Notices";
 import { LibraryTools } from "./LibraryTools";
 import { comparisonDecks, comparisonNote } from "./services/comparisons";
-import { leaveOut, leaveOutLabel } from "./leaveOut";
+import { includeAgain, leaveOut, leaveOutLabel } from "./leaveOut";
 import { ProfileEditor } from "./ProfileEditor";
 import type { OpponentProfile } from "./profiles";
 import {
@@ -921,7 +921,24 @@ function App() {
       setLibrary(await api<Deck[]>("/decks"));
       setOpponent((d) => leaveOut(d, stored.id!));
       setMine((d) => leaveOut(d, stored.id!));
-      setMessage(`Left “${stored.name}” out of library comparisons.`);
+      notifyWithUndo(
+        `Left “${stored.name}” out of library comparisons.`,
+        async () => {
+          try {
+            await api<Deck>(
+              "/decks/" + stored.id,
+              { ...stored, include_in_comparisons: true },
+              "PUT",
+            );
+            setLibrary(await api<Deck[]>("/decks"));
+            setOpponent((d) => includeAgain(d, stored.id!));
+            setMine((d) => includeAgain(d, stored.id!));
+            setMessage(`Included “${stored.name}” in comparisons again.`);
+          } catch (e) {
+            setError(String(e));
+          }
+        },
+      );
     } catch (e) {
       setError(String(e));
     }
