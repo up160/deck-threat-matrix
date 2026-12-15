@@ -5,20 +5,8 @@
       "oracle_text": "Flying",
       "type_line": "Legendary Creature \u2014 Elf",
       "cmc": 4,
-      "color_identity": [
-        "W",
-        "U",
-        "B",
-        "R",
-        "G"
-      ],
-      "colors": [
-        "W",
-        "U",
-        "B",
-        "R",
-        "G"
-      ],
+      "color_identity": ["W", "U", "B", "R", "G"],
+      "colors": ["W", "U", "B", "R", "G"],
       "mana_cost": "{2}",
       "keywords": [],
       "legalities": {
@@ -97,12 +85,8 @@
       "oracle_text": "Put target creature card from a graveyard onto the battlefield under your control. You lose life equal to its mana value.",
       "type_line": "Sorcery",
       "cmc": 1,
-      "color_identity": [
-        "B"
-      ],
-      "colors": [
-        "B"
-      ],
+      "color_identity": ["B"],
+      "colors": ["B"],
       "mana_cost": "{2}",
       "keywords": [],
       "legalities": {
@@ -117,12 +101,8 @@
       "oracle_text": "When Eternal Witness enters, return target card from your graveyard to your hand.",
       "type_line": "Creature \u2014 Human Shaman",
       "cmc": 3,
-      "color_identity": [
-        "G"
-      ],
-      "colors": [
-        "G"
-      ],
+      "color_identity": ["G"],
+      "colors": ["G"],
       "mana_cost": "{2}",
       "keywords": [],
       "legalities": {
@@ -137,12 +117,8 @@
       "oracle_text": "When Stitcher's Supplier enters or dies, mill three cards.",
       "type_line": "Creature \u2014 Zombie",
       "cmc": 1,
-      "color_identity": [
-        "B"
-      ],
-      "colors": [
-        "B"
-      ],
+      "color_identity": ["B"],
+      "colors": ["B"],
       "mana_cost": "{2}",
       "keywords": [],
       "legalities": {
@@ -157,12 +133,8 @@
       "oracle_text": "Enchant creature card in a graveyard.",
       "type_line": "Enchantment \u2014 Aura",
       "cmc": 2,
-      "color_identity": [
-        "B"
-      ],
-      "colors": [
-        "B"
-      ],
+      "color_identity": ["B"],
+      "colors": ["B"],
       "mana_cost": "{2}",
       "keywords": [],
       "legalities": {
@@ -177,12 +149,8 @@
       "oracle_text": "Each player exiles all creature cards from their graveyard, then sacrifices all creatures they control, then puts all cards they exiled this way onto the battlefield.",
       "type_line": "Sorcery",
       "cmc": 5,
-      "color_identity": [
-        "B"
-      ],
-      "colors": [
-        "B"
-      ],
+      "color_identity": ["B"],
+      "colors": ["B"],
       "mana_cost": "{2}",
       "keywords": [],
       "legalities": {
@@ -213,12 +181,8 @@
       "oracle_text": "Bojuka Bog enters tapped. When Bojuka Bog enters, exile target player\u2019s graveyard. {T}: Add {B}.",
       "type_line": "Land",
       "cmc": 0,
-      "color_identity": [
-        "B"
-      ],
-      "colors": [
-        "B"
-      ],
+      "color_identity": ["B"],
+      "colors": ["B"],
       "mana_cost": "{2}",
       "keywords": [],
       "legalities": {
@@ -249,12 +213,8 @@
       "oracle_text": "{G}: Exile target card from a graveyard. If it was a creature card, put a +1/+1 counter on Scavenging Ooze and you gain 1 life.",
       "type_line": "Creature \u2014 Ooze",
       "cmc": 2,
-      "color_identity": [
-        "G"
-      ],
-      "colors": [
-        "G"
-      ],
+      "color_identity": ["G"],
+      "colors": ["G"],
       "mana_cost": "{2}",
       "keywords": [],
       "legalities": {
@@ -269,12 +229,8 @@
       "oracle_text": "Exile target creature. Its controller gains life equal to its power.",
       "type_line": "Instant",
       "cmc": 1,
-      "color_identity": [
-        "W"
-      ],
-      "colors": [
-        "W"
-      ],
+      "color_identity": ["W"],
+      "colors": ["W"],
       "mana_cost": "{2}",
       "keywords": [],
       "legalities": {
@@ -289,12 +245,8 @@
       "oracle_text": "Destroy target permanent. Its controller creates a 3/3 green Beast creature token.",
       "type_line": "Instant",
       "cmc": 3,
-      "color_identity": [
-        "G"
-      ],
-      "colors": [
-        "G"
-      ],
+      "color_identity": ["G"],
+      "colors": ["G"],
       "mana_cost": "{2}",
       "keywords": [],
       "legalities": {
@@ -309,12 +261,8 @@
       "oracle_text": "Destroy target permanent. Its controller creates a 3/3 white Elephant creature token.",
       "type_line": "Instant",
       "cmc": 3,
-      "color_identity": [
-        "W"
-      ],
-      "colors": [
-        "W"
-      ],
+      "color_identity": ["W"],
+      "colors": ["W"],
       "mana_cost": "{2}",
       "keywords": [],
       "legalities": {
@@ -329,12 +277,8 @@
       "oracle_text": "Counter target spell.",
       "type_line": "Instant",
       "cmc": 2,
-      "color_identity": [
-        "U"
-      ],
-      "colors": [
-        "U"
-      ],
+      "color_identity": ["U"],
+      "colors": ["U"],
       "mana_cost": "{2}",
       "keywords": [],
       "legalities": {
@@ -349,12 +293,8 @@
       "oracle_text": "{T}: Add {G}.",
       "type_line": "Basic Land \u2014 Forest",
       "cmc": 0,
-      "color_identity": [
-        "G"
-      ],
-      "colors": [
-        "G"
-      ],
+      "color_identity": ["G"],
+      "colors": ["G"],
       "mana_cost": "{2}",
       "keywords": [],
       "legalities": {
@@ -369,12 +309,8 @@
       "oracle_text": "Whenever you cast an enchantment spell, draw a card.",
       "type_line": "Enchantment",
       "cmc": 3,
-      "color_identity": [
-        "G"
-      ],
-      "colors": [
-        "G"
-      ],
+      "color_identity": ["G"],
+      "colors": ["G"],
       "mana_cost": "{2}",
       "keywords": [],
       "legalities": {
@@ -389,12 +325,8 @@
       "oracle_text": "",
       "type_line": "Creature \u2014 Giant",
       "cmc": 6,
-      "color_identity": [
-        "G"
-      ],
-      "colors": [
-        "G"
-      ],
+      "color_identity": ["G"],
+      "colors": ["G"],
       "mana_cost": "{2}",
       "keywords": [],
       "legalities": {
@@ -409,12 +341,8 @@
       "oracle_text": "Lifelink",
       "type_line": "Legendary Enchantment Creature \u2014 God",
       "cmc": 3,
-      "color_identity": [
-        "W"
-      ],
-      "colors": [
-        "W"
-      ],
+      "color_identity": ["W"],
+      "colors": ["W"],
       "mana_cost": "{2}",
       "keywords": [],
       "legalities": {
@@ -445,12 +373,8 @@
       "oracle_text": "Counter target noncreature spell.",
       "type_line": "Instant",
       "cmc": 2,
-      "color_identity": [
-        "U"
-      ],
-      "colors": [
-        "U"
-      ],
+      "color_identity": ["U"],
+      "colors": ["U"],
       "mana_cost": "{2}",
       "keywords": [],
       "legalities": {
@@ -516,16 +440,8 @@
       "profile": "Opponent",
       "expected": {
         "opponent": {
-          "commander": [
-            "Test Commander"
-          ],
-          "identity": [
-            "B",
-            "G",
-            "R",
-            "U",
-            "W"
-          ],
+          "commander": ["Test Commander"],
+          "identity": ["B", "G", "R", "U", "W"],
           "identity_known": true,
           "supplied": 7,
           "resolved": 7,
@@ -539,78 +455,54 @@
           "scores": {
             "Acceleration": {
               "score": 0.0,
-              "range": [
-                0.0,
-                5
-              ],
+              "range": [0.0, 5],
               "contributors": [],
               "threshold": 10,
               "description": "Nonland mana acceleration and cost reduction."
             },
             "Card Advantage": {
               "score": 0.0,
-              "range": [
-                0.0,
-                5
-              ],
+              "range": [0.0, 5],
               "contributors": [],
               "threshold": 10,
               "description": "Observed draw and temporary card access."
             },
             "Tutors / Consistency": {
               "score": 0.0,
-              "range": [
-                0.0,
-                5
-              ],
+              "range": [0.0, 5],
               "contributors": [],
               "threshold": 5,
               "description": "Searching for nonland cards; not an overall consistency estimate."
             },
             "Graveyard Power": {
               "score": 1.9,
-              "range": [
-                1.9,
-                5
-              ],
+              "range": [1.9, 5],
               "contributors": [
                 {
                   "card": "Reanimate",
                   "quantity": 1,
-                  "tags": [
-                    "reanimation"
-                  ],
+                  "tags": ["reanimation"],
                   "weight": 1.4,
                   "rules": {
-                    "reanimation": [
-                      "manual:tag_overrides.json"
-                    ]
+                    "reanimation": ["manual:tag_overrides.json"]
                   }
                 },
                 {
                   "card": "Animate Dead",
                   "quantity": 1,
-                  "tags": [
-                    "reanimation"
-                  ],
+                  "tags": ["reanimation"],
                   "weight": 1.4,
                   "rules": {
-                    "reanimation": [
-                      "manual:tag_overrides.json"
-                    ]
+                    "reanimation": ["manual:tag_overrides.json"]
                   }
                 },
                 {
                   "card": "Stitcher's Supplier",
                   "quantity": 1,
-                  "tags": [
-                    "self mill"
-                  ],
+                  "tags": ["self mill"],
                   "weight": 0.6,
                   "rules": {
-                    "self mill": [
-                      "manual:tag_overrides.json"
-                    ]
+                    "self mill": ["manual:tag_overrides.json"]
                   }
                 }
               ],
@@ -619,56 +511,35 @@
             },
             "Recursion": {
               "score": 2.6,
-              "range": [
-                2.6,
-                5
-              ],
+              "range": [2.6, 5],
               "contributors": [
                 {
                   "card": "Reanimate",
                   "quantity": 1,
-                  "tags": [
-                    "recursion",
-                    "reanimation"
-                  ],
+                  "tags": ["recursion", "reanimation"],
                   "weight": 1.3,
                   "rules": {
-                    "recursion": [
-                      "manual:tag_overrides.json"
-                    ],
-                    "reanimation": [
-                      "manual:tag_overrides.json"
-                    ]
+                    "recursion": ["manual:tag_overrides.json"],
+                    "reanimation": ["manual:tag_overrides.json"]
                   }
                 },
                 {
                   "card": "Animate Dead",
                   "quantity": 1,
-                  "tags": [
-                    "recursion",
-                    "reanimation"
-                  ],
+                  "tags": ["recursion", "reanimation"],
                   "weight": 1.3,
                   "rules": {
-                    "recursion": [
-                      "manual:tag_overrides.json"
-                    ],
-                    "reanimation": [
-                      "manual:tag_overrides.json"
-                    ]
+                    "recursion": ["manual:tag_overrides.json"],
+                    "reanimation": ["manual:tag_overrides.json"]
                   }
                 },
                 {
                   "card": "Eternal Witness",
                   "quantity": 1,
-                  "tags": [
-                    "recursion"
-                  ],
+                  "tags": ["recursion"],
                   "weight": 1,
                   "rules": {
-                    "recursion": [
-                      "manual:tag_overrides.json"
-                    ]
+                    "recursion": ["manual:tag_overrides.json"]
                   }
                 }
               ],
@@ -677,48 +548,33 @@
             },
             "Resilience / Protection": {
               "score": 1.1,
-              "range": [
-                1.1,
-                5
-              ],
+              "range": [1.1, 5],
               "contributors": [
                 {
                   "card": "Reanimate",
                   "quantity": 1,
-                  "tags": [
-                    "recursion"
-                  ],
+                  "tags": ["recursion"],
                   "weight": 0.5,
                   "rules": {
-                    "recursion": [
-                      "manual:tag_overrides.json"
-                    ]
+                    "recursion": ["manual:tag_overrides.json"]
                   }
                 },
                 {
                   "card": "Animate Dead",
                   "quantity": 1,
-                  "tags": [
-                    "recursion"
-                  ],
+                  "tags": ["recursion"],
                   "weight": 0.5,
                   "rules": {
-                    "recursion": [
-                      "manual:tag_overrides.json"
-                    ]
+                    "recursion": ["manual:tag_overrides.json"]
                   }
                 },
                 {
                   "card": "Eternal Witness",
                   "quantity": 1,
-                  "tags": [
-                    "recursion"
-                  ],
+                  "tags": ["recursion"],
                   "weight": 0.5,
                   "rules": {
-                    "recursion": [
-                      "manual:tag_overrides.json"
-                    ]
+                    "recursion": ["manual:tag_overrides.json"]
                   }
                 }
               ],
@@ -727,52 +583,36 @@
             },
             "Spot Interaction": {
               "score": 0.0,
-              "range": [
-                0.0,
-                5
-              ],
+              "range": [0.0, 5],
               "contributors": [],
               "threshold": 10,
               "description": "Targeted interaction; applicability is assessed separately."
             },
             "Board Wipes": {
               "score": 0.0,
-              "range": [
-                0.0,
-                5
-              ],
+              "range": [0.0, 5],
               "contributors": [],
               "threshold": 4,
               "description": "Mass interaction, including conditional or asymmetric effects."
             },
             "Commander Dependency": {
               "score": 0.0,
-              "range": [
-                0.0,
-                5
-              ],
+              "range": [0.0, 5],
               "contributors": [],
               "threshold": 6,
               "description": "Observed commander support; dependency cannot be proven from card text alone."
             },
             "Evasion": {
               "score": 0.4,
-              "range": [
-                0.4,
-                5
-              ],
+              "range": [0.4, 5],
               "contributors": [
                 {
                   "card": "Test Commander",
                   "quantity": 1,
-                  "tags": [
-                    "evasion"
-                  ],
+                  "tags": ["evasion"],
                   "weight": 1,
                   "rules": {
-                    "evasion": [
-                      "oracle:Test Commander:evasion"
-                    ]
+                    "evasion": ["oracle:Test Commander:evasion"]
                   }
                 }
               ],
@@ -781,68 +621,47 @@
             },
             "Combat Scaling": {
               "score": 0.0,
-              "range": [
-                0.0,
-                5
-              ],
+              "range": [0.0, 5],
               "contributors": [],
               "threshold": 8,
               "description": "Growth of combat damage rather than current board power."
             },
             "Burst Potential": {
               "score": 0.0,
-              "range": [
-                0.0,
-                5
-              ],
+              "range": [0.0, 5],
               "contributors": [],
               "threshold": 5,
               "description": "Observed potential for sudden high-impact turns."
             },
             "Combo / Engine Density": {
               "score": 1.5,
-              "range": [
-                1.5,
-                5
-              ],
+              "range": [1.5, 5],
               "contributors": [
                 {
                   "card": "Stitcher's Supplier",
                   "quantity": 1,
-                  "tags": [
-                    "death payoff"
-                  ],
+                  "tags": ["death payoff"],
                   "weight": 0.7,
                   "rules": {
-                    "death payoff": [
-                      "oracle:Stitcher's Supplier:death payoff"
-                    ]
+                    "death payoff": ["oracle:Stitcher's Supplier:death payoff"]
                   }
                 },
                 {
                   "card": "Blood Artist",
                   "quantity": 1,
-                  "tags": [
-                    "death payoff"
-                  ],
+                  "tags": ["death payoff"],
                   "weight": 0.7,
                   "rules": {
-                    "death payoff": [
-                      "manual:tag_overrides.json"
-                    ]
+                    "death payoff": ["manual:tag_overrides.json"]
                   }
                 },
                 {
                   "card": "Viscera Seer",
                   "quantity": 1,
-                  "tags": [
-                    "sacrifice outlet"
-                  ],
+                  "tags": ["sacrifice outlet"],
                   "weight": 0.7,
                   "rules": {
-                    "sacrifice outlet": [
-                      "manual:tag_overrides.json"
-                    ]
+                    "sacrifice outlet": ["manual:tag_overrides.json"]
                   }
                 }
               ],
@@ -851,42 +670,29 @@
             },
             "Single-Card Bombs": {
               "score": 0.0,
-              "range": [
-                0.0,
-                5
-              ],
+              "range": [0.0, 5],
               "contributors": [],
               "threshold": 4,
               "description": "Curated haymakers, independently of synergy."
             },
             "Artifact Reliance": {
               "score": 0.0,
-              "range": [
-                0.0,
-                5
-              ],
+              "range": [0.0, 5],
               "contributors": [],
               "threshold": 18,
               "description": "Artifact presence and explicit payoffs; density is only a proxy for reliance."
             },
             "Enchantment Reliance": {
               "score": 0.2,
-              "range": [
-                0.2,
-                5
-              ],
+              "range": [0.2, 5],
               "contributors": [
                 {
                   "card": "Animate Dead",
                   "quantity": 1,
-                  "tags": [
-                    "enchantment body"
-                  ],
+                  "tags": ["enchantment body"],
                   "weight": 0.6,
                   "rules": {
-                    "enchantment body": [
-                      "type:Enchantment"
-                    ]
+                    "enchantment body": ["type:Enchantment"]
                   }
                 }
               ],
@@ -895,74 +701,51 @@
             },
             "Creature Reliance": {
               "score": 0.8,
-              "range": [
-                0.8,
-                5
-              ],
+              "range": [0.8, 5],
               "contributors": [
                 {
                   "card": "Eternal Witness",
                   "quantity": 1,
-                  "tags": [
-                    "creature body"
-                  ],
+                  "tags": ["creature body"],
                   "weight": 1,
                   "rules": {
-                    "creature body": [
-                      "type:Creature"
-                    ]
+                    "creature body": ["type:Creature"]
                   }
                 },
                 {
                   "card": "Stitcher's Supplier",
                   "quantity": 1,
-                  "tags": [
-                    "creature body"
-                  ],
+                  "tags": ["creature body"],
                   "weight": 1,
                   "rules": {
-                    "creature body": [
-                      "type:Creature"
-                    ]
+                    "creature body": ["type:Creature"]
                   }
                 },
                 {
                   "card": "Blood Artist",
                   "quantity": 1,
-                  "tags": [
-                    "creature body"
-                  ],
+                  "tags": ["creature body"],
                   "weight": 1,
                   "rules": {
-                    "creature body": [
-                      "type:Creature"
-                    ]
+                    "creature body": ["type:Creature"]
                   }
                 },
                 {
                   "card": "Viscera Seer",
                   "quantity": 1,
-                  "tags": [
-                    "creature body"
-                  ],
+                  "tags": ["creature body"],
                   "weight": 1,
                   "rules": {
-                    "creature body": [
-                      "type:Creature"
-                    ]
+                    "creature body": ["type:Creature"]
                   }
                 },
                 {
                   "card": "Test Commander",
                   "quantity": 1,
-                  "tags": [
-                    "creature body"
-                  ],
+                  "tags": ["creature body"],
                   "weight": 1,
                   "rules": {
-                    "creature body": [
-                      "type:Creature"
-                    ]
+                    "creature body": ["type:Creature"]
                   }
                 }
               ],
@@ -971,56 +754,35 @@
             },
             "Graveyard Reliance": {
               "score": 1.6,
-              "range": [
-                1.6,
-                5
-              ],
+              "range": [1.6, 5],
               "contributors": [
                 {
                   "card": "Reanimate",
                   "quantity": 1,
-                  "tags": [
-                    "reanimation",
-                    "recursion"
-                  ],
+                  "tags": ["reanimation", "recursion"],
                   "weight": 1,
                   "rules": {
-                    "reanimation": [
-                      "manual:tag_overrides.json"
-                    ],
-                    "recursion": [
-                      "manual:tag_overrides.json"
-                    ]
+                    "reanimation": ["manual:tag_overrides.json"],
+                    "recursion": ["manual:tag_overrides.json"]
                   }
                 },
                 {
                   "card": "Animate Dead",
                   "quantity": 1,
-                  "tags": [
-                    "reanimation",
-                    "recursion"
-                  ],
+                  "tags": ["reanimation", "recursion"],
                   "weight": 1,
                   "rules": {
-                    "reanimation": [
-                      "manual:tag_overrides.json"
-                    ],
-                    "recursion": [
-                      "manual:tag_overrides.json"
-                    ]
+                    "reanimation": ["manual:tag_overrides.json"],
+                    "recursion": ["manual:tag_overrides.json"]
                   }
                 },
                 {
                   "card": "Eternal Witness",
                   "quantity": 1,
-                  "tags": [
-                    "recursion"
-                  ],
+                  "tags": ["recursion"],
                   "weight": 0.9,
                   "rules": {
-                    "recursion": [
-                      "manual:tag_overrides.json"
-                    ]
+                    "recursion": ["manual:tag_overrides.json"]
                   }
                 }
               ],
@@ -1029,39 +791,25 @@
             },
             "Life Gain / Life Resource Abuse": {
               "score": 1.2,
-              "range": [
-                1.2,
-                5
-              ],
+              "range": [1.2, 5],
               "contributors": [
                 {
                   "card": "Reanimate",
                   "quantity": 1,
-                  "tags": [
-                    "life resource"
-                  ],
+                  "tags": ["life resource"],
                   "weight": 1,
                   "rules": {
-                    "life resource": [
-                      "manual:tag_overrides.json"
-                    ]
+                    "life resource": ["manual:tag_overrides.json"]
                   }
                 },
                 {
                   "card": "Blood Artist",
                   "quantity": 1,
-                  "tags": [
-                    "life gain",
-                    "life drain"
-                  ],
+                  "tags": ["life gain", "life drain"],
                   "weight": 1,
                   "rules": {
-                    "life gain": [
-                      "manual:tag_overrides.json"
-                    ],
-                    "life drain": [
-                      "manual:tag_overrides.json"
-                    ]
+                    "life gain": ["manual:tag_overrides.json"],
+                    "life drain": ["manual:tag_overrides.json"]
                   }
                 }
               ],
@@ -1070,48 +818,33 @@
             },
             "Sacrifice Value": {
               "score": 2.1,
-              "range": [
-                2.1,
-                5
-              ],
+              "range": [2.1, 5],
               "contributors": [
                 {
                   "card": "Stitcher's Supplier",
                   "quantity": 1,
-                  "tags": [
-                    "death payoff"
-                  ],
+                  "tags": ["death payoff"],
                   "weight": 1,
                   "rules": {
-                    "death payoff": [
-                      "oracle:Stitcher's Supplier:death payoff"
-                    ]
+                    "death payoff": ["oracle:Stitcher's Supplier:death payoff"]
                   }
                 },
                 {
                   "card": "Blood Artist",
                   "quantity": 1,
-                  "tags": [
-                    "death payoff"
-                  ],
+                  "tags": ["death payoff"],
                   "weight": 1,
                   "rules": {
-                    "death payoff": [
-                      "manual:tag_overrides.json"
-                    ]
+                    "death payoff": ["manual:tag_overrides.json"]
                   }
                 },
                 {
                   "card": "Viscera Seer",
                   "quantity": 1,
-                  "tags": [
-                    "sacrifice outlet"
-                  ],
+                  "tags": ["sacrifice outlet"],
                   "weight": 1,
                   "rules": {
-                    "sacrifice outlet": [
-                      "manual:tag_overrides.json"
-                    ]
+                    "sacrifice outlet": ["manual:tag_overrides.json"]
                   }
                 }
               ],
@@ -1120,81 +853,56 @@
             },
             "Token Production": {
               "score": 0.0,
-              "range": [
-                0.0,
-                5
-              ],
+              "range": [0.0, 5],
               "contributors": [],
               "threshold": 9,
               "description": "Token sources; does not predict exact board size."
             },
             "Counter / Proliferate Scaling": {
               "score": 0.0,
-              "range": [
-                0.0,
-                5
-              ],
+              "range": [0.0, 5],
               "contributors": [],
               "threshold": 9,
               "description": "Counter sources and multiplication."
             },
             "Table Inevitability": {
               "score": 1.7,
-              "range": [
-                1.7,
-                5
-              ],
+              "range": [1.7, 5],
               "contributors": [
                 {
                   "card": "Reanimate",
                   "quantity": 1,
-                  "tags": [
-                    "recursion"
-                  ],
+                  "tags": ["recursion"],
                   "weight": 0.8,
                   "rules": {
-                    "recursion": [
-                      "manual:tag_overrides.json"
-                    ]
+                    "recursion": ["manual:tag_overrides.json"]
                   }
                 },
                 {
                   "card": "Animate Dead",
                   "quantity": 1,
-                  "tags": [
-                    "recursion"
-                  ],
+                  "tags": ["recursion"],
                   "weight": 0.8,
                   "rules": {
-                    "recursion": [
-                      "manual:tag_overrides.json"
-                    ]
+                    "recursion": ["manual:tag_overrides.json"]
                   }
                 },
                 {
                   "card": "Eternal Witness",
                   "quantity": 1,
-                  "tags": [
-                    "recursion"
-                  ],
+                  "tags": ["recursion"],
                   "weight": 0.8,
                   "rules": {
-                    "recursion": [
-                      "manual:tag_overrides.json"
-                    ]
+                    "recursion": ["manual:tag_overrides.json"]
                   }
                 },
                 {
                   "card": "Blood Artist",
                   "quantity": 1,
-                  "tags": [
-                    "life drain"
-                  ],
+                  "tags": ["life drain"],
                   "weight": 0.6,
                   "rules": {
-                    "life drain": [
-                      "manual:tag_overrides.json"
-                    ]
+                    "life drain": ["manual:tag_overrides.json"]
                   }
                 }
               ],
@@ -1203,20 +911,14 @@
             },
             "Speed": {
               "score": 0.0,
-              "range": [
-                0.0,
-                5
-              ],
+              "range": [0.0, 5],
               "contributors": [],
               "threshold": 10,
               "description": "Observed acceleration and cheap engines; not a simulated winning turn."
             },
             "Stank Score": {
               "score": 0.0,
-              "range": [
-                0.0,
-                5
-              ],
+              "range": [0.0, 5],
               "contributors": [],
               "threshold": 5,
               "description": "Sudden memorable swings; deliberately distinct from overall power."
@@ -1227,11 +929,7 @@
           ],
           "unmatched": [],
           "overview": {
-            "plan": [
-              "Sacrifice value",
-              "Graveyard recycling",
-              "Life exchange"
-            ],
+            "plan": ["Sacrifice value", "Graveyard recycling", "Life exchange"],
             "lands": 0,
             "average_mana_value": 2.0,
             "finishers": [],
@@ -1245,16 +943,8 @@
           }
         },
         "mine": {
-          "commander": [
-            "Test Commander"
-          ],
-          "identity": [
-            "B",
-            "G",
-            "R",
-            "U",
-            "W"
-          ],
+          "commander": ["Test Commander"],
+          "identity": ["B", "G", "R", "U", "W"],
           "identity_known": true,
           "supplied": 5,
           "resolved": 5,
@@ -1268,32 +958,22 @@
           "scores": {
             "Acceleration": {
               "score": 0.0,
-              "range": [
-                0.0,
-                5
-              ],
+              "range": [0.0, 5],
               "contributors": [],
               "threshold": 10,
               "description": "Nonland mana acceleration and cost reduction."
             },
             "Card Advantage": {
               "score": 0.5,
-              "range": [
-                0.5,
-                5
-              ],
+              "range": [0.5, 5],
               "contributors": [
                 {
                   "card": "Soul-Guide Lantern",
                   "quantity": 1,
-                  "tags": [
-                    "draw"
-                  ],
+                  "tags": ["draw"],
                   "weight": 1,
                   "rules": {
-                    "draw": [
-                      "manual:tag_overrides.json"
-                    ]
+                    "draw": ["manual:tag_overrides.json"]
                   }
                 }
               ],
@@ -1302,92 +982,64 @@
             },
             "Tutors / Consistency": {
               "score": 0.0,
-              "range": [
-                0.0,
-                5
-              ],
+              "range": [0.0, 5],
               "contributors": [],
               "threshold": 5,
               "description": "Searching for nonland cards; not an overall consistency estimate."
             },
             "Graveyard Power": {
               "score": 0.0,
-              "range": [
-                0.0,
-                5
-              ],
+              "range": [0.0, 5],
               "contributors": [],
               "threshold": 9,
               "description": "Filling, exploiting and reusing graveyards."
             },
             "Recursion": {
               "score": 0.0,
-              "range": [
-                0.0,
-                5
-              ],
+              "range": [0.0, 5],
               "contributors": [],
               "threshold": 7,
               "description": "Returning or replaying expended resources."
             },
             "Resilience / Protection": {
               "score": 0.0,
-              "range": [
-                0.0,
-                5
-              ],
+              "range": [0.0, 5],
               "contributors": [],
               "threshold": 7,
               "description": "Protection and recovery; not immunity to wipes."
             },
             "Spot Interaction": {
               "score": 0.0,
-              "range": [
-                0.0,
-                5
-              ],
+              "range": [0.0, 5],
               "contributors": [],
               "threshold": 10,
               "description": "Targeted interaction; applicability is assessed separately."
             },
             "Board Wipes": {
               "score": 0.0,
-              "range": [
-                0.0,
-                5
-              ],
+              "range": [0.0, 5],
               "contributors": [],
               "threshold": 4,
               "description": "Mass interaction, including conditional or asymmetric effects."
             },
             "Commander Dependency": {
               "score": 0.0,
-              "range": [
-                0.0,
-                5
-              ],
+              "range": [0.0, 5],
               "contributors": [],
               "threshold": 6,
               "description": "Observed commander support; dependency cannot be proven from card text alone."
             },
             "Evasion": {
               "score": 0.4,
-              "range": [
-                0.4,
-                5
-              ],
+              "range": [0.4, 5],
               "contributors": [
                 {
                   "card": "Test Commander",
                   "quantity": 1,
-                  "tags": [
-                    "evasion"
-                  ],
+                  "tags": ["evasion"],
                   "weight": 1,
                   "rules": {
-                    "evasion": [
-                      "oracle:Test Commander:evasion"
-                    ]
+                    "evasion": ["oracle:Test Commander:evasion"]
                   }
                 }
               ],
@@ -1396,22 +1048,15 @@
             },
             "Combat Scaling": {
               "score": 0.5,
-              "range": [
-                0.5,
-                5
-              ],
+              "range": [0.5, 5],
               "contributors": [
                 {
                   "card": "Scavenging Ooze",
                   "quantity": 1,
-                  "tags": [
-                    "counters"
-                  ],
+                  "tags": ["counters"],
                   "weight": 0.8,
                   "rules": {
-                    "counters": [
-                      "oracle:Scavenging Ooze:counters"
-                    ]
+                    "counters": ["oracle:Scavenging Ooze:counters"]
                   }
                 }
               ],
@@ -1420,52 +1065,36 @@
             },
             "Burst Potential": {
               "score": 0.0,
-              "range": [
-                0.0,
-                5
-              ],
+              "range": [0.0, 5],
               "contributors": [],
               "threshold": 5,
               "description": "Observed potential for sudden high-impact turns."
             },
             "Combo / Engine Density": {
               "score": 0.0,
-              "range": [
-                0.0,
-                5
-              ],
+              "range": [0.0, 5],
               "contributors": [],
               "threshold": 7,
               "description": "Engine ingredients; not a count of proven combos."
             },
             "Single-Card Bombs": {
               "score": 0.0,
-              "range": [
-                0.0,
-                5
-              ],
+              "range": [0.0, 5],
               "contributors": [],
               "threshold": 4,
               "description": "Curated haymakers, independently of synergy."
             },
             "Artifact Reliance": {
               "score": 0.1,
-              "range": [
-                0.1,
-                5
-              ],
+              "range": [0.1, 5],
               "contributors": [
                 {
                   "card": "Soul-Guide Lantern",
                   "quantity": 1,
-                  "tags": [
-                    "artifact body"
-                  ],
+                  "tags": ["artifact body"],
                   "weight": 0.5,
                   "rules": {
-                    "artifact body": [
-                      "type:Artifact"
-                    ]
+                    "artifact body": ["type:Artifact"]
                   }
                 }
               ],
@@ -1474,45 +1103,31 @@
             },
             "Enchantment Reliance": {
               "score": 0.0,
-              "range": [
-                0.0,
-                5
-              ],
+              "range": [0.0, 5],
               "contributors": [],
               "threshold": 12,
               "description": "Enchantment presence and payoffs."
             },
             "Creature Reliance": {
               "score": 0.3,
-              "range": [
-                0.3,
-                5
-              ],
+              "range": [0.3, 5],
               "contributors": [
                 {
                   "card": "Scavenging Ooze",
                   "quantity": 1,
-                  "tags": [
-                    "creature body"
-                  ],
+                  "tags": ["creature body"],
                   "weight": 1,
                   "rules": {
-                    "creature body": [
-                      "type:Creature"
-                    ]
+                    "creature body": ["type:Creature"]
                   }
                 },
                 {
                   "card": "Test Commander",
                   "quantity": 1,
-                  "tags": [
-                    "creature body"
-                  ],
+                  "tags": ["creature body"],
                   "weight": 1,
                   "rules": {
-                    "creature body": [
-                      "type:Creature"
-                    ]
+                    "creature body": ["type:Creature"]
                   }
                 }
               ],
@@ -1521,32 +1136,22 @@
             },
             "Graveyard Reliance": {
               "score": 0.0,
-              "range": [
-                0.0,
-                5
-              ],
+              "range": [0.0, 5],
               "contributors": [],
               "threshold": 9,
               "description": "Effects that need graveyard resources."
             },
             "Life Gain / Life Resource Abuse": {
               "score": 0.4,
-              "range": [
-                0.4,
-                5
-              ],
+              "range": [0.4, 5],
               "contributors": [
                 {
                   "card": "Scavenging Ooze",
                   "quantity": 1,
-                  "tags": [
-                    "life gain"
-                  ],
+                  "tags": ["life gain"],
                   "weight": 0.7,
                   "rules": {
-                    "life gain": [
-                      "oracle:Scavenging Ooze:life gain"
-                    ]
+                    "life gain": ["oracle:Scavenging Ooze:life gain"]
                   }
                 }
               ],
@@ -1555,42 +1160,29 @@
             },
             "Sacrifice Value": {
               "score": 0.0,
-              "range": [
-                0.0,
-                5
-              ],
+              "range": [0.0, 5],
               "contributors": [],
               "threshold": 7,
               "description": "Sacrifice outlets and associated payoffs."
             },
             "Token Production": {
               "score": 0.0,
-              "range": [
-                0.0,
-                5
-              ],
+              "range": [0.0, 5],
               "contributors": [],
               "threshold": 9,
               "description": "Token sources; does not predict exact board size."
             },
             "Counter / Proliferate Scaling": {
               "score": 0.6,
-              "range": [
-                0.6,
-                5
-              ],
+              "range": [0.6, 5],
               "contributors": [
                 {
                   "card": "Scavenging Ooze",
                   "quantity": 1,
-                  "tags": [
-                    "counters"
-                  ],
+                  "tags": ["counters"],
                   "weight": 1,
                   "rules": {
-                    "counters": [
-                      "oracle:Scavenging Ooze:counters"
-                    ]
+                    "counters": ["oracle:Scavenging Ooze:counters"]
                   }
                 }
               ],
@@ -1599,30 +1191,21 @@
             },
             "Table Inevitability": {
               "score": 0.0,
-              "range": [
-                0.0,
-                5
-              ],
+              "range": [0.0, 5],
               "contributors": [],
               "threshold": 9,
               "description": "Repeatable value and reach if left unchecked."
             },
             "Speed": {
               "score": 0.0,
-              "range": [
-                0.0,
-                5
-              ],
+              "range": [0.0, 5],
               "contributors": [],
               "threshold": 10,
               "description": "Observed acceleration and cheap engines; not a simulated winning turn."
             },
             "Stank Score": {
               "score": 0.0,
-              "range": [
-                0.0,
-                5
-              ],
+              "range": [0.0, 5],
               "contributors": [],
               "threshold": 5,
               "description": "Sudden memorable swings; deliberately distinct from overall power."
@@ -1669,14 +1252,8 @@
                 "Stitcher's Supplier",
                 "Viscera Seer"
               ],
-              "coverage_range": [
-                0.0,
-                5
-              ],
-              "threat_range": [
-                2.1,
-                5
-              ]
+              "coverage_range": [0.0, 5],
+              "threat_range": [2.1, 5]
             },
             {
               "axis": "Life drain / resources",
@@ -1686,18 +1263,9 @@
               "weight": 1.44,
               "profile_multiplier": 1,
               "answers": [],
-              "threat_cards": [
-                "Blood Artist",
-                "Reanimate"
-              ],
-              "coverage_range": [
-                0.0,
-                5
-              ],
-              "threat_range": [
-                1.2,
-                5
-              ]
+              "threat_cards": ["Blood Artist", "Reanimate"],
+              "coverage_range": [0.0, 5],
+              "threat_range": [1.2, 5]
             },
             {
               "axis": "Creature pressure",
@@ -1714,14 +1282,8 @@
                 "Test Commander",
                 "Viscera Seer"
               ],
-              "coverage_range": [
-                0.0,
-                5
-              ],
-              "threat_range": [
-                0.8,
-                5
-              ]
+              "coverage_range": [0.0, 5],
+              "threat_range": [0.8, 5]
             },
             {
               "axis": "Graveyard recursion",
@@ -1790,21 +1352,12 @@
                 "Reanimate",
                 "Stitcher's Supplier"
               ],
-              "coverage_range": [
-                5,
-                5
-              ],
-              "threat_range": [
-                2.6,
-                5
-              ]
+              "coverage_range": [5, 5],
+              "threat_range": [2.6, 5]
             }
           ],
           "readiness": 45,
-          "readiness_range": [
-            0,
-            100
-          ],
+          "readiness_range": [0, 100],
           "pressure": 0.033,
           "coverage_ratio": 0.521,
           "overreaction": {
@@ -1823,9 +1376,7 @@
             {
               "add": "Beast Within",
               "reason": "Instant-speed interaction for any permanent; trades the problem for a 3/3, so it remains useful beyond this matchup.",
-              "axes": [
-                "Explosive engines"
-              ],
+              "axes": ["Explosive engines"],
               "targeted_hate": false,
               "filthy": false,
               "cut": null,
@@ -1837,9 +1388,7 @@
             {
               "add": "Generous Gift",
               "reason": "Broad instant-speed permanent removal with a 3/3 replacement. Answers enchantments without dedicating a slot solely to hate.",
-              "axes": [
-                "Explosive engines"
-              ],
+              "axes": ["Explosive engines"],
               "targeted_hate": false,
               "filthy": false,
               "cut": null,
@@ -1871,16 +1420,8 @@
       "profile": "",
       "expected": {
         "opponent": {
-          "commander": [
-            "Test Commander"
-          ],
-          "identity": [
-            "B",
-            "G",
-            "R",
-            "U",
-            "W"
-          ],
+          "commander": ["Test Commander"],
+          "identity": ["B", "G", "R", "U", "W"],
           "identity_known": true,
           "supplied": 9,
           "resolved": 9,
@@ -1894,32 +1435,22 @@
           "scores": {
             "Acceleration": {
               "score": 0.0,
-              "range": [
-                0.0,
-                5
-              ],
+              "range": [0.0, 5],
               "contributors": [],
               "threshold": 10,
               "description": "Nonland mana acceleration and cost reduction."
             },
             "Card Advantage": {
               "score": 4.0,
-              "range": [
-                4.0,
-                5
-              ],
+              "range": [4.0, 5],
               "contributors": [
                 {
                   "card": "Mystic Engine",
                   "quantity": 8,
-                  "tags": [
-                    "draw"
-                  ],
+                  "tags": ["draw"],
                   "weight": 8,
                   "rules": {
-                    "draw": [
-                      "oracle:Mystic Engine:draw"
-                    ]
+                    "draw": ["oracle:Mystic Engine:draw"]
                   }
                 }
               ],
@@ -1928,92 +1459,64 @@
             },
             "Tutors / Consistency": {
               "score": 0.0,
-              "range": [
-                0.0,
-                5
-              ],
+              "range": [0.0, 5],
               "contributors": [],
               "threshold": 5,
               "description": "Searching for nonland cards; not an overall consistency estimate."
             },
             "Graveyard Power": {
               "score": 0.0,
-              "range": [
-                0.0,
-                5
-              ],
+              "range": [0.0, 5],
               "contributors": [],
               "threshold": 9,
               "description": "Filling, exploiting and reusing graveyards."
             },
             "Recursion": {
               "score": 0.0,
-              "range": [
-                0.0,
-                5
-              ],
+              "range": [0.0, 5],
               "contributors": [],
               "threshold": 7,
               "description": "Returning or replaying expended resources."
             },
             "Resilience / Protection": {
               "score": 0.0,
-              "range": [
-                0.0,
-                5
-              ],
+              "range": [0.0, 5],
               "contributors": [],
               "threshold": 7,
               "description": "Protection and recovery; not immunity to wipes."
             },
             "Spot Interaction": {
               "score": 0.0,
-              "range": [
-                0.0,
-                5
-              ],
+              "range": [0.0, 5],
               "contributors": [],
               "threshold": 10,
               "description": "Targeted interaction; applicability is assessed separately."
             },
             "Board Wipes": {
               "score": 0.0,
-              "range": [
-                0.0,
-                5
-              ],
+              "range": [0.0, 5],
               "contributors": [],
               "threshold": 4,
               "description": "Mass interaction, including conditional or asymmetric effects."
             },
             "Commander Dependency": {
               "score": 0.0,
-              "range": [
-                0.0,
-                5
-              ],
+              "range": [0.0, 5],
               "contributors": [],
               "threshold": 6,
               "description": "Observed commander support; dependency cannot be proven from card text alone."
             },
             "Evasion": {
               "score": 0.4,
-              "range": [
-                0.4,
-                5
-              ],
+              "range": [0.4, 5],
               "contributors": [
                 {
                   "card": "Test Commander",
                   "quantity": 1,
-                  "tags": [
-                    "evasion"
-                  ],
+                  "tags": ["evasion"],
                   "weight": 1,
                   "rules": {
-                    "evasion": [
-                      "oracle:Test Commander:evasion"
-                    ]
+                    "evasion": ["oracle:Test Commander:evasion"]
                   }
                 }
               ],
@@ -2022,42 +1525,29 @@
             },
             "Combat Scaling": {
               "score": 0.0,
-              "range": [
-                0.0,
-                5
-              ],
+              "range": [0.0, 5],
               "contributors": [],
               "threshold": 8,
               "description": "Growth of combat damage rather than current board power."
             },
             "Burst Potential": {
               "score": 0.0,
-              "range": [
-                0.0,
-                5
-              ],
+              "range": [0.0, 5],
               "contributors": [],
               "threshold": 5,
               "description": "Observed potential for sudden high-impact turns."
             },
             "Combo / Engine Density": {
               "score": 3.4,
-              "range": [
-                3.4,
-                5
-              ],
+              "range": [3.4, 5],
               "contributors": [
                 {
                   "card": "Mystic Engine",
                   "quantity": 8,
-                  "tags": [
-                    "cast payoff"
-                  ],
+                  "tags": ["cast payoff"],
                   "weight": 4.8,
                   "rules": {
-                    "cast payoff": [
-                      "oracle:Mystic Engine:cast payoff"
-                    ]
+                    "cast payoff": ["oracle:Mystic Engine:cast payoff"]
                   }
                 }
               ],
@@ -2066,43 +1556,29 @@
             },
             "Single-Card Bombs": {
               "score": 0.0,
-              "range": [
-                0.0,
-                5
-              ],
+              "range": [0.0, 5],
               "contributors": [],
               "threshold": 4,
               "description": "Curated haymakers, independently of synergy."
             },
             "Artifact Reliance": {
               "score": 0.0,
-              "range": [
-                0.0,
-                5
-              ],
+              "range": [0.0, 5],
               "contributors": [],
               "threshold": 18,
               "description": "Artifact presence and explicit payoffs; density is only a proxy for reliance."
             },
             "Enchantment Reliance": {
               "score": 5,
-              "range": [
-                5,
-                5
-              ],
+              "range": [5, 5],
               "contributors": [
                 {
                   "card": "Mystic Engine",
                   "quantity": 8,
-                  "tags": [
-                    "enchantment body",
-                    "enchantment synergy"
-                  ],
+                  "tags": ["enchantment body", "enchantment synergy"],
                   "weight": 12.0,
                   "rules": {
-                    "enchantment body": [
-                      "type:Enchantment"
-                    ],
+                    "enchantment body": ["type:Enchantment"],
                     "enchantment synergy": [
                       "oracle:Mystic Engine:enchantment synergy"
                     ]
@@ -2114,22 +1590,15 @@
             },
             "Creature Reliance": {
               "score": 0.2,
-              "range": [
-                0.2,
-                5
-              ],
+              "range": [0.2, 5],
               "contributors": [
                 {
                   "card": "Test Commander",
                   "quantity": 1,
-                  "tags": [
-                    "creature body"
-                  ],
+                  "tags": ["creature body"],
                   "weight": 1,
                   "rules": {
-                    "creature body": [
-                      "type:Creature"
-                    ]
+                    "creature body": ["type:Creature"]
                   }
                 }
               ],
@@ -2138,72 +1607,50 @@
             },
             "Graveyard Reliance": {
               "score": 0.0,
-              "range": [
-                0.0,
-                5
-              ],
+              "range": [0.0, 5],
               "contributors": [],
               "threshold": 9,
               "description": "Effects that need graveyard resources."
             },
             "Life Gain / Life Resource Abuse": {
               "score": 0.0,
-              "range": [
-                0.0,
-                5
-              ],
+              "range": [0.0, 5],
               "contributors": [],
               "threshold": 8,
               "description": "Life used as a resource, output or payoff."
             },
             "Sacrifice Value": {
               "score": 0.0,
-              "range": [
-                0.0,
-                5
-              ],
+              "range": [0.0, 5],
               "contributors": [],
               "threshold": 7,
               "description": "Sacrifice outlets and associated payoffs."
             },
             "Token Production": {
               "score": 0.0,
-              "range": [
-                0.0,
-                5
-              ],
+              "range": [0.0, 5],
               "contributors": [],
               "threshold": 9,
               "description": "Token sources; does not predict exact board size."
             },
             "Counter / Proliferate Scaling": {
               "score": 0.0,
-              "range": [
-                0.0,
-                5
-              ],
+              "range": [0.0, 5],
               "contributors": [],
               "threshold": 9,
               "description": "Counter sources and multiplication."
             },
             "Table Inevitability": {
               "score": 3.1,
-              "range": [
-                3.1,
-                5
-              ],
+              "range": [3.1, 5],
               "contributors": [
                 {
                   "card": "Mystic Engine",
                   "quantity": 8,
-                  "tags": [
-                    "cast payoff"
-                  ],
+                  "tags": ["cast payoff"],
                   "weight": 5.6,
                   "rules": {
-                    "cast payoff": [
-                      "oracle:Mystic Engine:cast payoff"
-                    ]
+                    "cast payoff": ["oracle:Mystic Engine:cast payoff"]
                   }
                 }
               ],
@@ -2212,20 +1659,14 @@
             },
             "Speed": {
               "score": 0.0,
-              "range": [
-                0.0,
-                5
-              ],
+              "range": [0.0, 5],
               "contributors": [],
               "threshold": 10,
               "description": "Observed acceleration and cheap engines; not a simulated winning turn."
             },
             "Stank Score": {
               "score": 0.0,
-              "range": [
-                0.0,
-                5
-              ],
+              "range": [0.0, 5],
               "contributors": [],
               "threshold": 5,
               "description": "Sudden memorable swings; deliberately distinct from overall power."
@@ -2254,16 +1695,8 @@
           }
         },
         "mine": {
-          "commander": [
-            "Test Commander"
-          ],
-          "identity": [
-            "B",
-            "G",
-            "R",
-            "U",
-            "W"
-          ],
+          "commander": ["Test Commander"],
+          "identity": ["B", "G", "R", "U", "W"],
           "identity_known": true,
           "supplied": 3,
           "resolved": 3,
@@ -2277,112 +1710,78 @@
           "scores": {
             "Acceleration": {
               "score": 0.0,
-              "range": [
-                0.0,
-                5
-              ],
+              "range": [0.0, 5],
               "contributors": [],
               "threshold": 10,
               "description": "Nonland mana acceleration and cost reduction."
             },
             "Card Advantage": {
               "score": 0.0,
-              "range": [
-                0.0,
-                5
-              ],
+              "range": [0.0, 5],
               "contributors": [],
               "threshold": 10,
               "description": "Observed draw and temporary card access."
             },
             "Tutors / Consistency": {
               "score": 0.0,
-              "range": [
-                0.0,
-                5
-              ],
+              "range": [0.0, 5],
               "contributors": [],
               "threshold": 5,
               "description": "Searching for nonland cards; not an overall consistency estimate."
             },
             "Graveyard Power": {
               "score": 0.0,
-              "range": [
-                0.0,
-                5
-              ],
+              "range": [0.0, 5],
               "contributors": [],
               "threshold": 9,
               "description": "Filling, exploiting and reusing graveyards."
             },
             "Recursion": {
               "score": 0.0,
-              "range": [
-                0.0,
-                5
-              ],
+              "range": [0.0, 5],
               "contributors": [],
               "threshold": 7,
               "description": "Returning or replaying expended resources."
             },
             "Resilience / Protection": {
               "score": 0.0,
-              "range": [
-                0.0,
-                5
-              ],
+              "range": [0.0, 5],
               "contributors": [],
               "threshold": 7,
               "description": "Protection and recovery; not immunity to wipes."
             },
             "Spot Interaction": {
               "score": 0.0,
-              "range": [
-                0.0,
-                5
-              ],
+              "range": [0.0, 5],
               "contributors": [],
               "threshold": 10,
               "description": "Targeted interaction; applicability is assessed separately."
             },
             "Board Wipes": {
               "score": 0.0,
-              "range": [
-                0.0,
-                5
-              ],
+              "range": [0.0, 5],
               "contributors": [],
               "threshold": 4,
               "description": "Mass interaction, including conditional or asymmetric effects."
             },
             "Commander Dependency": {
               "score": 0.0,
-              "range": [
-                0.0,
-                5
-              ],
+              "range": [0.0, 5],
               "contributors": [],
               "threshold": 6,
               "description": "Observed commander support; dependency cannot be proven from card text alone."
             },
             "Evasion": {
               "score": 0.4,
-              "range": [
-                0.4,
-                5
-              ],
+              "range": [0.4, 5],
               "contributors": [
                 {
                   "card": "Test Commander",
                   "quantity": 1,
-                  "tags": [
-                    "evasion"
-                  ],
+                  "tags": ["evasion"],
                   "weight": 1,
                   "rules": {
-                    "evasion": [
-                      "oracle:Test Commander:evasion"
-                    ]
+                    "evasion": ["oracle:Test Commander:evasion"]
                   }
                 }
               ],
@@ -2391,95 +1790,66 @@
             },
             "Combat Scaling": {
               "score": 0.0,
-              "range": [
-                0.0,
-                5
-              ],
+              "range": [0.0, 5],
               "contributors": [],
               "threshold": 8,
               "description": "Growth of combat damage rather than current board power."
             },
             "Burst Potential": {
               "score": 0.0,
-              "range": [
-                0.0,
-                5
-              ],
+              "range": [0.0, 5],
               "contributors": [],
               "threshold": 5,
               "description": "Observed potential for sudden high-impact turns."
             },
             "Combo / Engine Density": {
               "score": 0.0,
-              "range": [
-                0.0,
-                5
-              ],
+              "range": [0.0, 5],
               "contributors": [],
               "threshold": 7,
               "description": "Engine ingredients; not a count of proven combos."
             },
             "Single-Card Bombs": {
               "score": 0.0,
-              "range": [
-                0.0,
-                5
-              ],
+              "range": [0.0, 5],
               "contributors": [],
               "threshold": 4,
               "description": "Curated haymakers, independently of synergy."
             },
             "Artifact Reliance": {
               "score": 0.0,
-              "range": [
-                0.0,
-                5
-              ],
+              "range": [0.0, 5],
               "contributors": [],
               "threshold": 18,
               "description": "Artifact presence and explicit payoffs; density is only a proxy for reliance."
             },
             "Enchantment Reliance": {
               "score": 0.0,
-              "range": [
-                0.0,
-                5
-              ],
+              "range": [0.0, 5],
               "contributors": [],
               "threshold": 12,
               "description": "Enchantment presence and payoffs."
             },
             "Creature Reliance": {
               "score": 0.3,
-              "range": [
-                0.3,
-                5
-              ],
+              "range": [0.3, 5],
               "contributors": [
                 {
                   "card": "Vanilla Giant",
                   "quantity": 1,
-                  "tags": [
-                    "creature body"
-                  ],
+                  "tags": ["creature body"],
                   "weight": 1,
                   "rules": {
-                    "creature body": [
-                      "type:Creature"
-                    ]
+                    "creature body": ["type:Creature"]
                   }
                 },
                 {
                   "card": "Test Commander",
                   "quantity": 1,
-                  "tags": [
-                    "creature body"
-                  ],
+                  "tags": ["creature body"],
                   "weight": 1,
                   "rules": {
-                    "creature body": [
-                      "type:Creature"
-                    ]
+                    "creature body": ["type:Creature"]
                   }
                 }
               ],
@@ -2488,80 +1858,56 @@
             },
             "Graveyard Reliance": {
               "score": 0.0,
-              "range": [
-                0.0,
-                5
-              ],
+              "range": [0.0, 5],
               "contributors": [],
               "threshold": 9,
               "description": "Effects that need graveyard resources."
             },
             "Life Gain / Life Resource Abuse": {
               "score": 0.0,
-              "range": [
-                0.0,
-                5
-              ],
+              "range": [0.0, 5],
               "contributors": [],
               "threshold": 8,
               "description": "Life used as a resource, output or payoff."
             },
             "Sacrifice Value": {
               "score": 0.0,
-              "range": [
-                0.0,
-                5
-              ],
+              "range": [0.0, 5],
               "contributors": [],
               "threshold": 7,
               "description": "Sacrifice outlets and associated payoffs."
             },
             "Token Production": {
               "score": 0.0,
-              "range": [
-                0.0,
-                5
-              ],
+              "range": [0.0, 5],
               "contributors": [],
               "threshold": 9,
               "description": "Token sources; does not predict exact board size."
             },
             "Counter / Proliferate Scaling": {
               "score": 0.0,
-              "range": [
-                0.0,
-                5
-              ],
+              "range": [0.0, 5],
               "contributors": [],
               "threshold": 9,
               "description": "Counter sources and multiplication."
             },
             "Table Inevitability": {
               "score": 0.0,
-              "range": [
-                0.0,
-                5
-              ],
+              "range": [0.0, 5],
               "contributors": [],
               "threshold": 9,
               "description": "Repeatable value and reach if left unchecked."
             },
             "Speed": {
               "score": 0.0,
-              "range": [
-                0.0,
-                5
-              ],
+              "range": [0.0, 5],
               "contributors": [],
               "threshold": 10,
               "description": "Observed acceleration and cheap engines; not a simulated winning turn."
             },
             "Stank Score": {
               "score": 0.0,
-              "range": [
-                0.0,
-                5
-              ],
+              "range": [0.0, 5],
               "contributors": [],
               "threshold": 5,
               "description": "Sudden memorable swings; deliberately distinct from overall power."
@@ -2595,17 +1941,9 @@
               "weight": 25,
               "profile_multiplier": 1,
               "answers": [],
-              "threat_cards": [
-                "Mystic Engine"
-              ],
-              "coverage_range": [
-                0.0,
-                5
-              ],
-              "threat_range": [
-                5,
-                5
-              ]
+              "threat_cards": ["Mystic Engine"],
+              "coverage_range": [0.0, 5],
+              "threat_range": [5, 5]
             },
             {
               "axis": "Explosive engines",
@@ -2615,24 +1953,13 @@
               "weight": 11.56,
               "profile_multiplier": 1,
               "answers": [],
-              "threat_cards": [
-                "Mystic Engine"
-              ],
-              "coverage_range": [
-                0.0,
-                5
-              ],
-              "threat_range": [
-                3.4,
-                5
-              ]
+              "threat_cards": ["Mystic Engine"],
+              "coverage_range": [0.0, 5],
+              "threat_range": [3.4, 5]
             }
           ],
           "readiness": 0,
-          "readiness_range": [
-            0,
-            100
-          ],
+          "readiness_range": [0, 100],
           "pressure": 0.0,
           "coverage_ratio": 0.0,
           "overreaction": {
@@ -2649,10 +1976,7 @@
             {
               "add": "Beast Within",
               "reason": "Instant-speed interaction for any permanent; trades the problem for a 3/3, so it remains useful beyond this matchup.",
-              "axes": [
-                "Enchantment engines",
-                "Explosive engines"
-              ],
+              "axes": ["Enchantment engines", "Explosive engines"],
               "targeted_hate": false,
               "filthy": false,
               "cut": "Vanilla Giant",
@@ -2664,10 +1988,7 @@
             {
               "add": "Generous Gift",
               "reason": "Broad instant-speed permanent removal with a 3/3 replacement. Answers enchantments without dedicating a slot solely to hate.",
-              "axes": [
-                "Enchantment engines",
-                "Explosive engines"
-              ],
+              "axes": ["Enchantment engines", "Explosive engines"],
               "targeted_hate": false,
               "filthy": false,
               "cut": null,
@@ -2679,9 +2000,7 @@
             {
               "add": "Swords to Plowshares",
               "reason": "One-mana instant creature exile can remove a key attacker or creature engine; cannot stop noncreature engines.",
-              "axes": [
-                "Explosive engines"
-              ],
+              "axes": ["Explosive engines"],
               "targeted_hate": false,
               "filthy": false,
               "cut": null,
@@ -2693,9 +2012,7 @@
             {
               "add": "Counterspell",
               "reason": "Stops a spell before it resolves; does not answer a resolved engine, triggered ability or activated ability.",
-              "axes": [
-                "Explosive engines"
-              ],
+              "axes": ["Explosive engines"],
               "targeted_hate": false,
               "filthy": false,
               "cut": null,
@@ -2712,9 +2029,7 @@
             "Austere Command: could not verify Commander legality and colour identity.",
             "Nevinyrral's Disk: could not verify Commander legality and colour identity."
           ],
-          "remaining_gaps": [
-            "Enchantment engines"
-          ]
+          "remaining_gaps": ["Enchantment engines"]
         }
       }
     },
@@ -2734,16 +2049,8 @@
       "profile": "",
       "expected": {
         "opponent": {
-          "commander": [
-            "Test Commander"
-          ],
-          "identity": [
-            "B",
-            "G",
-            "R",
-            "U",
-            "W"
-          ],
+          "commander": ["Test Commander"],
+          "identity": ["B", "G", "R", "U", "W"],
           "identity_known": true,
           "supplied": 9,
           "resolved": 9,
@@ -2757,32 +2064,22 @@
           "scores": {
             "Acceleration": {
               "score": 0.0,
-              "range": [
-                0.0,
-                5
-              ],
+              "range": [0.0, 5],
               "contributors": [],
               "threshold": 10,
               "description": "Nonland mana acceleration and cost reduction."
             },
             "Card Advantage": {
               "score": 4.0,
-              "range": [
-                4.0,
-                5
-              ],
+              "range": [4.0, 5],
               "contributors": [
                 {
                   "card": "Mystic Engine",
                   "quantity": 8,
-                  "tags": [
-                    "draw"
-                  ],
+                  "tags": ["draw"],
                   "weight": 8,
                   "rules": {
-                    "draw": [
-                      "oracle:Mystic Engine:draw"
-                    ]
+                    "draw": ["oracle:Mystic Engine:draw"]
                   }
                 }
               ],
@@ -2791,92 +2088,64 @@
             },
             "Tutors / Consistency": {
               "score": 0.0,
-              "range": [
-                0.0,
-                5
-              ],
+              "range": [0.0, 5],
               "contributors": [],
               "threshold": 5,
               "description": "Searching for nonland cards; not an overall consistency estimate."
             },
             "Graveyard Power": {
               "score": 0.0,
-              "range": [
-                0.0,
-                5
-              ],
+              "range": [0.0, 5],
               "contributors": [],
               "threshold": 9,
               "description": "Filling, exploiting and reusing graveyards."
             },
             "Recursion": {
               "score": 0.0,
-              "range": [
-                0.0,
-                5
-              ],
+              "range": [0.0, 5],
               "contributors": [],
               "threshold": 7,
               "description": "Returning or replaying expended resources."
             },
             "Resilience / Protection": {
               "score": 0.0,
-              "range": [
-                0.0,
-                5
-              ],
+              "range": [0.0, 5],
               "contributors": [],
               "threshold": 7,
               "description": "Protection and recovery; not immunity to wipes."
             },
             "Spot Interaction": {
               "score": 0.0,
-              "range": [
-                0.0,
-                5
-              ],
+              "range": [0.0, 5],
               "contributors": [],
               "threshold": 10,
               "description": "Targeted interaction; applicability is assessed separately."
             },
             "Board Wipes": {
               "score": 0.0,
-              "range": [
-                0.0,
-                5
-              ],
+              "range": [0.0, 5],
               "contributors": [],
               "threshold": 4,
               "description": "Mass interaction, including conditional or asymmetric effects."
             },
             "Commander Dependency": {
               "score": 0.0,
-              "range": [
-                0.0,
-                5
-              ],
+              "range": [0.0, 5],
               "contributors": [],
               "threshold": 6,
               "description": "Observed commander support; dependency cannot be proven from card text alone."
             },
             "Evasion": {
               "score": 0.4,
-              "range": [
-                0.4,
-                5
-              ],
+              "range": [0.4, 5],
               "contributors": [
                 {
                   "card": "Test Commander",
                   "quantity": 1,
-                  "tags": [
-                    "evasion"
-                  ],
+                  "tags": ["evasion"],
                   "weight": 1,
                   "rules": {
-                    "evasion": [
-                      "oracle:Test Commander:evasion"
-                    ]
+                    "evasion": ["oracle:Test Commander:evasion"]
                   }
                 }
               ],
@@ -2885,42 +2154,29 @@
             },
             "Combat Scaling": {
               "score": 0.0,
-              "range": [
-                0.0,
-                5
-              ],
+              "range": [0.0, 5],
               "contributors": [],
               "threshold": 8,
               "description": "Growth of combat damage rather than current board power."
             },
             "Burst Potential": {
               "score": 0.0,
-              "range": [
-                0.0,
-                5
-              ],
+              "range": [0.0, 5],
               "contributors": [],
               "threshold": 5,
               "description": "Observed potential for sudden high-impact turns."
             },
             "Combo / Engine Density": {
               "score": 3.4,
-              "range": [
-                3.4,
-                5
-              ],
+              "range": [3.4, 5],
               "contributors": [
                 {
                   "card": "Mystic Engine",
                   "quantity": 8,
-                  "tags": [
-                    "cast payoff"
-                  ],
+                  "tags": ["cast payoff"],
                   "weight": 4.8,
                   "rules": {
-                    "cast payoff": [
-                      "oracle:Mystic Engine:cast payoff"
-                    ]
+                    "cast payoff": ["oracle:Mystic Engine:cast payoff"]
                   }
                 }
               ],
@@ -2929,43 +2185,29 @@
             },
             "Single-Card Bombs": {
               "score": 0.0,
-              "range": [
-                0.0,
-                5
-              ],
+              "range": [0.0, 5],
               "contributors": [],
               "threshold": 4,
               "description": "Curated haymakers, independently of synergy."
             },
             "Artifact Reliance": {
               "score": 0.0,
-              "range": [
-                0.0,
-                5
-              ],
+              "range": [0.0, 5],
               "contributors": [],
               "threshold": 18,
               "description": "Artifact presence and explicit payoffs; density is only a proxy for reliance."
             },
             "Enchantment Reliance": {
               "score": 5,
-              "range": [
-                5,
-                5
-              ],
+              "range": [5, 5],
               "contributors": [
                 {
                   "card": "Mystic Engine",
                   "quantity": 8,
-                  "tags": [
-                    "enchantment body",
-                    "enchantment synergy"
-                  ],
+                  "tags": ["enchantment body", "enchantment synergy"],
                   "weight": 12.0,
                   "rules": {
-                    "enchantment body": [
-                      "type:Enchantment"
-                    ],
+                    "enchantment body": ["type:Enchantment"],
                     "enchantment synergy": [
                       "oracle:Mystic Engine:enchantment synergy"
                     ]
@@ -2977,22 +2219,15 @@
             },
             "Creature Reliance": {
               "score": 0.2,
-              "range": [
-                0.2,
-                5
-              ],
+              "range": [0.2, 5],
               "contributors": [
                 {
                   "card": "Test Commander",
                   "quantity": 1,
-                  "tags": [
-                    "creature body"
-                  ],
+                  "tags": ["creature body"],
                   "weight": 1,
                   "rules": {
-                    "creature body": [
-                      "type:Creature"
-                    ]
+                    "creature body": ["type:Creature"]
                   }
                 }
               ],
@@ -3001,72 +2236,50 @@
             },
             "Graveyard Reliance": {
               "score": 0.0,
-              "range": [
-                0.0,
-                5
-              ],
+              "range": [0.0, 5],
               "contributors": [],
               "threshold": 9,
               "description": "Effects that need graveyard resources."
             },
             "Life Gain / Life Resource Abuse": {
               "score": 0.0,
-              "range": [
-                0.0,
-                5
-              ],
+              "range": [0.0, 5],
               "contributors": [],
               "threshold": 8,
               "description": "Life used as a resource, output or payoff."
             },
             "Sacrifice Value": {
               "score": 0.0,
-              "range": [
-                0.0,
-                5
-              ],
+              "range": [0.0, 5],
               "contributors": [],
               "threshold": 7,
               "description": "Sacrifice outlets and associated payoffs."
             },
             "Token Production": {
               "score": 0.0,
-              "range": [
-                0.0,
-                5
-              ],
+              "range": [0.0, 5],
               "contributors": [],
               "threshold": 9,
               "description": "Token sources; does not predict exact board size."
             },
             "Counter / Proliferate Scaling": {
               "score": 0.0,
-              "range": [
-                0.0,
-                5
-              ],
+              "range": [0.0, 5],
               "contributors": [],
               "threshold": 9,
               "description": "Counter sources and multiplication."
             },
             "Table Inevitability": {
               "score": 3.1,
-              "range": [
-                3.1,
-                5
-              ],
+              "range": [3.1, 5],
               "contributors": [
                 {
                   "card": "Mystic Engine",
                   "quantity": 8,
-                  "tags": [
-                    "cast payoff"
-                  ],
+                  "tags": ["cast payoff"],
                   "weight": 5.6,
                   "rules": {
-                    "cast payoff": [
-                      "oracle:Mystic Engine:cast payoff"
-                    ]
+                    "cast payoff": ["oracle:Mystic Engine:cast payoff"]
                   }
                 }
               ],
@@ -3075,20 +2288,14 @@
             },
             "Speed": {
               "score": 0.0,
-              "range": [
-                0.0,
-                5
-              ],
+              "range": [0.0, 5],
               "contributors": [],
               "threshold": 10,
               "description": "Observed acceleration and cheap engines; not a simulated winning turn."
             },
             "Stank Score": {
               "score": 0.0,
-              "range": [
-                0.0,
-                5
-              ],
+              "range": [0.0, 5],
               "contributors": [],
               "threshold": 5,
               "description": "Sudden memorable swings; deliberately distinct from overall power."
@@ -3117,16 +2324,8 @@
           }
         },
         "mine": {
-          "commander": [
-            "Test Commander"
-          ],
-          "identity": [
-            "B",
-            "G",
-            "R",
-            "U",
-            "W"
-          ],
+          "commander": ["Test Commander"],
+          "identity": ["B", "G", "R", "U", "W"],
           "identity_known": true,
           "supplied": 3,
           "resolved": 3,
@@ -3140,112 +2339,78 @@
           "scores": {
             "Acceleration": {
               "score": 0.0,
-              "range": [
-                0.0,
-                5
-              ],
+              "range": [0.0, 5],
               "contributors": [],
               "threshold": 10,
               "description": "Nonland mana acceleration and cost reduction."
             },
             "Card Advantage": {
               "score": 0.0,
-              "range": [
-                0.0,
-                5
-              ],
+              "range": [0.0, 5],
               "contributors": [],
               "threshold": 10,
               "description": "Observed draw and temporary card access."
             },
             "Tutors / Consistency": {
               "score": 0.0,
-              "range": [
-                0.0,
-                5
-              ],
+              "range": [0.0, 5],
               "contributors": [],
               "threshold": 5,
               "description": "Searching for nonland cards; not an overall consistency estimate."
             },
             "Graveyard Power": {
               "score": 0.0,
-              "range": [
-                0.0,
-                5
-              ],
+              "range": [0.0, 5],
               "contributors": [],
               "threshold": 9,
               "description": "Filling, exploiting and reusing graveyards."
             },
             "Recursion": {
               "score": 0.0,
-              "range": [
-                0.0,
-                5
-              ],
+              "range": [0.0, 5],
               "contributors": [],
               "threshold": 7,
               "description": "Returning or replaying expended resources."
             },
             "Resilience / Protection": {
               "score": 0.0,
-              "range": [
-                0.0,
-                5
-              ],
+              "range": [0.0, 5],
               "contributors": [],
               "threshold": 7,
               "description": "Protection and recovery; not immunity to wipes."
             },
             "Spot Interaction": {
               "score": 0.0,
-              "range": [
-                0.0,
-                5
-              ],
+              "range": [0.0, 5],
               "contributors": [],
               "threshold": 10,
               "description": "Targeted interaction; applicability is assessed separately."
             },
             "Board Wipes": {
               "score": 0.0,
-              "range": [
-                0.0,
-                5
-              ],
+              "range": [0.0, 5],
               "contributors": [],
               "threshold": 4,
               "description": "Mass interaction, including conditional or asymmetric effects."
             },
             "Commander Dependency": {
               "score": 0.0,
-              "range": [
-                0.0,
-                5
-              ],
+              "range": [0.0, 5],
               "contributors": [],
               "threshold": 6,
               "description": "Observed commander support; dependency cannot be proven from card text alone."
             },
             "Evasion": {
               "score": 0.4,
-              "range": [
-                0.4,
-                5
-              ],
+              "range": [0.4, 5],
               "contributors": [
                 {
                   "card": "Test Commander",
                   "quantity": 1,
-                  "tags": [
-                    "evasion"
-                  ],
+                  "tags": ["evasion"],
                   "weight": 1,
                   "rules": {
-                    "evasion": [
-                      "oracle:Test Commander:evasion"
-                    ]
+                    "evasion": ["oracle:Test Commander:evasion"]
                   }
                 }
               ],
@@ -3254,95 +2419,66 @@
             },
             "Combat Scaling": {
               "score": 0.0,
-              "range": [
-                0.0,
-                5
-              ],
+              "range": [0.0, 5],
               "contributors": [],
               "threshold": 8,
               "description": "Growth of combat damage rather than current board power."
             },
             "Burst Potential": {
               "score": 0.0,
-              "range": [
-                0.0,
-                5
-              ],
+              "range": [0.0, 5],
               "contributors": [],
               "threshold": 5,
               "description": "Observed potential for sudden high-impact turns."
             },
             "Combo / Engine Density": {
               "score": 0.0,
-              "range": [
-                0.0,
-                5
-              ],
+              "range": [0.0, 5],
               "contributors": [],
               "threshold": 7,
               "description": "Engine ingredients; not a count of proven combos."
             },
             "Single-Card Bombs": {
               "score": 0.0,
-              "range": [
-                0.0,
-                5
-              ],
+              "range": [0.0, 5],
               "contributors": [],
               "threshold": 4,
               "description": "Curated haymakers, independently of synergy."
             },
             "Artifact Reliance": {
               "score": 0.0,
-              "range": [
-                0.0,
-                5
-              ],
+              "range": [0.0, 5],
               "contributors": [],
               "threshold": 18,
               "description": "Artifact presence and explicit payoffs; density is only a proxy for reliance."
             },
             "Enchantment Reliance": {
               "score": 0.0,
-              "range": [
-                0.0,
-                5
-              ],
+              "range": [0.0, 5],
               "contributors": [],
               "threshold": 12,
               "description": "Enchantment presence and payoffs."
             },
             "Creature Reliance": {
               "score": 0.3,
-              "range": [
-                0.3,
-                5
-              ],
+              "range": [0.3, 5],
               "contributors": [
                 {
                   "card": "Vanilla Giant",
                   "quantity": 1,
-                  "tags": [
-                    "creature body"
-                  ],
+                  "tags": ["creature body"],
                   "weight": 1,
                   "rules": {
-                    "creature body": [
-                      "type:Creature"
-                    ]
+                    "creature body": ["type:Creature"]
                   }
                 },
                 {
                   "card": "Test Commander",
                   "quantity": 1,
-                  "tags": [
-                    "creature body"
-                  ],
+                  "tags": ["creature body"],
                   "weight": 1,
                   "rules": {
-                    "creature body": [
-                      "type:Creature"
-                    ]
+                    "creature body": ["type:Creature"]
                   }
                 }
               ],
@@ -3351,80 +2487,56 @@
             },
             "Graveyard Reliance": {
               "score": 0.0,
-              "range": [
-                0.0,
-                5
-              ],
+              "range": [0.0, 5],
               "contributors": [],
               "threshold": 9,
               "description": "Effects that need graveyard resources."
             },
             "Life Gain / Life Resource Abuse": {
               "score": 0.0,
-              "range": [
-                0.0,
-                5
-              ],
+              "range": [0.0, 5],
               "contributors": [],
               "threshold": 8,
               "description": "Life used as a resource, output or payoff."
             },
             "Sacrifice Value": {
               "score": 0.0,
-              "range": [
-                0.0,
-                5
-              ],
+              "range": [0.0, 5],
               "contributors": [],
               "threshold": 7,
               "description": "Sacrifice outlets and associated payoffs."
             },
             "Token Production": {
               "score": 0.0,
-              "range": [
-                0.0,
-                5
-              ],
+              "range": [0.0, 5],
               "contributors": [],
               "threshold": 9,
               "description": "Token sources; does not predict exact board size."
             },
             "Counter / Proliferate Scaling": {
               "score": 0.0,
-              "range": [
-                0.0,
-                5
-              ],
+              "range": [0.0, 5],
               "contributors": [],
               "threshold": 9,
               "description": "Counter sources and multiplication."
             },
             "Table Inevitability": {
               "score": 0.0,
-              "range": [
-                0.0,
-                5
-              ],
+              "range": [0.0, 5],
               "contributors": [],
               "threshold": 9,
               "description": "Repeatable value and reach if left unchecked."
             },
             "Speed": {
               "score": 0.0,
-              "range": [
-                0.0,
-                5
-              ],
+              "range": [0.0, 5],
               "contributors": [],
               "threshold": 10,
               "description": "Observed acceleration and cheap engines; not a simulated winning turn."
             },
             "Stank Score": {
               "score": 0.0,
-              "range": [
-                0.0,
-                5
-              ],
+              "range": [0.0, 5],
               "contributors": [],
               "threshold": 5,
               "description": "Sudden memorable swings; deliberately distinct from overall power."
@@ -3458,17 +2570,9 @@
               "weight": 25,
               "profile_multiplier": 1,
               "answers": [],
-              "threat_cards": [
-                "Mystic Engine"
-              ],
-              "coverage_range": [
-                0.0,
-                5
-              ],
-              "threat_range": [
-                5,
-                5
-              ]
+              "threat_cards": ["Mystic Engine"],
+              "coverage_range": [0.0, 5],
+              "threat_range": [5, 5]
             },
             {
               "axis": "Explosive engines",
@@ -3478,24 +2582,13 @@
               "weight": 11.56,
               "profile_multiplier": 1,
               "answers": [],
-              "threat_cards": [
-                "Mystic Engine"
-              ],
-              "coverage_range": [
-                0.0,
-                5
-              ],
-              "threat_range": [
-                3.4,
-                5
-              ]
+              "threat_cards": ["Mystic Engine"],
+              "coverage_range": [0.0, 5],
+              "threat_range": [3.4, 5]
             }
           ],
           "readiness": 0,
-          "readiness_range": [
-            0,
-            100
-          ],
+          "readiness_range": [0, 100],
           "pressure": 0.0,
           "coverage_ratio": 0.0,
           "overreaction": {
@@ -3512,10 +2605,7 @@
             {
               "add": "Beast Within",
               "reason": "Instant-speed interaction for any permanent; trades the problem for a 3/3, so it remains useful beyond this matchup.",
-              "axes": [
-                "Enchantment engines",
-                "Explosive engines"
-              ],
+              "axes": ["Enchantment engines", "Explosive engines"],
               "targeted_hate": false,
               "filthy": false,
               "cut": "Vanilla Giant",
@@ -3527,10 +2617,7 @@
             {
               "add": "Generous Gift",
               "reason": "Broad instant-speed permanent removal with a 3/3 replacement. Answers enchantments without dedicating a slot solely to hate.",
-              "axes": [
-                "Enchantment engines",
-                "Explosive engines"
-              ],
+              "axes": ["Enchantment engines", "Explosive engines"],
               "targeted_hate": false,
               "filthy": false,
               "cut": null,
@@ -3542,9 +2629,7 @@
             {
               "add": "Swords to Plowshares",
               "reason": "One-mana instant creature exile can remove a key attacker or creature engine; cannot stop noncreature engines.",
-              "axes": [
-                "Explosive engines"
-              ],
+              "axes": ["Explosive engines"],
               "targeted_hate": false,
               "filthy": false,
               "cut": null,
@@ -3556,9 +2641,7 @@
             {
               "add": "Counterspell",
               "reason": "Stops a spell before it resolves; does not answer a resolved engine, triggered ability or activated ability.",
-              "axes": [
-                "Explosive engines"
-              ],
+              "axes": ["Explosive engines"],
               "targeted_hate": false,
               "filthy": false,
               "cut": null,
@@ -3575,9 +2658,7 @@
             "Austere Command: could not verify Commander legality and colour identity.",
             "Nevinyrral's Disk: could not verify Commander legality and colour identity."
           ],
-          "remaining_gaps": [
-            "Enchantment engines"
-          ]
+          "remaining_gaps": ["Enchantment engines"]
         }
       }
     },
@@ -3597,16 +2678,8 @@
       "profile": "",
       "expected": {
         "opponent": {
-          "commander": [
-            "Test Commander"
-          ],
-          "identity": [
-            "B",
-            "G",
-            "R",
-            "U",
-            "W"
-          ],
+          "commander": ["Test Commander"],
+          "identity": ["B", "G", "R", "U", "W"],
           "identity_known": true,
           "supplied": 100,
           "resolved": 100,
@@ -3620,112 +2693,78 @@
           "scores": {
             "Acceleration": {
               "score": 0.0,
-              "range": [
-                0.0,
-                0.0
-              ],
+              "range": [0.0, 0.0],
               "contributors": [],
               "threshold": 10,
               "description": "Nonland mana acceleration and cost reduction."
             },
             "Card Advantage": {
               "score": 0.0,
-              "range": [
-                0.0,
-                0.0
-              ],
+              "range": [0.0, 0.0],
               "contributors": [],
               "threshold": 10,
               "description": "Observed draw and temporary card access."
             },
             "Tutors / Consistency": {
               "score": 0.0,
-              "range": [
-                0.0,
-                0.0
-              ],
+              "range": [0.0, 0.0],
               "contributors": [],
               "threshold": 5,
               "description": "Searching for nonland cards; not an overall consistency estimate."
             },
             "Graveyard Power": {
               "score": 0.0,
-              "range": [
-                0.0,
-                0.0
-              ],
+              "range": [0.0, 0.0],
               "contributors": [],
               "threshold": 9,
               "description": "Filling, exploiting and reusing graveyards."
             },
             "Recursion": {
               "score": 0.0,
-              "range": [
-                0.0,
-                0.0
-              ],
+              "range": [0.0, 0.0],
               "contributors": [],
               "threshold": 7,
               "description": "Returning or replaying expended resources."
             },
             "Resilience / Protection": {
               "score": 0.0,
-              "range": [
-                0.0,
-                0.0
-              ],
+              "range": [0.0, 0.0],
               "contributors": [],
               "threshold": 7,
               "description": "Protection and recovery; not immunity to wipes."
             },
             "Spot Interaction": {
               "score": 0.0,
-              "range": [
-                0.0,
-                0.0
-              ],
+              "range": [0.0, 0.0],
               "contributors": [],
               "threshold": 10,
               "description": "Targeted interaction; applicability is assessed separately."
             },
             "Board Wipes": {
               "score": 0.0,
-              "range": [
-                0.0,
-                0.0
-              ],
+              "range": [0.0, 0.0],
               "contributors": [],
               "threshold": 4,
               "description": "Mass interaction, including conditional or asymmetric effects."
             },
             "Commander Dependency": {
               "score": 0.0,
-              "range": [
-                0.0,
-                0.0
-              ],
+              "range": [0.0, 0.0],
               "contributors": [],
               "threshold": 6,
               "description": "Observed commander support; dependency cannot be proven from card text alone."
             },
             "Evasion": {
               "score": 0.4,
-              "range": [
-                0.4,
-                0.4
-              ],
+              "range": [0.4, 0.4],
               "contributors": [
                 {
                   "card": "Test Commander",
                   "quantity": 1,
-                  "tags": [
-                    "evasion"
-                  ],
+                  "tags": ["evasion"],
                   "weight": 1,
                   "rules": {
-                    "evasion": [
-                      "oracle:Test Commander:evasion"
-                    ]
+                    "evasion": ["oracle:Test Commander:evasion"]
                   }
                 }
               ],
@@ -3734,82 +2773,57 @@
             },
             "Combat Scaling": {
               "score": 0.0,
-              "range": [
-                0.0,
-                0.0
-              ],
+              "range": [0.0, 0.0],
               "contributors": [],
               "threshold": 8,
               "description": "Growth of combat damage rather than current board power."
             },
             "Burst Potential": {
               "score": 0.0,
-              "range": [
-                0.0,
-                0.0
-              ],
+              "range": [0.0, 0.0],
               "contributors": [],
               "threshold": 5,
               "description": "Observed potential for sudden high-impact turns."
             },
             "Combo / Engine Density": {
               "score": 0.0,
-              "range": [
-                0.0,
-                0.0
-              ],
+              "range": [0.0, 0.0],
               "contributors": [],
               "threshold": 7,
               "description": "Engine ingredients; not a count of proven combos."
             },
             "Single-Card Bombs": {
               "score": 0.0,
-              "range": [
-                0.0,
-                0.0
-              ],
+              "range": [0.0, 0.0],
               "contributors": [],
               "threshold": 4,
               "description": "Curated haymakers, independently of synergy."
             },
             "Artifact Reliance": {
               "score": 0.0,
-              "range": [
-                0.0,
-                0.0
-              ],
+              "range": [0.0, 0.0],
               "contributors": [],
               "threshold": 18,
               "description": "Artifact presence and explicit payoffs; density is only a proxy for reliance."
             },
             "Enchantment Reliance": {
               "score": 0.0,
-              "range": [
-                0.0,
-                0.0
-              ],
+              "range": [0.0, 0.0],
               "contributors": [],
               "threshold": 12,
               "description": "Enchantment presence and payoffs."
             },
             "Creature Reliance": {
               "score": 0.2,
-              "range": [
-                0.2,
-                0.2
-              ],
+              "range": [0.2, 0.2],
               "contributors": [
                 {
                   "card": "Test Commander",
                   "quantity": 1,
-                  "tags": [
-                    "creature body"
-                  ],
+                  "tags": ["creature body"],
                   "weight": 1,
                   "rules": {
-                    "creature body": [
-                      "type:Creature"
-                    ]
+                    "creature body": ["type:Creature"]
                   }
                 }
               ],
@@ -3818,80 +2832,56 @@
             },
             "Graveyard Reliance": {
               "score": 0.0,
-              "range": [
-                0.0,
-                0.0
-              ],
+              "range": [0.0, 0.0],
               "contributors": [],
               "threshold": 9,
               "description": "Effects that need graveyard resources."
             },
             "Life Gain / Life Resource Abuse": {
               "score": 0.0,
-              "range": [
-                0.0,
-                0.0
-              ],
+              "range": [0.0, 0.0],
               "contributors": [],
               "threshold": 8,
               "description": "Life used as a resource, output or payoff."
             },
             "Sacrifice Value": {
               "score": 0.0,
-              "range": [
-                0.0,
-                0.0
-              ],
+              "range": [0.0, 0.0],
               "contributors": [],
               "threshold": 7,
               "description": "Sacrifice outlets and associated payoffs."
             },
             "Token Production": {
               "score": 0.0,
-              "range": [
-                0.0,
-                0.0
-              ],
+              "range": [0.0, 0.0],
               "contributors": [],
               "threshold": 9,
               "description": "Token sources; does not predict exact board size."
             },
             "Counter / Proliferate Scaling": {
               "score": 0.0,
-              "range": [
-                0.0,
-                0.0
-              ],
+              "range": [0.0, 0.0],
               "contributors": [],
               "threshold": 9,
               "description": "Counter sources and multiplication."
             },
             "Table Inevitability": {
               "score": 0.0,
-              "range": [
-                0.0,
-                0.0
-              ],
+              "range": [0.0, 0.0],
               "contributors": [],
               "threshold": 9,
               "description": "Repeatable value and reach if left unchecked."
             },
             "Speed": {
               "score": 0.0,
-              "range": [
-                0.0,
-                0.0
-              ],
+              "range": [0.0, 0.0],
               "contributors": [],
               "threshold": 10,
               "description": "Observed acceleration and cheap engines; not a simulated winning turn."
             },
             "Stank Score": {
               "score": 0.0,
-              "range": [
-                0.0,
-                0.0
-              ],
+              "range": [0.0, 0.0],
               "contributors": [],
               "threshold": 5,
               "description": "Sudden memorable swings; deliberately distinct from overall power."
@@ -3914,16 +2904,8 @@
           }
         },
         "mine": {
-          "commander": [
-            "Test Commander"
-          ],
-          "identity": [
-            "B",
-            "G",
-            "R",
-            "U",
-            "W"
-          ],
+          "commander": ["Test Commander"],
+          "identity": ["B", "G", "R", "U", "W"],
           "identity_known": true,
           "supplied": 100,
           "resolved": 100,
@@ -3937,112 +2919,78 @@
           "scores": {
             "Acceleration": {
               "score": 0.0,
-              "range": [
-                0.0,
-                0.0
-              ],
+              "range": [0.0, 0.0],
               "contributors": [],
               "threshold": 10,
               "description": "Nonland mana acceleration and cost reduction."
             },
             "Card Advantage": {
               "score": 0.0,
-              "range": [
-                0.0,
-                0.0
-              ],
+              "range": [0.0, 0.0],
               "contributors": [],
               "threshold": 10,
               "description": "Observed draw and temporary card access."
             },
             "Tutors / Consistency": {
               "score": 0.0,
-              "range": [
-                0.0,
-                0.0
-              ],
+              "range": [0.0, 0.0],
               "contributors": [],
               "threshold": 5,
               "description": "Searching for nonland cards; not an overall consistency estimate."
             },
             "Graveyard Power": {
               "score": 0.0,
-              "range": [
-                0.0,
-                0.0
-              ],
+              "range": [0.0, 0.0],
               "contributors": [],
               "threshold": 9,
               "description": "Filling, exploiting and reusing graveyards."
             },
             "Recursion": {
               "score": 0.0,
-              "range": [
-                0.0,
-                0.0
-              ],
+              "range": [0.0, 0.0],
               "contributors": [],
               "threshold": 7,
               "description": "Returning or replaying expended resources."
             },
             "Resilience / Protection": {
               "score": 0.0,
-              "range": [
-                0.0,
-                0.0
-              ],
+              "range": [0.0, 0.0],
               "contributors": [],
               "threshold": 7,
               "description": "Protection and recovery; not immunity to wipes."
             },
             "Spot Interaction": {
               "score": 0.0,
-              "range": [
-                0.0,
-                0.0
-              ],
+              "range": [0.0, 0.0],
               "contributors": [],
               "threshold": 10,
               "description": "Targeted interaction; applicability is assessed separately."
             },
             "Board Wipes": {
               "score": 0.0,
-              "range": [
-                0.0,
-                0.0
-              ],
+              "range": [0.0, 0.0],
               "contributors": [],
               "threshold": 4,
               "description": "Mass interaction, including conditional or asymmetric effects."
             },
             "Commander Dependency": {
               "score": 0.0,
-              "range": [
-                0.0,
-                0.0
-              ],
+              "range": [0.0, 0.0],
               "contributors": [],
               "threshold": 6,
               "description": "Observed commander support; dependency cannot be proven from card text alone."
             },
             "Evasion": {
               "score": 0.4,
-              "range": [
-                0.4,
-                0.4
-              ],
+              "range": [0.4, 0.4],
               "contributors": [
                 {
                   "card": "Test Commander",
                   "quantity": 1,
-                  "tags": [
-                    "evasion"
-                  ],
+                  "tags": ["evasion"],
                   "weight": 1,
                   "rules": {
-                    "evasion": [
-                      "oracle:Test Commander:evasion"
-                    ]
+                    "evasion": ["oracle:Test Commander:evasion"]
                   }
                 }
               ],
@@ -4051,82 +2999,57 @@
             },
             "Combat Scaling": {
               "score": 0.0,
-              "range": [
-                0.0,
-                0.0
-              ],
+              "range": [0.0, 0.0],
               "contributors": [],
               "threshold": 8,
               "description": "Growth of combat damage rather than current board power."
             },
             "Burst Potential": {
               "score": 0.0,
-              "range": [
-                0.0,
-                0.0
-              ],
+              "range": [0.0, 0.0],
               "contributors": [],
               "threshold": 5,
               "description": "Observed potential for sudden high-impact turns."
             },
             "Combo / Engine Density": {
               "score": 0.0,
-              "range": [
-                0.0,
-                0.0
-              ],
+              "range": [0.0, 0.0],
               "contributors": [],
               "threshold": 7,
               "description": "Engine ingredients; not a count of proven combos."
             },
             "Single-Card Bombs": {
               "score": 0.0,
-              "range": [
-                0.0,
-                0.0
-              ],
+              "range": [0.0, 0.0],
               "contributors": [],
               "threshold": 4,
               "description": "Curated haymakers, independently of synergy."
             },
             "Artifact Reliance": {
               "score": 0.0,
-              "range": [
-                0.0,
-                0.0
-              ],
+              "range": [0.0, 0.0],
               "contributors": [],
               "threshold": 18,
               "description": "Artifact presence and explicit payoffs; density is only a proxy for reliance."
             },
             "Enchantment Reliance": {
               "score": 0.0,
-              "range": [
-                0.0,
-                0.0
-              ],
+              "range": [0.0, 0.0],
               "contributors": [],
               "threshold": 12,
               "description": "Enchantment presence and payoffs."
             },
             "Creature Reliance": {
               "score": 0.2,
-              "range": [
-                0.2,
-                0.2
-              ],
+              "range": [0.2, 0.2],
               "contributors": [
                 {
                   "card": "Test Commander",
                   "quantity": 1,
-                  "tags": [
-                    "creature body"
-                  ],
+                  "tags": ["creature body"],
                   "weight": 1,
                   "rules": {
-                    "creature body": [
-                      "type:Creature"
-                    ]
+                    "creature body": ["type:Creature"]
                   }
                 }
               ],
@@ -4135,80 +3058,56 @@
             },
             "Graveyard Reliance": {
               "score": 0.0,
-              "range": [
-                0.0,
-                0.0
-              ],
+              "range": [0.0, 0.0],
               "contributors": [],
               "threshold": 9,
               "description": "Effects that need graveyard resources."
             },
             "Life Gain / Life Resource Abuse": {
               "score": 0.0,
-              "range": [
-                0.0,
-                0.0
-              ],
+              "range": [0.0, 0.0],
               "contributors": [],
               "threshold": 8,
               "description": "Life used as a resource, output or payoff."
             },
             "Sacrifice Value": {
               "score": 0.0,
-              "range": [
-                0.0,
-                0.0
-              ],
+              "range": [0.0, 0.0],
               "contributors": [],
               "threshold": 7,
               "description": "Sacrifice outlets and associated payoffs."
             },
             "Token Production": {
               "score": 0.0,
-              "range": [
-                0.0,
-                0.0
-              ],
+              "range": [0.0, 0.0],
               "contributors": [],
               "threshold": 9,
               "description": "Token sources; does not predict exact board size."
             },
             "Counter / Proliferate Scaling": {
               "score": 0.0,
-              "range": [
-                0.0,
-                0.0
-              ],
+              "range": [0.0, 0.0],
               "contributors": [],
               "threshold": 9,
               "description": "Counter sources and multiplication."
             },
             "Table Inevitability": {
               "score": 0.0,
-              "range": [
-                0.0,
-                0.0
-              ],
+              "range": [0.0, 0.0],
               "contributors": [],
               "threshold": 9,
               "description": "Repeatable value and reach if left unchecked."
             },
             "Speed": {
               "score": 0.0,
-              "range": [
-                0.0,
-                0.0
-              ],
+              "range": [0.0, 0.0],
               "contributors": [],
               "threshold": 10,
               "description": "Observed acceleration and cheap engines; not a simulated winning turn."
             },
             "Stank Score": {
               "score": 0.0,
-              "range": [
-                0.0,
-                0.0
-              ],
+              "range": [0.0, 0.0],
               "contributors": [],
               "threshold": 5,
               "description": "Sudden memorable swings; deliberately distinct from overall power."
@@ -4233,10 +3132,7 @@
         "matchup": {
           "rows": [],
           "readiness": null,
-          "readiness_range": [
-            null,
-            null
-          ],
+          "readiness_range": [null, null],
           "pressure": 0.0,
           "coverage_ratio": null,
           "overreaction": {
@@ -4271,16 +3167,8 @@
       "profile": "",
       "expected": {
         "opponent": {
-          "commander": [
-            "Test Commander"
-          ],
-          "identity": [
-            "B",
-            "G",
-            "R",
-            "U",
-            "W"
-          ],
+          "commander": ["Test Commander"],
+          "identity": ["B", "G", "R", "U", "W"],
           "identity_known": true,
           "supplied": 3,
           "resolved": 2,
@@ -4294,32 +3182,22 @@
           "scores": {
             "Acceleration": {
               "score": 0.0,
-              "range": [
-                0.0,
-                5
-              ],
+              "range": [0.0, 5],
               "contributors": [],
               "threshold": 10,
               "description": "Nonland mana acceleration and cost reduction."
             },
             "Card Advantage": {
               "score": 0.5,
-              "range": [
-                0.5,
-                5
-              ],
+              "range": [0.5, 5],
               "contributors": [
                 {
                   "card": "Mystic Engine",
                   "quantity": 1,
-                  "tags": [
-                    "draw"
-                  ],
+                  "tags": ["draw"],
                   "weight": 1,
                   "rules": {
-                    "draw": [
-                      "oracle:Mystic Engine:draw"
-                    ]
+                    "draw": ["oracle:Mystic Engine:draw"]
                   }
                 }
               ],
@@ -4328,92 +3206,64 @@
             },
             "Tutors / Consistency": {
               "score": 0.0,
-              "range": [
-                0.0,
-                5
-              ],
+              "range": [0.0, 5],
               "contributors": [],
               "threshold": 5,
               "description": "Searching for nonland cards; not an overall consistency estimate."
             },
             "Graveyard Power": {
               "score": 0.0,
-              "range": [
-                0.0,
-                5
-              ],
+              "range": [0.0, 5],
               "contributors": [],
               "threshold": 9,
               "description": "Filling, exploiting and reusing graveyards."
             },
             "Recursion": {
               "score": 0.0,
-              "range": [
-                0.0,
-                5
-              ],
+              "range": [0.0, 5],
               "contributors": [],
               "threshold": 7,
               "description": "Returning or replaying expended resources."
             },
             "Resilience / Protection": {
               "score": 0.0,
-              "range": [
-                0.0,
-                5
-              ],
+              "range": [0.0, 5],
               "contributors": [],
               "threshold": 7,
               "description": "Protection and recovery; not immunity to wipes."
             },
             "Spot Interaction": {
               "score": 0.0,
-              "range": [
-                0.0,
-                5
-              ],
+              "range": [0.0, 5],
               "contributors": [],
               "threshold": 10,
               "description": "Targeted interaction; applicability is assessed separately."
             },
             "Board Wipes": {
               "score": 0.0,
-              "range": [
-                0.0,
-                5
-              ],
+              "range": [0.0, 5],
               "contributors": [],
               "threshold": 4,
               "description": "Mass interaction, including conditional or asymmetric effects."
             },
             "Commander Dependency": {
               "score": 0.0,
-              "range": [
-                0.0,
-                5
-              ],
+              "range": [0.0, 5],
               "contributors": [],
               "threshold": 6,
               "description": "Observed commander support; dependency cannot be proven from card text alone."
             },
             "Evasion": {
               "score": 0.4,
-              "range": [
-                0.4,
-                5
-              ],
+              "range": [0.4, 5],
               "contributors": [
                 {
                   "card": "Test Commander",
                   "quantity": 1,
-                  "tags": [
-                    "evasion"
-                  ],
+                  "tags": ["evasion"],
                   "weight": 1,
                   "rules": {
-                    "evasion": [
-                      "oracle:Test Commander:evasion"
-                    ]
+                    "evasion": ["oracle:Test Commander:evasion"]
                   }
                 }
               ],
@@ -4422,42 +3272,29 @@
             },
             "Combat Scaling": {
               "score": 0.0,
-              "range": [
-                0.0,
-                5
-              ],
+              "range": [0.0, 5],
               "contributors": [],
               "threshold": 8,
               "description": "Growth of combat damage rather than current board power."
             },
             "Burst Potential": {
               "score": 0.0,
-              "range": [
-                0.0,
-                5
-              ],
+              "range": [0.0, 5],
               "contributors": [],
               "threshold": 5,
               "description": "Observed potential for sudden high-impact turns."
             },
             "Combo / Engine Density": {
               "score": 0.4,
-              "range": [
-                0.4,
-                5
-              ],
+              "range": [0.4, 5],
               "contributors": [
                 {
                   "card": "Mystic Engine",
                   "quantity": 1,
-                  "tags": [
-                    "cast payoff"
-                  ],
+                  "tags": ["cast payoff"],
                   "weight": 0.6,
                   "rules": {
-                    "cast payoff": [
-                      "oracle:Mystic Engine:cast payoff"
-                    ]
+                    "cast payoff": ["oracle:Mystic Engine:cast payoff"]
                   }
                 }
               ],
@@ -4466,43 +3303,29 @@
             },
             "Single-Card Bombs": {
               "score": 0.0,
-              "range": [
-                0.0,
-                5
-              ],
+              "range": [0.0, 5],
               "contributors": [],
               "threshold": 4,
               "description": "Curated haymakers, independently of synergy."
             },
             "Artifact Reliance": {
               "score": 0.0,
-              "range": [
-                0.0,
-                5
-              ],
+              "range": [0.0, 5],
               "contributors": [],
               "threshold": 18,
               "description": "Artifact presence and explicit payoffs; density is only a proxy for reliance."
             },
             "Enchantment Reliance": {
               "score": 0.6,
-              "range": [
-                0.6,
-                5
-              ],
+              "range": [0.6, 5],
               "contributors": [
                 {
                   "card": "Mystic Engine",
                   "quantity": 1,
-                  "tags": [
-                    "enchantment body",
-                    "enchantment synergy"
-                  ],
+                  "tags": ["enchantment body", "enchantment synergy"],
                   "weight": 1.5,
                   "rules": {
-                    "enchantment body": [
-                      "type:Enchantment"
-                    ],
+                    "enchantment body": ["type:Enchantment"],
                     "enchantment synergy": [
                       "oracle:Mystic Engine:enchantment synergy"
                     ]
@@ -4514,22 +3337,15 @@
             },
             "Creature Reliance": {
               "score": 0.2,
-              "range": [
-                0.2,
-                5
-              ],
+              "range": [0.2, 5],
               "contributors": [
                 {
                   "card": "Test Commander",
                   "quantity": 1,
-                  "tags": [
-                    "creature body"
-                  ],
+                  "tags": ["creature body"],
                   "weight": 1,
                   "rules": {
-                    "creature body": [
-                      "type:Creature"
-                    ]
+                    "creature body": ["type:Creature"]
                   }
                 }
               ],
@@ -4538,72 +3354,50 @@
             },
             "Graveyard Reliance": {
               "score": 0.0,
-              "range": [
-                0.0,
-                5
-              ],
+              "range": [0.0, 5],
               "contributors": [],
               "threshold": 9,
               "description": "Effects that need graveyard resources."
             },
             "Life Gain / Life Resource Abuse": {
               "score": 0.0,
-              "range": [
-                0.0,
-                5
-              ],
+              "range": [0.0, 5],
               "contributors": [],
               "threshold": 8,
               "description": "Life used as a resource, output or payoff."
             },
             "Sacrifice Value": {
               "score": 0.0,
-              "range": [
-                0.0,
-                5
-              ],
+              "range": [0.0, 5],
               "contributors": [],
               "threshold": 7,
               "description": "Sacrifice outlets and associated payoffs."
             },
             "Token Production": {
               "score": 0.0,
-              "range": [
-                0.0,
-                5
-              ],
+              "range": [0.0, 5],
               "contributors": [],
               "threshold": 9,
               "description": "Token sources; does not predict exact board size."
             },
             "Counter / Proliferate Scaling": {
               "score": 0.0,
-              "range": [
-                0.0,
-                5
-              ],
+              "range": [0.0, 5],
               "contributors": [],
               "threshold": 9,
               "description": "Counter sources and multiplication."
             },
             "Table Inevitability": {
               "score": 0.4,
-              "range": [
-                0.4,
-                5
-              ],
+              "range": [0.4, 5],
               "contributors": [
                 {
                   "card": "Mystic Engine",
                   "quantity": 1,
-                  "tags": [
-                    "cast payoff"
-                  ],
+                  "tags": ["cast payoff"],
                   "weight": 0.7,
                   "rules": {
-                    "cast payoff": [
-                      "oracle:Mystic Engine:cast payoff"
-                    ]
+                    "cast payoff": ["oracle:Mystic Engine:cast payoff"]
                   }
                 }
               ],
@@ -4612,20 +3406,14 @@
             },
             "Speed": {
               "score": 0.0,
-              "range": [
-                0.0,
-                5
-              ],
+              "range": [0.0, 5],
               "contributors": [],
               "threshold": 10,
               "description": "Observed acceleration and cheap engines; not a simulated winning turn."
             },
             "Stank Score": {
               "score": 0.0,
-              "range": [
-                0.0,
-                5
-              ],
+              "range": [0.0, 5],
               "contributors": [],
               "threshold": 5,
               "description": "Sudden memorable swings; deliberately distinct from overall power."
@@ -4656,16 +3444,8 @@
           }
         },
         "mine": {
-          "commander": [
-            "Test Commander"
-          ],
-          "identity": [
-            "B",
-            "G",
-            "R",
-            "U",
-            "W"
-          ],
+          "commander": ["Test Commander"],
+          "identity": ["B", "G", "R", "U", "W"],
           "identity_known": true,
           "supplied": 3,
           "resolved": 3,
@@ -4679,95 +3459,66 @@
           "scores": {
             "Acceleration": {
               "score": 0.0,
-              "range": [
-                0.0,
-                5
-              ],
+              "range": [0.0, 5],
               "contributors": [],
               "threshold": 10,
               "description": "Nonland mana acceleration and cost reduction."
             },
             "Card Advantage": {
               "score": 0.0,
-              "range": [
-                0.0,
-                5
-              ],
+              "range": [0.0, 5],
               "contributors": [],
               "threshold": 10,
               "description": "Observed draw and temporary card access."
             },
             "Tutors / Consistency": {
               "score": 0.0,
-              "range": [
-                0.0,
-                5
-              ],
+              "range": [0.0, 5],
               "contributors": [],
               "threshold": 5,
               "description": "Searching for nonland cards; not an overall consistency estimate."
             },
             "Graveyard Power": {
               "score": 0.0,
-              "range": [
-                0.0,
-                5
-              ],
+              "range": [0.0, 5],
               "contributors": [],
               "threshold": 9,
               "description": "Filling, exploiting and reusing graveyards."
             },
             "Recursion": {
               "score": 0.0,
-              "range": [
-                0.0,
-                5
-              ],
+              "range": [0.0, 5],
               "contributors": [],
               "threshold": 7,
               "description": "Returning or replaying expended resources."
             },
             "Resilience / Protection": {
               "score": 0.0,
-              "range": [
-                0.0,
-                5
-              ],
+              "range": [0.0, 5],
               "contributors": [],
               "threshold": 7,
               "description": "Protection and recovery; not immunity to wipes."
             },
             "Spot Interaction": {
               "score": 1.0,
-              "range": [
-                1.0,
-                5
-              ],
+              "range": [1.0, 5],
               "contributors": [
                 {
                   "card": "Negate",
                   "quantity": 1,
-                  "tags": [
-                    "counterspell"
-                  ],
+                  "tags": ["counterspell"],
                   "weight": 1,
                   "rules": {
-                    "counterspell": [
-                      "oracle:Negate:counterspell"
-                    ]
+                    "counterspell": ["oracle:Negate:counterspell"]
                   }
                 },
                 {
                   "card": "Swords to Plowshares",
                   "quantity": 1,
-                  "tags": [
-                    "removal"
-                  ],
+                  "tags": ["removal"],
                   "weight": 1,
                   "rules": {
-                    "removal": [
-                      "manual:tag_overrides.json"
-                    ]
+                    "removal": ["manual:tag_overrides.json"]
                   }
                 }
               ],
@@ -4776,42 +3527,29 @@
             },
             "Board Wipes": {
               "score": 0.0,
-              "range": [
-                0.0,
-                5
-              ],
+              "range": [0.0, 5],
               "contributors": [],
               "threshold": 4,
               "description": "Mass interaction, including conditional or asymmetric effects."
             },
             "Commander Dependency": {
               "score": 0.0,
-              "range": [
-                0.0,
-                5
-              ],
+              "range": [0.0, 5],
               "contributors": [],
               "threshold": 6,
               "description": "Observed commander support; dependency cannot be proven from card text alone."
             },
             "Evasion": {
               "score": 0.4,
-              "range": [
-                0.4,
-                5
-              ],
+              "range": [0.4, 5],
               "contributors": [
                 {
                   "card": "Test Commander",
                   "quantity": 1,
-                  "tags": [
-                    "evasion"
-                  ],
+                  "tags": ["evasion"],
                   "weight": 1,
                   "rules": {
-                    "evasion": [
-                      "oracle:Test Commander:evasion"
-                    ]
+                    "evasion": ["oracle:Test Commander:evasion"]
                   }
                 }
               ],
@@ -4820,82 +3558,57 @@
             },
             "Combat Scaling": {
               "score": 0.0,
-              "range": [
-                0.0,
-                5
-              ],
+              "range": [0.0, 5],
               "contributors": [],
               "threshold": 8,
               "description": "Growth of combat damage rather than current board power."
             },
             "Burst Potential": {
               "score": 0.0,
-              "range": [
-                0.0,
-                5
-              ],
+              "range": [0.0, 5],
               "contributors": [],
               "threshold": 5,
               "description": "Observed potential for sudden high-impact turns."
             },
             "Combo / Engine Density": {
               "score": 0.0,
-              "range": [
-                0.0,
-                5
-              ],
+              "range": [0.0, 5],
               "contributors": [],
               "threshold": 7,
               "description": "Engine ingredients; not a count of proven combos."
             },
             "Single-Card Bombs": {
               "score": 0.0,
-              "range": [
-                0.0,
-                5
-              ],
+              "range": [0.0, 5],
               "contributors": [],
               "threshold": 4,
               "description": "Curated haymakers, independently of synergy."
             },
             "Artifact Reliance": {
               "score": 0.0,
-              "range": [
-                0.0,
-                5
-              ],
+              "range": [0.0, 5],
               "contributors": [],
               "threshold": 18,
               "description": "Artifact presence and explicit payoffs; density is only a proxy for reliance."
             },
             "Enchantment Reliance": {
               "score": 0.0,
-              "range": [
-                0.0,
-                5
-              ],
+              "range": [0.0, 5],
               "contributors": [],
               "threshold": 12,
               "description": "Enchantment presence and payoffs."
             },
             "Creature Reliance": {
               "score": 0.2,
-              "range": [
-                0.2,
-                5
-              ],
+              "range": [0.2, 5],
               "contributors": [
                 {
                   "card": "Test Commander",
                   "quantity": 1,
-                  "tags": [
-                    "creature body"
-                  ],
+                  "tags": ["creature body"],
                   "weight": 1,
                   "rules": {
-                    "creature body": [
-                      "type:Creature"
-                    ]
+                    "creature body": ["type:Creature"]
                   }
                 }
               ],
@@ -4904,80 +3617,56 @@
             },
             "Graveyard Reliance": {
               "score": 0.0,
-              "range": [
-                0.0,
-                5
-              ],
+              "range": [0.0, 5],
               "contributors": [],
               "threshold": 9,
               "description": "Effects that need graveyard resources."
             },
             "Life Gain / Life Resource Abuse": {
               "score": 0.0,
-              "range": [
-                0.0,
-                5
-              ],
+              "range": [0.0, 5],
               "contributors": [],
               "threshold": 8,
               "description": "Life used as a resource, output or payoff."
             },
             "Sacrifice Value": {
               "score": 0.0,
-              "range": [
-                0.0,
-                5
-              ],
+              "range": [0.0, 5],
               "contributors": [],
               "threshold": 7,
               "description": "Sacrifice outlets and associated payoffs."
             },
             "Token Production": {
               "score": 0.0,
-              "range": [
-                0.0,
-                5
-              ],
+              "range": [0.0, 5],
               "contributors": [],
               "threshold": 9,
               "description": "Token sources; does not predict exact board size."
             },
             "Counter / Proliferate Scaling": {
               "score": 0.0,
-              "range": [
-                0.0,
-                5
-              ],
+              "range": [0.0, 5],
               "contributors": [],
               "threshold": 9,
               "description": "Counter sources and multiplication."
             },
             "Table Inevitability": {
               "score": 0.0,
-              "range": [
-                0.0,
-                5
-              ],
+              "range": [0.0, 5],
               "contributors": [],
               "threshold": 9,
               "description": "Repeatable value and reach if left unchecked."
             },
             "Speed": {
               "score": 0.0,
-              "range": [
-                0.0,
-                5
-              ],
+              "range": [0.0, 5],
               "contributors": [],
               "threshold": 10,
               "description": "Observed acceleration and cheap engines; not a simulated winning turn."
             },
             "Stank Score": {
               "score": 0.0,
-              "range": [
-                0.0,
-                5
-              ],
+              "range": [0.0, 5],
               "contributors": [],
               "threshold": 5,
               "description": "Sudden memorable swings; deliberately distinct from overall power."
@@ -4988,9 +3677,7 @@
           ],
           "unmatched": [],
           "overview": {
-            "plan": [
-              "Spot Interaction"
-            ],
+            "plan": ["Spot Interaction"],
             "lands": 0,
             "average_mana_value": 2.33,
             "finishers": [],
@@ -5000,10 +3687,7 @@
               "Little observed resilience / protection; missing cards may change this."
             ],
             "commander_role": "evasion, flying",
-            "interaction": [
-              "Negate",
-              "Swords to Plowshares"
-            ]
+            "interaction": ["Negate", "Swords to Plowshares"]
           }
         },
         "matchup": {
@@ -5030,24 +3714,13 @@
                   "limitations": "Activation costs, board access, MDFC face choice and timing require manual review."
                 }
               ],
-              "threat_cards": [
-                "Mystic Engine"
-              ],
-              "coverage_range": [
-                0.6,
-                5
-              ],
-              "threat_range": [
-                0.6,
-                5
-              ]
+              "threat_cards": ["Mystic Engine"],
+              "coverage_range": [0.6, 5],
+              "threat_range": [0.6, 5]
             }
           ],
           "readiness": 51,
-          "readiness_range": [
-            0,
-            100
-          ],
+          "readiness_range": [0, 100],
           "pressure": 0.0,
           "coverage_ratio": 0.6,
           "overreaction": {
@@ -5082,16 +3755,8 @@
       "profile": "",
       "expected": {
         "opponent": {
-          "commander": [
-            "Test Commander"
-          ],
-          "identity": [
-            "B",
-            "G",
-            "R",
-            "U",
-            "W"
-          ],
+          "commander": ["Test Commander"],
+          "identity": ["B", "G", "R", "U", "W"],
           "identity_known": true,
           "supplied": 4,
           "resolved": 4,
@@ -5105,32 +3770,22 @@
           "scores": {
             "Acceleration": {
               "score": 0.0,
-              "range": [
-                0.0,
-                5
-              ],
+              "range": [0.0, 5],
               "contributors": [],
               "threshold": 10,
               "description": "Nonland mana acceleration and cost reduction."
             },
             "Card Advantage": {
               "score": 0.5,
-              "range": [
-                0.5,
-                5
-              ],
+              "range": [0.5, 5],
               "contributors": [
                 {
                   "card": "Front // Back",
                   "quantity": 1,
-                  "tags": [
-                    "draw"
-                  ],
+                  "tags": ["draw"],
                   "weight": 1,
                   "rules": {
-                    "draw": [
-                      "oracle:Front:draw"
-                    ]
+                    "draw": ["oracle:Front:draw"]
                   }
                 }
               ],
@@ -5139,105 +3794,73 @@
             },
             "Tutors / Consistency": {
               "score": 0.0,
-              "range": [
-                0.0,
-                5
-              ],
+              "range": [0.0, 5],
               "contributors": [],
               "threshold": 5,
               "description": "Searching for nonland cards; not an overall consistency estimate."
             },
             "Graveyard Power": {
               "score": 0.0,
-              "range": [
-                0.0,
-                5
-              ],
+              "range": [0.0, 5],
               "contributors": [],
               "threshold": 9,
               "description": "Filling, exploiting and reusing graveyards."
             },
             "Recursion": {
               "score": 0.0,
-              "range": [
-                0.0,
-                5
-              ],
+              "range": [0.0, 5],
               "contributors": [],
               "threshold": 7,
               "description": "Returning or replaying expended resources."
             },
             "Resilience / Protection": {
               "score": 0.0,
-              "range": [
-                0.0,
-                5
-              ],
+              "range": [0.0, 5],
               "contributors": [],
               "threshold": 7,
               "description": "Protection and recovery; not immunity to wipes."
             },
             "Spot Interaction": {
               "score": 0.0,
-              "range": [
-                0.0,
-                5
-              ],
+              "range": [0.0, 5],
               "contributors": [],
               "threshold": 10,
               "description": "Targeted interaction; applicability is assessed separately."
             },
             "Board Wipes": {
               "score": 0.0,
-              "range": [
-                0.0,
-                5
-              ],
+              "range": [0.0, 5],
               "contributors": [],
               "threshold": 4,
               "description": "Mass interaction, including conditional or asymmetric effects."
             },
             "Commander Dependency": {
               "score": 0.0,
-              "range": [
-                0.0,
-                5
-              ],
+              "range": [0.0, 5],
               "contributors": [],
               "threshold": 6,
               "description": "Observed commander support; dependency cannot be proven from card text alone."
             },
             "Evasion": {
               "score": 0.8,
-              "range": [
-                0.8,
-                5
-              ],
+              "range": [0.8, 5],
               "contributors": [
                 {
                   "card": "Front // Back",
                   "quantity": 1,
-                  "tags": [
-                    "evasion"
-                  ],
+                  "tags": ["evasion"],
                   "weight": 1,
                   "rules": {
-                    "evasion": [
-                      "oracle:Back:evasion"
-                    ]
+                    "evasion": ["oracle:Back:evasion"]
                   }
                 },
                 {
                   "card": "Test Commander",
                   "quantity": 1,
-                  "tags": [
-                    "evasion"
-                  ],
+                  "tags": ["evasion"],
                   "weight": 1,
                   "rules": {
-                    "evasion": [
-                      "oracle:Test Commander:evasion"
-                    ]
+                    "evasion": ["oracle:Test Commander:evasion"]
                   }
                 }
               ],
@@ -5246,35 +3869,24 @@
             },
             "Combat Scaling": {
               "score": 1.0,
-              "range": [
-                1.0,
-                5
-              ],
+              "range": [1.0, 5],
               "contributors": [
                 {
                   "card": "Heliod, Sun-Crowned",
                   "quantity": 1,
-                  "tags": [
-                    "counters"
-                  ],
+                  "tags": ["counters"],
                   "weight": 0.8,
                   "rules": {
-                    "counters": [
-                      "manual:tag_overrides.json"
-                    ]
+                    "counters": ["manual:tag_overrides.json"]
                   }
                 },
                 {
                   "card": "Walking Ballista",
                   "quantity": 1,
-                  "tags": [
-                    "counters"
-                  ],
+                  "tags": ["counters"],
                   "weight": 0.8,
                   "rules": {
-                    "counters": [
-                      "manual:tag_overrides.json"
-                    ]
+                    "counters": ["manual:tag_overrides.json"]
                   }
                 }
               ],
@@ -5283,35 +3895,24 @@
             },
             "Burst Potential": {
               "score": 1.6,
-              "range": [
-                1.6,
-                5
-              ],
+              "range": [1.6, 5],
               "contributors": [
                 {
                   "card": "Heliod, Sun-Crowned",
                   "quantity": 1,
-                  "tags": [
-                    "stank"
-                  ],
+                  "tags": ["stank"],
                   "weight": 0.8,
                   "rules": {
-                    "stank": [
-                      "verified pattern:Heliod + Walking Ballista"
-                    ]
+                    "stank": ["verified pattern:Heliod + Walking Ballista"]
                   }
                 },
                 {
                   "card": "Walking Ballista",
                   "quantity": 1,
-                  "tags": [
-                    "stank"
-                  ],
+                  "tags": ["stank"],
                   "weight": 0.8,
                   "rules": {
-                    "stank": [
-                      "verified pattern:Heliod + Walking Ballista"
-                    ]
+                    "stank": ["verified pattern:Heliod + Walking Ballista"]
                   }
                 }
               ],
@@ -5320,17 +3921,12 @@
             },
             "Combo / Engine Density": {
               "score": 1.4,
-              "range": [
-                1.4,
-                5
-              ],
+              "range": [1.4, 5],
               "contributors": [
                 {
                   "card": "Heliod, Sun-Crowned",
                   "quantity": 1,
-                  "tags": [
-                    "combo piece"
-                  ],
+                  "tags": ["combo piece"],
                   "weight": 1,
                   "rules": {
                     "combo piece": [
@@ -5342,9 +3938,7 @@
                 {
                   "card": "Walking Ballista",
                   "quantity": 1,
-                  "tags": [
-                    "combo piece"
-                  ],
+                  "tags": ["combo piece"],
                   "weight": 1,
                   "rules": {
                     "combo piece": [
@@ -5359,45 +3953,31 @@
             },
             "Single-Card Bombs": {
               "score": 0.0,
-              "range": [
-                0.0,
-                5
-              ],
+              "range": [0.0, 5],
               "contributors": [],
               "threshold": 4,
               "description": "Curated haymakers, independently of synergy."
             },
             "Artifact Reliance": {
               "score": 0.3,
-              "range": [
-                0.3,
-                5
-              ],
+              "range": [0.3, 5],
               "contributors": [
                 {
                   "card": "Walking Ballista",
                   "quantity": 1,
-                  "tags": [
-                    "artifact body"
-                  ],
+                  "tags": ["artifact body"],
                   "weight": 0.5,
                   "rules": {
-                    "artifact body": [
-                      "type:Artifact"
-                    ]
+                    "artifact body": ["type:Artifact"]
                   }
                 },
                 {
                   "card": "Front // Back",
                   "quantity": 1,
-                  "tags": [
-                    "artifact body"
-                  ],
+                  "tags": ["artifact body"],
                   "weight": 0.5,
                   "rules": {
-                    "artifact body": [
-                      "type:Artifact"
-                    ]
+                    "artifact body": ["type:Artifact"]
                   }
                 }
               ],
@@ -5406,22 +3986,15 @@
             },
             "Enchantment Reliance": {
               "score": 0.2,
-              "range": [
-                0.2,
-                5
-              ],
+              "range": [0.2, 5],
               "contributors": [
                 {
                   "card": "Heliod, Sun-Crowned",
                   "quantity": 1,
-                  "tags": [
-                    "enchantment body"
-                  ],
+                  "tags": ["enchantment body"],
                   "weight": 0.6,
                   "rules": {
-                    "enchantment body": [
-                      "type:Enchantment"
-                    ]
+                    "enchantment body": ["type:Enchantment"]
                   }
                 }
               ],
@@ -5430,48 +4003,33 @@
             },
             "Creature Reliance": {
               "score": 0.5,
-              "range": [
-                0.5,
-                5
-              ],
+              "range": [0.5, 5],
               "contributors": [
                 {
                   "card": "Heliod, Sun-Crowned",
                   "quantity": 1,
-                  "tags": [
-                    "creature body"
-                  ],
+                  "tags": ["creature body"],
                   "weight": 1,
                   "rules": {
-                    "creature body": [
-                      "type:Creature"
-                    ]
+                    "creature body": ["type:Creature"]
                   }
                 },
                 {
                   "card": "Walking Ballista",
                   "quantity": 1,
-                  "tags": [
-                    "creature body"
-                  ],
+                  "tags": ["creature body"],
                   "weight": 1,
                   "rules": {
-                    "creature body": [
-                      "type:Creature"
-                    ]
+                    "creature body": ["type:Creature"]
                   }
                 },
                 {
                   "card": "Test Commander",
                   "quantity": 1,
-                  "tags": [
-                    "creature body"
-                  ],
+                  "tags": ["creature body"],
                   "weight": 1,
                   "rules": {
-                    "creature body": [
-                      "type:Creature"
-                    ]
+                    "creature body": ["type:Creature"]
                   }
                 }
               ],
@@ -5480,32 +4038,22 @@
             },
             "Graveyard Reliance": {
               "score": 0.0,
-              "range": [
-                0.0,
-                5
-              ],
+              "range": [0.0, 5],
               "contributors": [],
               "threshold": 9,
               "description": "Effects that need graveyard resources."
             },
             "Life Gain / Life Resource Abuse": {
               "score": 0.4,
-              "range": [
-                0.4,
-                5
-              ],
+              "range": [0.4, 5],
               "contributors": [
                 {
                   "card": "Heliod, Sun-Crowned",
                   "quantity": 1,
-                  "tags": [
-                    "life gain"
-                  ],
+                  "tags": ["life gain"],
                   "weight": 0.7,
                   "rules": {
-                    "life gain": [
-                      "manual:tag_overrides.json"
-                    ]
+                    "life gain": ["manual:tag_overrides.json"]
                   }
                 }
               ],
@@ -5514,55 +4062,38 @@
             },
             "Sacrifice Value": {
               "score": 0.0,
-              "range": [
-                0.0,
-                5
-              ],
+              "range": [0.0, 5],
               "contributors": [],
               "threshold": 7,
               "description": "Sacrifice outlets and associated payoffs."
             },
             "Token Production": {
               "score": 0.0,
-              "range": [
-                0.0,
-                5
-              ],
+              "range": [0.0, 5],
               "contributors": [],
               "threshold": 9,
               "description": "Token sources; does not predict exact board size."
             },
             "Counter / Proliferate Scaling": {
               "score": 1.1,
-              "range": [
-                1.1,
-                5
-              ],
+              "range": [1.1, 5],
               "contributors": [
                 {
                   "card": "Heliod, Sun-Crowned",
                   "quantity": 1,
-                  "tags": [
-                    "counters"
-                  ],
+                  "tags": ["counters"],
                   "weight": 1,
                   "rules": {
-                    "counters": [
-                      "manual:tag_overrides.json"
-                    ]
+                    "counters": ["manual:tag_overrides.json"]
                   }
                 },
                 {
                   "card": "Walking Ballista",
                   "quantity": 1,
-                  "tags": [
-                    "counters"
-                  ],
+                  "tags": ["counters"],
                   "weight": 1,
                   "rules": {
-                    "counters": [
-                      "manual:tag_overrides.json"
-                    ]
+                    "counters": ["manual:tag_overrides.json"]
                   }
                 }
               ],
@@ -5571,55 +4102,38 @@
             },
             "Table Inevitability": {
               "score": 0.0,
-              "range": [
-                0.0,
-                5
-              ],
+              "range": [0.0, 5],
               "contributors": [],
               "threshold": 9,
               "description": "Repeatable value and reach if left unchecked."
             },
             "Speed": {
               "score": 0.0,
-              "range": [
-                0.0,
-                5
-              ],
+              "range": [0.0, 5],
               "contributors": [],
               "threshold": 10,
               "description": "Observed acceleration and cheap engines; not a simulated winning turn."
             },
             "Stank Score": {
               "score": 3.0,
-              "range": [
-                3.0,
-                5
-              ],
+              "range": [3.0, 5],
               "contributors": [
                 {
                   "card": "Heliod, Sun-Crowned",
                   "quantity": 1,
-                  "tags": [
-                    "stank"
-                  ],
+                  "tags": ["stank"],
                   "weight": 1.5,
                   "rules": {
-                    "stank": [
-                      "verified pattern:Heliod + Walking Ballista"
-                    ]
+                    "stank": ["verified pattern:Heliod + Walking Ballista"]
                   }
                 },
                 {
                   "card": "Walking Ballista",
                   "quantity": 1,
-                  "tags": [
-                    "stank"
-                  ],
+                  "tags": ["stank"],
                   "weight": 1.5,
                   "rules": {
-                    "stank": [
-                      "verified pattern:Heliod + Walking Ballista"
-                    ]
+                    "stank": ["verified pattern:Heliod + Walking Ballista"]
                   }
                 }
               ],
@@ -5650,16 +4164,8 @@
           }
         },
         "mine": {
-          "commander": [
-            "Test Commander"
-          ],
-          "identity": [
-            "B",
-            "G",
-            "R",
-            "U",
-            "W"
-          ],
+          "commander": ["Test Commander"],
+          "identity": ["B", "G", "R", "U", "W"],
           "identity_known": true,
           "supplied": 3,
           "resolved": 3,
@@ -5673,95 +4179,66 @@
           "scores": {
             "Acceleration": {
               "score": 0.0,
-              "range": [
-                0.0,
-                5
-              ],
+              "range": [0.0, 5],
               "contributors": [],
               "threshold": 10,
               "description": "Nonland mana acceleration and cost reduction."
             },
             "Card Advantage": {
               "score": 0.0,
-              "range": [
-                0.0,
-                5
-              ],
+              "range": [0.0, 5],
               "contributors": [],
               "threshold": 10,
               "description": "Observed draw and temporary card access."
             },
             "Tutors / Consistency": {
               "score": 0.0,
-              "range": [
-                0.0,
-                5
-              ],
+              "range": [0.0, 5],
               "contributors": [],
               "threshold": 5,
               "description": "Searching for nonland cards; not an overall consistency estimate."
             },
             "Graveyard Power": {
               "score": 0.0,
-              "range": [
-                0.0,
-                5
-              ],
+              "range": [0.0, 5],
               "contributors": [],
               "threshold": 9,
               "description": "Filling, exploiting and reusing graveyards."
             },
             "Recursion": {
               "score": 0.0,
-              "range": [
-                0.0,
-                5
-              ],
+              "range": [0.0, 5],
               "contributors": [],
               "threshold": 7,
               "description": "Returning or replaying expended resources."
             },
             "Resilience / Protection": {
               "score": 0.0,
-              "range": [
-                0.0,
-                5
-              ],
+              "range": [0.0, 5],
               "contributors": [],
               "threshold": 7,
               "description": "Protection and recovery; not immunity to wipes."
             },
             "Spot Interaction": {
               "score": 1.0,
-              "range": [
-                1.0,
-                5
-              ],
+              "range": [1.0, 5],
               "contributors": [
                 {
                   "card": "Beast Within",
                   "quantity": 1,
-                  "tags": [
-                    "removal"
-                  ],
+                  "tags": ["removal"],
                   "weight": 1,
                   "rules": {
-                    "removal": [
-                      "manual:tag_overrides.json"
-                    ]
+                    "removal": ["manual:tag_overrides.json"]
                   }
                 },
                 {
                   "card": "Counterspell",
                   "quantity": 1,
-                  "tags": [
-                    "counterspell"
-                  ],
+                  "tags": ["counterspell"],
                   "weight": 1,
                   "rules": {
-                    "counterspell": [
-                      "oracle:Counterspell:counterspell"
-                    ]
+                    "counterspell": ["oracle:Counterspell:counterspell"]
                   }
                 }
               ],
@@ -5770,42 +4247,29 @@
             },
             "Board Wipes": {
               "score": 0.0,
-              "range": [
-                0.0,
-                5
-              ],
+              "range": [0.0, 5],
               "contributors": [],
               "threshold": 4,
               "description": "Mass interaction, including conditional or asymmetric effects."
             },
             "Commander Dependency": {
               "score": 0.0,
-              "range": [
-                0.0,
-                5
-              ],
+              "range": [0.0, 5],
               "contributors": [],
               "threshold": 6,
               "description": "Observed commander support; dependency cannot be proven from card text alone."
             },
             "Evasion": {
               "score": 0.4,
-              "range": [
-                0.4,
-                5
-              ],
+              "range": [0.4, 5],
               "contributors": [
                 {
                   "card": "Test Commander",
                   "quantity": 1,
-                  "tags": [
-                    "evasion"
-                  ],
+                  "tags": ["evasion"],
                   "weight": 1,
                   "rules": {
-                    "evasion": [
-                      "oracle:Test Commander:evasion"
-                    ]
+                    "evasion": ["oracle:Test Commander:evasion"]
                   }
                 }
               ],
@@ -5814,82 +4278,57 @@
             },
             "Combat Scaling": {
               "score": 0.0,
-              "range": [
-                0.0,
-                5
-              ],
+              "range": [0.0, 5],
               "contributors": [],
               "threshold": 8,
               "description": "Growth of combat damage rather than current board power."
             },
             "Burst Potential": {
               "score": 0.0,
-              "range": [
-                0.0,
-                5
-              ],
+              "range": [0.0, 5],
               "contributors": [],
               "threshold": 5,
               "description": "Observed potential for sudden high-impact turns."
             },
             "Combo / Engine Density": {
               "score": 0.0,
-              "range": [
-                0.0,
-                5
-              ],
+              "range": [0.0, 5],
               "contributors": [],
               "threshold": 7,
               "description": "Engine ingredients; not a count of proven combos."
             },
             "Single-Card Bombs": {
               "score": 0.0,
-              "range": [
-                0.0,
-                5
-              ],
+              "range": [0.0, 5],
               "contributors": [],
               "threshold": 4,
               "description": "Curated haymakers, independently of synergy."
             },
             "Artifact Reliance": {
               "score": 0.0,
-              "range": [
-                0.0,
-                5
-              ],
+              "range": [0.0, 5],
               "contributors": [],
               "threshold": 18,
               "description": "Artifact presence and explicit payoffs; density is only a proxy for reliance."
             },
             "Enchantment Reliance": {
               "score": 0.0,
-              "range": [
-                0.0,
-                5
-              ],
+              "range": [0.0, 5],
               "contributors": [],
               "threshold": 12,
               "description": "Enchantment presence and payoffs."
             },
             "Creature Reliance": {
               "score": 0.2,
-              "range": [
-                0.2,
-                5
-              ],
+              "range": [0.2, 5],
               "contributors": [
                 {
                   "card": "Test Commander",
                   "quantity": 1,
-                  "tags": [
-                    "creature body"
-                  ],
+                  "tags": ["creature body"],
                   "weight": 1,
                   "rules": {
-                    "creature body": [
-                      "type:Creature"
-                    ]
+                    "creature body": ["type:Creature"]
                   }
                 }
               ],
@@ -5898,80 +4337,56 @@
             },
             "Graveyard Reliance": {
               "score": 0.0,
-              "range": [
-                0.0,
-                5
-              ],
+              "range": [0.0, 5],
               "contributors": [],
               "threshold": 9,
               "description": "Effects that need graveyard resources."
             },
             "Life Gain / Life Resource Abuse": {
               "score": 0.0,
-              "range": [
-                0.0,
-                5
-              ],
+              "range": [0.0, 5],
               "contributors": [],
               "threshold": 8,
               "description": "Life used as a resource, output or payoff."
             },
             "Sacrifice Value": {
               "score": 0.0,
-              "range": [
-                0.0,
-                5
-              ],
+              "range": [0.0, 5],
               "contributors": [],
               "threshold": 7,
               "description": "Sacrifice outlets and associated payoffs."
             },
             "Token Production": {
               "score": 0.0,
-              "range": [
-                0.0,
-                5
-              ],
+              "range": [0.0, 5],
               "contributors": [],
               "threshold": 9,
               "description": "Token sources; does not predict exact board size."
             },
             "Counter / Proliferate Scaling": {
               "score": 0.0,
-              "range": [
-                0.0,
-                5
-              ],
+              "range": [0.0, 5],
               "contributors": [],
               "threshold": 9,
               "description": "Counter sources and multiplication."
             },
             "Table Inevitability": {
               "score": 0.0,
-              "range": [
-                0.0,
-                5
-              ],
+              "range": [0.0, 5],
               "contributors": [],
               "threshold": 9,
               "description": "Repeatable value and reach if left unchecked."
             },
             "Speed": {
               "score": 0.0,
-              "range": [
-                0.0,
-                5
-              ],
+              "range": [0.0, 5],
               "contributors": [],
               "threshold": 10,
               "description": "Observed acceleration and cheap engines; not a simulated winning turn."
             },
             "Stank Score": {
               "score": 0.0,
-              "range": [
-                0.0,
-                5
-              ],
+              "range": [0.0, 5],
               "contributors": [],
               "threshold": 5,
               "description": "Sudden memorable swings; deliberately distinct from overall power."
@@ -5982,9 +4397,7 @@
           ],
           "unmatched": [],
           "overview": {
-            "plan": [
-              "Spot Interaction"
-            ],
+            "plan": ["Spot Interaction"],
             "lands": 0,
             "average_mana_value": 3.0,
             "finishers": [],
@@ -5994,10 +4407,7 @@
               "Little observed resilience / protection; missing cards may change this."
             ],
             "commander_role": "evasion, flying",
-            "interaction": [
-              "Beast Within",
-              "Counterspell"
-            ]
+            "interaction": ["Beast Within", "Counterspell"]
           }
         },
         "matchup": {
@@ -6042,14 +4452,8 @@
                 "Test Commander",
                 "Walking Ballista"
               ],
-              "coverage_range": [
-                2.0,
-                5
-              ],
-              "threat_range": [
-                1.0,
-                5
-              ]
+              "coverage_range": [2.0, 5],
+              "threat_range": [1.0, 5]
             },
             {
               "axis": "Evasive commander damage",
@@ -6086,18 +4490,9 @@
                   "limitations": "Activation costs, board access, MDFC face choice and timing require manual review."
                 }
               ],
-              "threat_cards": [
-                "Front // Back",
-                "Test Commander"
-              ],
-              "coverage_range": [
-                2.0,
-                5
-              ],
-              "threat_range": [
-                0.8,
-                5
-              ]
+              "threat_cards": ["Front // Back", "Test Commander"],
+              "coverage_range": [2.0, 5],
+              "threat_range": [0.8, 5]
             },
             {
               "axis": "Explosive engines",
@@ -6134,18 +4529,9 @@
                   "limitations": "Activation costs, board access, MDFC face choice and timing require manual review."
                 }
               ],
-              "threat_cards": [
-                "Heliod, Sun-Crowned",
-                "Walking Ballista"
-              ],
-              "coverage_range": [
-                2.0,
-                5
-              ],
-              "threat_range": [
-                1.4,
-                5
-              ]
+              "threat_cards": ["Heliod, Sun-Crowned", "Walking Ballista"],
+              "coverage_range": [2.0, 5],
+              "threat_range": [1.4, 5]
             },
             {
               "axis": "Single-card swings",
@@ -6182,18 +4568,9 @@
                   "limitations": "Activation costs, board access, MDFC face choice and timing require manual review."
                 }
               ],
-              "threat_cards": [
-                "Heliod, Sun-Crowned",
-                "Walking Ballista"
-              ],
-              "coverage_range": [
-                2.0,
-                5
-              ],
-              "threat_range": [
-                1.6,
-                5
-              ]
+              "threat_cards": ["Heliod, Sun-Crowned", "Walking Ballista"],
+              "coverage_range": [2.0, 5],
+              "threat_range": [1.6, 5]
             },
             {
               "axis": "Counter scaling",
@@ -6230,25 +4607,13 @@
                   "limitations": "Activation costs, board access, MDFC face choice and timing require manual review."
                 }
               ],
-              "threat_cards": [
-                "Heliod, Sun-Crowned",
-                "Walking Ballista"
-              ],
-              "coverage_range": [
-                2.0,
-                5
-              ],
-              "threat_range": [
-                1.1,
-                5
-              ]
+              "threat_cards": ["Heliod, Sun-Crowned", "Walking Ballista"],
+              "coverage_range": [2.0, 5],
+              "threat_range": [1.1, 5]
             }
           ],
           "readiness": 85,
-          "readiness_range": [
-            0,
-            100
-          ],
+          "readiness_range": [0, 100],
           "pressure": 0.0,
           "coverage_ratio": 1.0,
           "overreaction": {
