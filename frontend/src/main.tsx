@@ -1,6 +1,7 @@
 import React, { useEffect, useRef, useState } from "react";
 import { createRoot } from "react-dom/client";
 import { listSummary } from "./listSummary";
+import { revealResults } from "./revealResults";
 import type { Deck, Report, Analysis, Row } from "./types";
 import "./style.css";
 import { draftHasContent, reconcileDraft, type Draft } from "./draft";
@@ -687,6 +688,18 @@ function App() {
     message: string;
     run: () => Promise<void> | void;
   } | null>(null);
+  const bulkHeading = useRef<HTMLHeadingElement>(null);
+  const reportHeading = useRef<HTMLHeadingElement>(null);
+  // Set to the results to show after the next render; cleared once shown.
+  const [reveal, setReveal] = useState<"bulk" | "report" | null>(null);
+  useEffect(() => {
+    if (!reveal) return;
+    revealResults(
+      (reveal === "bulk" ? bulkHeading : reportHeading).current,
+      window.matchMedia("(prefers-reduced-motion: reduce)").matches,
+    );
+    setReveal(null);
+  }, [reveal]);
   const panels = useRef({ opponent, mine });
   panels.current = { opponent, mine };
   function notifyWithUndo(text: string, run: () => Promise<void> | void) {
@@ -840,9 +853,11 @@ function App() {
         const result = await api<{ decks: typeof bulk }>("/analyse-all", base);
         setBulk(result.decks);
         setReport(null);
+        setReveal("bulk");
       } else {
         setReport(await api<Report>("/analyse", { ...base, mine }));
         setBulk([]);
+        setReveal("report");
       }
       setDirty(false);
       setTab(tabs[0]);
@@ -1118,7 +1133,9 @@ function App() {
         {bulk.length > 0 && (
           <section className="results">
             <span className="eyebrow">YOUR LIBRARY / MATCHUP READINESS</span>
-            <h2>Choose your weapon.</h2>
+            <h2 ref={bulkHeading} tabIndex={-1}>
+              Choose your weapon.
+            </h2>
             <p className="muted">
               Observed coverage rankings, not predicted win rates. Confidence
               and missing cards matter.
@@ -1149,6 +1166,7 @@ function App() {
                           onClick={() => {
                             setReport(row.report);
                             setTab(tabs[0]);
+                            setReveal("report");
                           }}
                         >
                           Open report
@@ -1168,7 +1186,9 @@ function App() {
                 <span className="eyebrow">
                   ANALYSIS COMPLETE / FORMULA {report.matchup.version}
                 </span>
-                <h2>The evidence is in.</h2>
+                <h2 ref={reportHeading} tabIndex={-1}>
+                  The evidence is in.
+                </h2>
                 <small>
                   {new Date(report.generated).toLocaleString("en-GB")} ·{" "}
                   {report.environment} · {report.profile || "No profile"}
