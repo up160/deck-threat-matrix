@@ -1089,4 +1089,14 @@ footer p {
   box-shadow: 0 6px 18px #0009;
 }
 
-h2[tabindex="-1"]{scroll-margin-top:72px}h2[tabindex="-1"]:focus{outline:none}
+h2[tabindex="-1"] {
+  scroll-margin-top: 72px;
+}
+h2[tabindex="-1"]:focus {
+  outline: none;
+}
+
+textarea.dropping {
+  outline: 3px dashed #78c8f3;
+  outline-offset: 2px;
+}
