@@ -16,6 +16,7 @@ import type { OpponentProfile } from "./profiles";
 import {
   forgetDeletedDeck,
   hasUnsavedEdits,
+  undoClearedPanel,
   undoDeletedPanel,
   unsavedPanelsWarning,
 } from "./deckPanels";
@@ -57,6 +58,7 @@ function DeckPanel({
   library,
   onSave,
   onDelete,
+  onClear,
   busy,
   onError,
 }: {
@@ -66,6 +68,7 @@ function DeckPanel({
   library: Deck[];
   onSave: (d: Deck) => Promise<void>;
   onDelete: (d: Deck) => Promise<void>;
+  onClear: (d: Deck) => void;
   busy: boolean;
   onError: (s: string) => void;
 }) {
@@ -233,6 +236,15 @@ function DeckPanel({
         >
           {deck.id ? "Update saved deck" : "Save deck"}
         </button>
+        {(deck.id !== undefined || hasUnsavedEdits(deck, library)) && (
+          <button
+            className="text-button"
+            disabled={busy}
+            onClick={() => onClear(deck)}
+          >
+            Clear panel
+          </button>
+        )}
         {deck.id && (
           <>
             <button
@@ -681,6 +693,20 @@ function App() {
     setMessage(text);
     setUndo({ message: text, run });
   }
+  function clearPanel(isOpponent: boolean) {
+    const before = isOpponent ? opponent : mine;
+    (isOpponent ? setOpponent : setMine)(blank());
+    setDirty(true);
+    notifyWithUndo(
+      `Cleared the ${isOpponent ? "opponent" : "my deck"} panel.`,
+      () => {
+        const now = panels.current;
+        if (isOpponent) setOpponent(undoClearedPanel(before, now.opponent));
+        else setMine(undoClearedPanel(before, now.mine));
+        setMessage("Restored the panel.");
+      },
+    );
+  }
   const [dirty, setDirty] = useState(false);
   const [draftReady, setDraftReady] = useState(false);
   useEffect(() => {
@@ -1013,6 +1039,7 @@ function App() {
               library={library}
               onSave={save}
               onDelete={remove}
+              onClear={() => clearPanel(true)}
               busy={!!busy}
               onError={setError}
             />
@@ -1044,6 +1071,7 @@ function App() {
               library={library}
               onSave={save}
               onDelete={remove}
+              onClear={() => clearPanel(false)}
               busy={!!busy}
               onError={setError}
             />
