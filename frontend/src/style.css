@@ -1102,9 +1102,9 @@ textarea.dropping {
 }
 
 .suggestions {
-  display:inline-flex;
-  flex-wrap:wrap;
-  gap:6px;
-  margin-left:8px;
-  vertical-align:middle
+  display: inline-flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-left: 8px;
+  vertical-align: middle;
 }
