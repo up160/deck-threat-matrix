@@ -2,6 +2,7 @@ import { BrowserStore } from "./storage";
 import { ScryfallClient } from "./scryfall";
 import { validateDeck } from "./backup";
 import { parseDraft } from "../draft";
+import type { SeenDeck } from "../deckIdentity";
 import {
   builtInProfiles,
   restoreProfile,
@@ -102,7 +103,14 @@ export async function api<T>(
     result = await store.save(deck);
   } else if (path === "/decks/restore" && verb === "POST")
     result = await store.restore(validateDeck(body));
-  else if (/^\/decks\/\d+$/.test(path)) {
+  else if (/^\/decks\/\d+\/comparison$/.test(path) && verb === "PUT") {
+    const { include, seen } = body as { include: boolean; seen: SeenDeck };
+    result = await store.updateDeck(Number(path.split("/")[2]), seen, (deck) =>
+      deck.include_in_comparisons === include
+        ? deck
+        : { ...deck, include_in_comparisons: include },
+    );
+  } else if (/^\/decks\/\d+$/.test(path)) {
     const id = Number(path.split("/").pop());
     if (!(await store.decks()).some((d) => d.id === id))
       throw new Error("Deck not found");

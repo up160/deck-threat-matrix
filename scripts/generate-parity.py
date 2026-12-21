@@ -6,6 +6,7 @@ from pathlib import Path
 from tempfile import TemporaryDirectory
 
 ROOT = Path(__file__).resolve().parents[1]
+FIXTURE = ROOT / 'frontend/tests/parity.json'
 sys.path[:0] = [str(ROOT), str(ROOT / 'backend' / 'tests')]
 from conftest import card, client as fixture_client  # noqa: E402
 from backend.app.card_cache import Store  # noqa: E402
@@ -19,7 +20,23 @@ def projection(deck):
     return {k: deck[k] for k in ('commander', 'identity', 'identity_known', 'supplied', 'resolved', 'missing', 'confidence', 'scores', 'warnings', 'unmatched', 'overview')}
 
 
+def javascript_numbers(value):
+    """JavaScript has one number type, so JSON.stringify writes 3.0 as 3."""
+    if isinstance(value, dict):
+        return {k: javascript_numbers(v) for k, v in value.items()}
+    if isinstance(value, (list, tuple)):
+        return [javascript_numbers(v) for v in value]
+    return int(value) if isinstance(value, float) and value.is_integer() else value
+
+
+def layout(result):
+    """The bytes JSON.stringify(result, null, 2) gives, which is also what Prettier
+    writes for this file (frontend/.prettierrc.yaml), so formatting never changes it."""
+    return (json.dumps(javascript_numbers(result), indent=2, ensure_ascii=False) + '\n').encode()
+
+
 async def generate():
+    """Return the fixture's contents. Writing them is left to the caller."""
     with TemporaryDirectory() as folder:
         store = Store(Path(folder) / 'fixtures.sqlite3')
         provider = fixture_client.__wrapped__(store)
@@ -55,8 +72,8 @@ async def generate():
             cases.append({'name':name,'opponent':opponent_input,'mine':mine_input,'environment':env,'profile':profile,
                           'expected':{'opponent':projection(opponent),'mine':projection(mine),'matchup':matchup,'recommendations':recs}})
         result={'cards':cards,'missing':['Imaginary Card']+[c['name'] for c in catalogue if not store.cached(c['name'])[1]],'cases':cases}
-        (ROOT/'frontend/tests/parity.json').write_text(json.dumps(result,indent=2)+'\n')
+        return layout(result)
 
 
 if __name__ == '__main__':
-    asyncio.run(generate())
+    FIXTURE.write_bytes(asyncio.run(generate()))

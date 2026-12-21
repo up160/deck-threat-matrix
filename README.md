@@ -85,6 +85,8 @@ python scripts/generate-parity.py
 git diff --exit-code frontend/tests/parity.json
 ```
 
+The last two lines are the parity check the deploy workflow runs: it regenerates `frontend/tests/parity.json` and fails if the result differs from the committed file. Both normal suites catch that earlier: `pytest` compares the file with the generator's output, and `npm test` checks its layout. Formatting with Prettier is safe, because the generator and `frontend/.prettierrc.yaml` use the same layout for that file.
+
 GitHub Actions runs both suites, checks parity, builds, and deploys only `frontend/dist` on changes to `main`. Pull requests run verification without publishing. In repository Settings → Pages, the publishing source is **GitHub Actions**. No deployment secret is required; the workflow uses GitHub's scoped Pages/OIDC permissions.
 
 ## Existing Mac data
