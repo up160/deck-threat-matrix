@@ -22,6 +22,7 @@ export async function analyseDeck(
     errors: string[] = [];
   const canonical = new Map<string, TaggedCard>(),
     commanderNames: string[] = [];
+  let commandersResolved = 0;
   let serviceDown = false;
   let hasMiss = false;
   for (const name of parsed.cards.keys())
@@ -59,11 +60,18 @@ export async function analyseDeck(
     }
     if (name.toLowerCase() !== card.name.toLowerCase())
       normalisations.push({ input: name, matched: card.name, method: mode });
-    if (isCommander) commanderNames.push(card.name);
+    if (isCommander) {
+      commandersResolved++;
+      if (!commanderNames.includes(card.name)) commanderNames.push(card.name);
+    }
     const existing = canonical.get(card.name);
     if (existing) {
-      existing.quantity += quantity;
+      // A second name for the commander is still the one card; a second name
+      // for anything else is another copy of it.
       existing.is_commander ||= isCommander;
+      existing.quantity = existing.is_commander
+        ? 1
+        : existing.quantity + quantity;
       continue;
     }
     const tags = tagCard(card),
@@ -96,14 +104,14 @@ export async function analyseDeck(
     });
   }
   const cards = [...canonical.values()],
-    supplied = sum([...parsed.cards.values()]),
-    resolved = sum(cards.map((c) => c.quantity));
+    resolved = sum(cards.map((c) => c.quantity)),
+    supplied = resolved + sum(unresolved.map((c) => c.quantity));
   const warnings = [...parsed.warnings, ...errors];
   if (!parsed.commanders.length)
     warnings.push(
       "Commander not identified. Enter it separately or use a COMMANDER section; colour-sensitive recommendations are withheld.",
     );
-  else if (commanderNames.length !== parsed.commanders.length)
+  else if (commandersResolved !== parsed.commanders.length)
     warnings.push(
       "One or more commanders could not be resolved; colour identity is uncertain.",
     );
@@ -114,7 +122,7 @@ export async function analyseDeck(
   const commanders = cards.filter((c) => c.is_commander),
     identity = unique(commanders.flatMap((c) => c.color_identity)).sort();
   const identityKnown =
-    commanders.length > 0 && commanderNames.length === parsed.commanders.length;
+    commanders.length > 0 && commandersResolved === parsed.commanders.length;
   for (const card of cards) {
     if (identityKnown && !subset(card.color_identity, identity))
       warnings.push(

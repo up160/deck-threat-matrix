@@ -1,3 +1,4 @@
+import { nameKey } from "../services/scryfall";
 export type ParsedDeck = {
   cards: Map<string, number>;
   commanders: string[];
@@ -26,6 +27,26 @@ export function cleanLine(line: string): [string, number] {
     .replace(/\s+\^[^^]*\^\s*$/, "")
     .trim();
   return [name, quantity];
+}
+/** The names of a card's faces, ignoring case, accents and apostrophe style. */
+function faces(name: string): string[] {
+  const plain = name
+    .replace(/[‘ʼ´`]/g, "'")
+    .normalize("NFD")
+    .replace(/[\u0300-\u036f]/g, "");
+  return nameKey(plain).split(/\s*\/{1,2}\s*/);
+}
+/**
+ * Whether two spellings are the same card name. One face stands for the whole
+ * card, so "Esika, God of the Tree" matches its full double-faced name.
+ */
+export function sameCard(a: string, b: string): boolean {
+  const [short, long] = [faces(a), faces(b)].sort(
+    (x, y) => x.length - y.length,
+  );
+  return short.length === 1
+    ? long.includes(short[0])
+    : short.join("//") === long.join("//");
 }
 export function parseDeck(text: string, commander = ""): ParsedDeck {
   const result: ParsedDeck = {
@@ -118,12 +139,17 @@ export function parseDeck(text: string, commander = ""): ParsedDeck {
       .split(";")
       .map((s) => s.trim())
       .filter(Boolean);
+  // A commander counts once, however often and however its name is written.
+  const commanders = new Set<string>();
   for (const name of result.commanders) {
-    const existing = [...result.cards.keys()].find(
-      (n) => n.toLowerCase() === name.toLowerCase(),
+    const [listed = name, ...repeats] = [...result.cards.keys()].filter((n) =>
+      sameCard(n, name),
     );
-    result.cards.set(existing ?? name, 1);
+    for (const repeat of repeats) result.cards.delete(repeat);
+    result.cards.set(listed, 1);
+    commanders.add(listed);
   }
+  result.commanders = [...commanders];
   // A full list without those cards means they really were in the sideboard.
   const supplied = [...result.cards.values()].reduce((a, b) => a + b, 0);
   if (unclear.length && supplied !== 100)
