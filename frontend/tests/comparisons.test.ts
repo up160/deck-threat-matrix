@@ -58,15 +58,27 @@ it("labels the skipped duplicate too", () => {
 });
 import { comparisonToggle } from "../src/services/comparisons";
 it("offers Leave out for an included deck and Include for a left-out one", () => {
-  expect(comparisonToggle(library, 1)).toEqual({
+  expect(comparisonToggle(library, deck(1))).toEqual({
     label: "Leave out",
     include: false,
   });
-  expect(comparisonToggle(library, 3)).toEqual({
+  expect(comparisonToggle(library, deck(3))).toEqual({
     label: "Include",
     include: true,
   });
 });
 it("offers no toggle for a deck that is no longer saved", () => {
-  expect(comparisonToggle(library, 99)).toBeNull();
+  expect(comparisonToggle(library, deck(99))).toBeNull();
+  expect(comparisonToggle(library, undefined)).toBeNull();
+});
+it("offers no toggle on a results row whose id an import gave to another deck", () => {
+  const imported = { ...deck(1), name: "Krenko goblins", text: "1 Forest" };
+  expect(comparisonToggle([imported], deck(1))).toBeNull();
+  // Editing or renaming the deck itself keeps the toggle.
+  expect(
+    comparisonToggle([{ ...deck(1), text: "2 Forest" }], deck(1)),
+  ).not.toBeNull();
+  expect(
+    comparisonToggle([{ ...deck(1), name: "Renamed" }], deck(1)),
+  ).not.toBeNull();
 });

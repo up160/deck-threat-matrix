@@ -11,6 +11,7 @@ import { comparisonToggle } from "./services/comparisons";
 import { comparisonCsv, comparisonMarkdown } from "./comparisonExport";
 import "./style.css";
 import "./print.css";
+import { afterImport } from "./afterImport";
 import { draftHasContent, reconcileDraft, type Draft } from "./draft";
 import { api } from "./services/application";
 import { MatchupOverview } from "./MatchupOverview";
@@ -766,6 +767,8 @@ function App() {
       weakness: string;
       confidence: string;
       report: Report;
+      /** The saved deck as it was when compared. */
+      compared?: Deck;
     }[]
   >([]);
   const [tab, setTab] = useState(tabs[0]);
@@ -911,62 +914,55 @@ function App() {
       setError(String(e));
     }
   }
-  async function leaveOutOfComparisons(stored: Deck) {
+  /**
+   * Changes a saved deck's comparison flag and nothing else. `seen` is the deck
+   * as the page last saw it; the change is refused if its id now belongs to a
+   * different one. Returns the stored deck, or null when nothing was changed.
+   */
+  async function setIncluded(
+    seen: Deck,
+    include: boolean,
+  ): Promise<Deck | null> {
     setError("");
     try {
-      await api<Deck>(
-        "/decks/" + stored.id,
-        { ...stored, include_in_comparisons: false },
-        "PUT",
-      );
-      setLibrary(await api<Deck[]>("/decks"));
-      setOpponent((d) => leaveOut(d, stored.id!));
-      setMine((d) => leaveOut(d, stored.id!));
-      notifyWithUndo(
-        `Left “${stored.name}” out of library comparisons.`,
-        async () => {
-          try {
-            await api<Deck>(
-              "/decks/" + stored.id,
-              { ...stored, include_in_comparisons: true },
-              "PUT",
-            );
-            setLibrary(await api<Deck[]>("/decks"));
-            setOpponent((d) => includeAgain(d, stored.id!));
-            setMine((d) => includeAgain(d, stored.id!));
-            setMessage(`Included “${stored.name}” in comparisons again.`);
-          } catch (e) {
-            setError(String(e));
-          }
-        },
-      );
-    } catch (e) {
-      setError(String(e));
-    }
-  }
-  async function setIncluded(id: number, include: boolean) {
-    const stored = library.find((d) => d.id === id);
-    if (!stored) return;
-    setError("");
-    try {
-      await api<Deck>(
-        "/decks/" + id,
-        { ...stored, include_in_comparisons: include },
+      const id = seen.id!;
+      const saved = await api<Deck>(
+        `/decks/${id}/comparison`,
+        { include, seen },
         "PUT",
       );
       setLibrary(await api<Deck[]>("/decks"));
       const sync = (d: Deck) =>
-        d.id === id ? { ...d, include_in_comparisons: include } : d;
+        include ? includeAgain(d, id) : leaveOut(d, id);
       setOpponent(sync);
       setMine(sync);
-      setMessage(
-        include
-          ? `“${stored.name}” will be included in library comparisons.`
-          : `“${stored.name}” will be left out of future library comparisons.`,
-      );
+      return saved;
     } catch (e) {
       setError(String(e));
+      // The library changed elsewhere: show it as it is now.
+      await api<Deck[]>("/decks").then(setLibrary, () => undefined);
+      return null;
     }
+  }
+  async function leaveOutOfComparisons(seen: Deck) {
+    const left = await setIncluded(seen, false);
+    if (!left) return;
+    notifyWithUndo(
+      `Left “${left.name}” out of library comparisons.`,
+      async () => {
+        const back = await setIncluded(left, true);
+        setMessage(back ? `Included “${back.name}” in comparisons again.` : "");
+      },
+    );
+  }
+  async function toggleIncluded(seen: Deck, include: boolean) {
+    const saved = await setIncluded(seen, include);
+    if (!saved) return;
+    setMessage(
+      include
+        ? `“${saved.name}” will be included in library comparisons.`
+        : `“${saved.name}” will be left out of future library comparisons.`,
+    );
   }
   async function remove(deck: Deck) {
     try {
@@ -1013,7 +1009,14 @@ function App() {
       };
       if (all) {
         const result = await api<{ decks: typeof bulk }>("/analyse-all", base);
-        setBulk(result.decks);
+        const saved = await api<Deck[]>("/decks");
+        setLibrary(saved);
+        setBulk(
+          result.decks.map((row) => ({
+            ...row,
+            compared: saved.find((d) => d.id === row.id),
+          })),
+        );
         setReport(null);
         setReveal("bulk");
       } else {
@@ -1083,13 +1086,23 @@ function App() {
           busy={!!busy}
           onError={setError}
           unsavedWarning={unsavedPanelsWarning(opponent, mine, library)}
-          onChanged={async () => {
-            setLibrary(await api<Deck[]>("/decks"));
-            await loadProfiles();
-            setOpponent(blank());
-            setMine(blank());
-            setDirty(true);
-          }}
+          onChanged={() =>
+            afterImport({
+              clearNotice: () => {
+                setMessage("");
+                setUndo(null);
+              },
+              clearPanels: () => {
+                setOpponent(blank());
+                setMine(blank());
+                setDirty(true);
+              },
+              reload: async () => {
+                setLibrary(await api<Deck[]>("/decks"));
+                await loadProfiles();
+              },
+            })
+          }
         />
         <div className="intro">
           <div>
@@ -1376,13 +1389,19 @@ function App() {
                             Open report
                           </button>
                           {(() => {
-                            const toggle = comparisonToggle(library, row.id);
+                            const toggle = comparisonToggle(
+                              library,
+                              row.compared,
+                            );
                             return (
                               toggle && (
                                 <button
                                   className="secondary"
                                   onClick={() =>
-                                    void setIncluded(row.id, toggle.include)
+                                    void toggleIncluded(
+                                      row.compared!,
+                                      toggle.include,
+                                    )
                                   }
                                 >
                                   {toggle.label}

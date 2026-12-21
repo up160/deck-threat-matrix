@@ -1,4 +1,5 @@
 import type { Deck } from "../types";
+import { isSameDeck } from "../deckIdentity";
 /**
  * Saved decks to compare against the opponent list. The opponent panel's own
  * saved deck is skipped: analysing a deck against itself tells you nothing.
@@ -57,15 +58,16 @@ export function comparisonNote(library: Deck[], opponentId?: unknown): string {
     : list;
 }
 /**
- * What the toggle on a results row should offer for a saved deck: null when
- * the deck is no longer in the library.
+ * What the toggle on a results row should offer for the saved deck the row was
+ * worked out from: null when that deck is no longer in the library, including
+ * when an import has given its id to a different deck.
  */
 export function comparisonToggle(
   library: Deck[],
-  id: number,
+  compared: Deck | undefined,
 ): { label: "Leave out" | "Include"; include: boolean } | null {
-  const deck = library.find((d) => d.id === id);
-  if (!deck) return null;
+  const deck = compared && library.find((d) => d.id === compared.id);
+  if (!deck || !isSameDeck(compared, deck)) return null;
   return deck.include_in_comparisons
     ? { label: "Leave out", include: false }
     : { label: "Include", include: true };

@@ -1,6 +1,7 @@
 import type { Deck } from "../types";
 import type { CardData, CardStore } from "../analysis/model";
 import { readStoredProfiles, type OpponentProfile } from "../profiles";
+import { isSameDeck, type SeenDeck } from "../deckIdentity";
 const DB_NAME = "deck-threat-matrix";
 export type LibraryState = {
   revision: number;
@@ -105,6 +106,51 @@ export class BrowserStore implements CardStore {
     this.bump(tx);
     const [id] = await Promise.all([request(req), done]);
     return { ...payload, id: Number(id) };
+  }
+  /**
+   * Reads, changes and writes one saved deck in one transaction, so the change
+   * applies to what is stored now, not to a copy the page holds. Refuses when
+   * the id has gone or now belongs to a different deck from the one the page
+   * saw. Returning the deck as it was writes nothing.
+   */
+  async updateDeck(
+    id: number,
+    seen: SeenDeck,
+    change: (stored: Deck) => Deck,
+  ): Promise<Deck> {
+    const db = await this.db();
+    const tx = db.transaction(["decks", "meta"], "readwrite");
+    const done = complete(tx);
+    const decks = tx.objectStore("decks");
+    let next: Deck | undefined;
+    let failure: unknown;
+    const req = decks.get(id);
+    req.onsuccess = () => {
+      try {
+        const stored = req.result as Deck | undefined;
+        if (!stored)
+          throw new Error(
+            `“${seen.name}” is no longer in your library, so nothing was changed.`,
+          );
+        if (!isSameDeck(seen, stored))
+          throw new Error(
+            `“${seen.name}” has been replaced by “${stored.name}” in your library, so nothing was changed.`,
+          );
+        next = change(stored);
+        if (next === stored) return;
+        decks.put({ ...next, id });
+        this.bump(tx);
+      } catch (error) {
+        failure = error;
+        tx.abort();
+      }
+    };
+    try {
+      await done;
+    } catch (error) {
+      throw failure ?? error;
+    }
+    return next!;
   }
   async delete(id: number): Promise<void> {
     const db = await this.db();
