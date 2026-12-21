@@ -1,0 +1,8 @@
+# Prettier's defaults everywhere, except for the generated parity fixture:
+# lay it out as JSON.stringify does, which is what scripts/generate-parity.py
+# writes. Otherwise formatting the repo makes the deploy workflow's parity
+# check fail.
+overrides:
+  - files: tests/parity.json
+    options:
+      parser: json-stringify
