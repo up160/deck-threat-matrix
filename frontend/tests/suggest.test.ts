@@ -79,7 +79,65 @@ describe("fixCardName", () => {
   });
 });
 
-import { fixCommanderField } from "../src/fixCardName";
+describe("fixCardName on labelled lines", () => {
+  it("keeps the prefix of an inline commander line", () => {
+    expect(
+      fixCardName(
+        "Commander: Atraxa, Praetors Voce\r\n1 Sol Ring",
+        "Atraxa, Praetors Voce",
+        "Atraxa, Praetors' Voice",
+      ),
+    ).toBe("Commander: Atraxa, Praetors' Voice\r\n1 Sol Ring");
+  });
+  it("replaces one of several inline commanders", () => {
+    expect(
+      fixCardName(
+        "Commanders: Tymna the Weaver;  1 Thrasios Triton (C16) 46",
+        "thrasios triton",
+        "Thrasios, Triton Hero",
+      ),
+    ).toBe("Commanders: Tymna the Weaver;  1 Thrasios, Triton Hero (C16) 46");
+  });
+  it("keeps the prefix and quantity of a sideboard line", () => {
+    expect(fixCardName("SB: 2x Durress (M19) 94", "Durress", "Duress")).toBe(
+      "SB: 2x Duress (M19) 94",
+    );
+  });
+  it("matches the spellings the parser counts as one card", () => {
+    expect(
+      fixCardName(
+        "1 Atraxa, Praetors’ Voce",
+        "Atraxa, Praetors' Voce",
+        "Atraxa, Praetors' Voice",
+      ),
+    ).toBe("1 Atraxa, Praetors' Voice");
+  });
+});
+
+describe("fixDeck", () => {
+  const deck = { text: "1 Sol Rnig", commander: "Atraxa Voce" };
+  it("changes the list, the Commander field or both", () => {
+    expect(fixDeck(deck, "Sol Rnig", "Sol Ring")).toEqual({
+      text: "1 Sol Ring",
+      commander: "Atraxa Voce",
+    });
+    expect(fixDeck(deck, "Atraxa Voce", "Atraxa")).toEqual({
+      text: "1 Sol Rnig",
+      commander: "Atraxa",
+    });
+  });
+  it("returns the same deck when nothing matches, so success isn't claimed", () => {
+    expect(fixDeck(deck, "Nope", "Yes")).toBe(deck);
+    expect(fixMessage("Nope", "Yes", "my deck list", false)).toBe(
+      "“Nope” wasn't found in my deck list, so nothing was changed. Edit the line yourself, then analyse again.",
+    );
+    expect(fixMessage("Sol Rnig", "Sol Ring", "my deck list", true)).toBe(
+      "Replaced “Sol Rnig” with “Sol Ring” in my deck list.",
+    );
+  });
+});
+
+import { fixCommanderField, fixDeck, fixMessage } from "../src/fixCardName";
 
 describe("fixCommanderField", () => {
   it("replaces the matching name, ignoring case", () => {
