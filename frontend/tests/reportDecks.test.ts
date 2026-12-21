@@ -1,6 +1,7 @@
 import { describe, expect, it } from "vitest";
 import {
   analysedPanels,
+  fixedReportDeck,
   panelHolding,
   panelSaved,
   reportKey,
@@ -56,4 +57,14 @@ it("gives every report shown its own key, so suggestions start afresh", () => {
   expect(reportKey(first, 1)).not.toBe(reportKey(later, 1));
   // Two decks in one library comparison can finish in the same millisecond.
   expect(reportKey(first, 1)).not.toBe(reportKey(first, 2));
+});
+
+it("keeps the report opened while a saved-deck fix was being written", () => {
+  const a = { id: 1, name: "A" };
+  const fixedA = { id: 1, name: "A, fixed" };
+  const b = { id: 2, name: "B" };
+  expect(fixedReportDeck(a, a, fixedA)).toBe(fixedA);
+  expect(fixedReportDeck(b, a, fixedA)).toBe(b);
+  // A matchup report, or none, has no saved deck to replace either.
+  expect(fixedReportDeck(null, a, fixedA)).toBeNull();
 });

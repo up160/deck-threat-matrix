@@ -44,6 +44,17 @@ export function panelHolding(
   }
   return null;
 }
+/**
+ * The saved deck behind the report on screen, once a fix to `seen` is stored.
+ * Another report may have been opened meanwhile; that one keeps its own deck.
+ */
+export function fixedReportDeck<T>(
+  current: T | null,
+  seen: T,
+  fixed: T,
+): T | null {
+  return current === seen ? fixed : current;
+}
 /** Tells reports apart. Decks in one library comparison can share a time, so the deck counts too. */
 export function reportKey(
   report: { generated: string },

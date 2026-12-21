@@ -6,6 +6,7 @@ import { openAllDetails } from "./printing";
 import { fixDeck, fixMessage } from "./fixCardName";
 import {
   analysedPanels,
+  fixedReportDeck,
   panelHolding,
   panelSaved,
   reportKey,
@@ -1026,7 +1027,7 @@ function App() {
         const sync = (d: Deck) => (d.id === deck.id ? fixDeck(d, from, to) : d);
         setOpponent(sync);
         setMine(sync);
-        setReportDeck(deck);
+        setReportDeck((current) => fixedReportDeck(current, seen, deck));
         setDirty(true);
       }
       setMessage(fixMessage(from, to, `your saved deck “${deck.name}”`, fixed));
