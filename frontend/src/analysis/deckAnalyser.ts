@@ -7,6 +7,7 @@ import {
   sum,
   unique,
   subset,
+  type CardData,
   type CardProvider,
   type DeckInput,
   type TaggedCard,
@@ -24,12 +25,30 @@ export async function analyseDeck(
     commanderNames: string[] = [];
   let commandersResolved = 0;
   let serviceDown = false;
+  const isCached = async (name: string) =>
+    (await client.store.cached(name)).hit;
+  /**
+   * The names to look a card up by. A commander can be written two ways, and
+   * the cache or Scryfall may know only one: the one with cached card data if
+   * there is one, otherwise all of them.
+   */
+  const lookupNames = async (name: string): Promise<string[]> => {
+    const others = parsed.spellings.get(name);
+    if (!others) return [name];
+    for (const spelling of [name, ...others])
+      if ((await client.store.cached(spelling)).card) return [spelling];
+    return [name, ...others];
+  };
+  const wanted: string[] = [];
   let hasMiss = false;
   for (const name of parsed.cards.keys())
-    if (!(await client.store.cached(name)).hit) hasMiss = true;
+    for (const spelling of await lookupNames(name)) {
+      wanted.push(spelling);
+      if (!(await isCached(spelling))) hasMiss = true;
+    }
   if (hasMiss) {
     try {
-      await client.prefetch([...parsed.cards.keys()]);
+      await client.prefetch(wanted);
     } catch (error) {
       if (!(error instanceof CardServiceError)) throw error;
       serviceDown = true;
@@ -40,13 +59,21 @@ export async function analyseDeck(
     const isCommander = parsed.commanders.some(
       (c) => c.toLowerCase() === name.toLowerCase(),
     );
-    if (serviceDown && !(await client.store.cached(name)).hit) {
+    const spellings = await lookupNames(name);
+    if (
+      serviceDown &&
+      !(await Promise.all(spellings.map(isCached))).every(Boolean)
+    ) {
       unresolved.push({ input: name, quantity, reason: "service unavailable" });
       continue;
     }
-    let card, mode;
+    let card: CardData | null = null,
+      mode = "";
     try {
-      [card, mode] = await client.resolve(name);
+      for (const spelling of spellings) {
+        [card, mode] = await client.resolve(spelling);
+        if (card) break;
+      }
     } catch (error) {
       if (!(error instanceof CardServiceError)) throw error;
       serviceDown = true;

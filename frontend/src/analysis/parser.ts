@@ -2,6 +2,8 @@ import { nameKey } from "../services/scryfall";
 export type ParsedDeck = {
   cards: Map<string, number>;
   commanders: string[];
+  /** Other ways the deck writes a commander, by its name in `cards`. */
+  spellings: Map<string, string[]>;
   excluded: string[];
   warnings: string[];
 };
@@ -52,6 +54,7 @@ export function parseDeck(text: string, commander = ""): ParsedDeck {
   const result: ParsedDeck = {
     cards: new Map(),
     commanders: [],
+    spellings: new Map(),
     excluded: [],
     warnings: [],
   };
@@ -148,6 +151,11 @@ export function parseDeck(text: string, commander = ""): ParsedDeck {
     for (const repeat of repeats) result.cards.delete(repeat);
     result.cards.set(listed, 1);
     commanders.add(listed);
+    const others = [...repeats, name].filter((n) => n !== listed);
+    if (others.length)
+      result.spellings.set(listed, [
+        ...new Set([...(result.spellings.get(listed) ?? []), ...others]),
+      ]);
   }
   result.commanders = [...commanders];
   // A full list without those cards means they really were in the sideboard.

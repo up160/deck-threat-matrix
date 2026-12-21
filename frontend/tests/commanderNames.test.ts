@@ -1,7 +1,8 @@
-import { describe, expect, it } from "vitest";
+import { describe, expect, it, vi } from "vitest";
 import { parseDeck, sameCard } from "../src/analysis/parser";
 import { analyseDeck } from "../src/analysis/deckAnalyser";
 import { listSummary } from "../src/listSummary";
+import { ScryfallClient } from "../src/services/scryfall";
 import type { CardData, CardProvider } from "../src/analysis/model";
 
 const bridge = "Esika, God of the Tree // The Prismatic Bridge";
@@ -133,6 +134,87 @@ describe("two names that resolve to the same card", () => {
       expect(report.warnings).toContainEqual(
         expect.stringContaining("appears 2 times; check singleton legality"),
       );
+    }
+  });
+});
+
+describe("a merged commander is looked up by every spelling", () => {
+  const voice = "Atraxa, Praetors' Voice";
+  // Left single quote: the same card to the parser, but not to the card cache.
+  const odd = "Atraxa, Praetors‘ Voice";
+  const atraxa = {
+    ...card(voice, "Legendary Creature — Phyrexian Angel Horror"),
+    color_identity: ["B", "G", "U", "W"],
+  };
+  const json = (data: unknown, status = 200) =>
+    new Response(JSON.stringify(data), { status });
+  /** The real client over an in-memory cache; null is a remembered miss. */
+  function scryfall(cached: Record<string, CardData | null>, fetcher: unknown) {
+    const cache = new Map(
+      Object.entries(cached).map(([name, c]) => [name.toLowerCase(), c]),
+    );
+    return new ScryfallClient(
+      {
+        cached: async (name) => ({
+          hit: cache.has(name.toLowerCase()),
+          card: cache.get(name.toLowerCase()) ?? null,
+        }),
+        cache: async (name, c) => void cache.set(name.toLowerCase(), c),
+      },
+      fetcher as typeof fetch,
+    );
+  }
+  const forest = { Forest: card("Forest", "Basic Land — Forest") };
+  const offline = () =>
+    vi.fn(async () => {
+      throw new Error("offline");
+    });
+  const report = (field: string, listed: string, using: ScryfallClient) =>
+    analyseDeck({ commander: field, text: `1 ${listed}\n99 Forest` }, using);
+
+  it("offline, uses whichever one is cached and asks for nothing", async () => {
+    for (const [field, listed] of [
+      [voice, odd],
+      [odd, voice],
+    ])
+      for (const other of [{}, { [odd]: null }]) {
+        const fetcher = offline();
+        const deck = await report(
+          field,
+          listed,
+          scryfall({ ...forest, ...other, [voice]: atraxa }, fetcher),
+        );
+        expect(deck.commander).toEqual([voice]);
+        expect(deck.identity).toEqual(["B", "G", "U", "W"]);
+        expect(deck.identity_known).toBe(true);
+        expect(deck.supplied).toBe(100);
+        expect(deck.warnings).toEqual([]);
+        expect(fetcher).not.toHaveBeenCalled();
+      }
+  });
+  it("online, tries the other when Scryfall doesn't know the listed one", async () => {
+    const fetcher = vi.fn(async (url: string) =>
+      url.includes("/cards/collection")
+        ? json({ data: [] })
+        : new URL(url).searchParams.get("exact") === voice
+          ? json(atraxa)
+          : json({}, 404),
+    );
+    const deck = await report(voice, odd, scryfall(forest, fetcher));
+    expect(deck.commander).toEqual([voice]);
+    expect(deck.supplied).toBe(100);
+    expect(deck.unmatched).toEqual([]);
+  });
+  it("offline with neither cached, says the service was unavailable", async () => {
+    for (const other of [{}, { [odd]: null }]) {
+      const deck = await report(
+        voice,
+        odd,
+        scryfall({ ...forest, ...other }, offline()),
+      );
+      expect(deck.unmatched).toEqual([
+        { input: odd, quantity: 1, reason: "service unavailable" },
+      ]);
     }
   });
 });
