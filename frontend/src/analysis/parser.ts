@@ -35,8 +35,15 @@ export function parseDeck(text: string, commander = ""): ParsedDeck {
     warnings: [],
   };
   let section = "main";
+  let afterBlank = false;
+  // Type headings met straight after excluded cards: part of that section, or
+  // the rest of the deck with its blank line missing?
+  const unclear: string[] = [];
+  let excludedBefore = 0;
   for (const raw of text.split(/\r?\n/)) {
     const line = raw.trim();
+    const blankAbove = afterBlank;
+    afterBlank = !line;
     if (!line) {
       if (section === "commander" && result.commanders.length) section = "main";
       if (section === "meta") section = "main";
@@ -56,6 +63,7 @@ export function parseDeck(text: string, commander = ""): ParsedDeck {
         : /^(deck|main)/.test(heading)
           ? "main"
           : "excluded";
+      excludedBefore = result.excluded.length;
       continue;
     }
     if (line.startsWith("#") || line.startsWith("//")) continue;
@@ -74,12 +82,20 @@ export function parseDeck(text: string, commander = ""): ParsedDeck {
       }
       continue;
     }
+    if (/^total\s*:/i.test(line)) continue;
     if (
-      /^(?:total\s*:.*|(?:creatures?|instants?|sorcer(?:y|ies)|artifacts?|enchantments?|planeswalkers?|lands?|battles?|other|spells?)\s*\(\d+\))$/i.test(
+      /^(?:creatures?|instants?|sorcer(?:y|ies)|artifacts?|enchantments?|planeswalkers?|lands?|battles?|other|spells?)\s*\(\d+\)$/i.test(
         line,
       )
-    )
+    ) {
+      if (section === "commander" || blankAbove) section = "main";
+      else if (
+        section === "excluded" &&
+        result.excluded.length > excludedBefore
+      )
+        unclear.push(`“${line}”`);
       continue;
+    }
     if (section === "excluded" || line.toUpperCase().startsWith("SB:")) {
       result.excluded.push(line);
       continue;
@@ -108,5 +124,11 @@ export function parseDeck(text: string, commander = ""): ParsedDeck {
     );
     result.cards.set(existing ?? name, 1);
   }
+  // A full list without those cards means they really were in the sideboard.
+  const supplied = [...result.cards.values()].reduce((a, b) => a + b, 0);
+  if (unclear.length && supplied !== 100)
+    result.warnings.push(
+      `The cards under ${unclear.join(", ")} were left out because they follow a sideboard or maybeboard with no blank line between. If they belong in the deck, add a blank line above the heading.`,
+    );
   return result;
 }
