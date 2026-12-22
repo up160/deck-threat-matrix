@@ -24,6 +24,7 @@ import "./print.css";
 import { afterImport } from "./afterImport";
 import { draftHasContent, reconcileDraft, type Draft } from "./draft";
 import { api } from "./services/application";
+import { cardDataAge } from "./analysis/report";
 import { MatchupOverview } from "./MatchupOverview";
 import { swapDecks } from "./swapDecks";
 import { tabKeyTarget } from "./tabKeys";
@@ -1509,6 +1510,8 @@ function App() {
                 <small>
                   {new Date(report.generated).toLocaleString("en-GB")} ·{" "}
                   {report.environment} · {report.profile || "No profile"}
+                  <br />
+                  {cardDataAge(report)}
                 </small>
               </div>
               <div className="export-buttons">

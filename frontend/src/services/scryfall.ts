@@ -1,4 +1,7 @@
 import type { CardData, CardProvider, CardStore } from "../analysis/model";
+import type { DatedCard } from "./storage";
+/** How long to use old cached cards as they are after a lookup fails. */
+const REFRESH_PAUSE = 5 * 60000;
 export class CardServiceError extends Error {}
 export function normalise(raw: Record<string, unknown>): CardData {
   return {
@@ -23,21 +26,53 @@ export function normalise(raw: Record<string, unknown>): CardData {
 }
 export const nameKey = (name: string) =>
   name.toLowerCase().replaceAll("’", "'").replaceAll("æ", "ae").trim();
+const goesBy = (card: CardData, name: string) =>
+  [card.name, ...card.card_faces.map((f) => f.name)]
+    .map(nameKey)
+    .includes(nameKey(name));
+/**
+ * The name to ask Scryfall for. An old cached card found through a misspelling
+ * is asked for by its own name, which Scryfall is sure to know.
+ */
+const lookupName = (name: string, old: CardData | null) =>
+  old && !goesBy(old, name) ? old.name : name;
 const sleep = (ms: number) => new Promise((resolve) => setTimeout(resolve, ms));
 export class ScryfallClient implements CardProvider {
   private cooldownUntil = 0;
   private lastRequest = 0;
+  private refreshPausedUntil = 0;
+  /**
+   * The card cache. For a few minutes after a failed lookup, a card that is due
+   * a new one counts as a hit, so the analysis goes on with the copy it has and
+   * doesn't ask again for every card.
+   */
+  store: CardStore;
   constructor(
-    public store: CardStore,
+    cards: CardStore,
     private fetcher: typeof fetch = globalThis.fetch.bind(globalThis),
-  ) {}
+  ) {
+    this.store = {
+      cached: async (name) => {
+        const found = await cards.cached(name);
+        return found.card && Date.now() < this.refreshPausedUntil
+          ? { hit: true, card: found.card }
+          : found;
+      },
+      cache: (name, card) => cards.cache(name, card),
+    };
+  }
+  /** The error for a failed lookup; also pauses refreshing of old cards. */
+  private failed(message: string): CardServiceError {
+    this.refreshPausedUntil = Date.now() + REFRESH_PAUSE;
+    return new CardServiceError(message);
+  }
   private async request(
     method: string,
     endpoint: string,
     body?: unknown,
   ): Promise<Response> {
     if (Date.now() < this.cooldownUntil)
-      throw new CardServiceError(
+      throw this.failed(
         "Scryfall rate limit cooldown is active. Try again later; cached cards still work.",
       );
     for (let attempt = 0; attempt < 3; attempt++) {
@@ -60,7 +95,7 @@ export class ScryfallClient implements CardProvider {
         });
       } catch (error) {
         const detail = error instanceof Error ? error.message : String(error);
-        throw new CardServiceError(
+        throw this.failed(
           `Scryfall could not be reached (${detail}); cached cards still work.`,
         );
       } finally {
@@ -76,48 +111,69 @@ export class ScryfallClient implements CardProvider {
               : 60;
         const delay = Math.max(30, Number.isFinite(seconds) ? seconds : 60);
         this.cooldownUntil = Date.now() + delay * 1000;
-        throw new CardServiceError(
+        throw this.failed(
           `Scryfall rate limited this lookup. Wait at least ${Math.ceil(delay)} seconds before retrying; cached cards still work.`,
         );
       }
       if (response.status < 500) return response;
       await sleep((1 + attempt) * 1000);
     }
-    throw new CardServiceError(
+    throw this.failed(
       "Scryfall is temporarily unavailable; this is not an unknown-card result.",
     );
   }
+  /**
+   * Looks up the names that aren't cached and those whose cached card is due a
+   * new look. Fails only if a name with no cached card at all is left without
+   * one; otherwise the older copies are used.
+   */
   async prefetch(names: string[]): Promise<void> {
-    const missing: string[] = [];
-    for (const name of new Set(names))
-      if (!(await this.store.cached(name)).hit) missing.push(name);
-    for (let offset = 0; offset < missing.length; offset += 75) {
-      const batch = missing.slice(offset, offset + 75);
-      const response = await this.request("POST", "/cards/collection", {
-        identifiers: batch.map((name) => ({ name })),
-      });
-      if (response.status !== 200)
-        throw new CardServiceError(
-          `Scryfall collection lookup returned HTTP ${response.status}; cached cards still work.`,
-        );
-      let data: { data?: Record<string, unknown>[] };
+    const missing: string[] = [],
+      old: string[] = [];
+    const askFor = new Map<string, string>();
+    for (const name of new Set(names)) {
+      const { hit, card } = await this.store.cached(name);
+      if (hit) continue;
+      (card ? old : missing).push(name);
+      askFor.set(name, lookupName(name, card));
+    }
+    const wanted = [...missing, ...old];
+    for (let offset = 0; offset < wanted.length; offset += 75) {
       try {
-        data = await response.json();
-      } catch {
-        throw new CardServiceError(
-          "Scryfall returned unreadable data; cached cards still work.",
-        );
+        await this.fetchBatch(wanted.slice(offset, offset + 75), askFor);
+      } catch (error) {
+        if (!(error instanceof CardServiceError) || offset < missing.length)
+          throw error;
+        return;
       }
-      for (const raw of data.data || []) {
-        const card = normalise(raw);
-        await this.store.cache(card.name, card);
-        const aliases = [card.name, ...card.card_faces.map((f) => f.name)].map(
-          nameKey,
-        );
-        for (const name of batch)
-          if (aliases.includes(nameKey(name)))
-            await this.store.cache(name, card);
-      }
+    }
+  }
+  private async fetchBatch(
+    batch: string[],
+    askFor: Map<string, string>,
+  ): Promise<void> {
+    const response = await this.request("POST", "/cards/collection", {
+      identifiers: [...new Set(batch.map((name) => askFor.get(name)!))].map(
+        (name) => ({ name }),
+      ),
+    });
+    if (response.status !== 200)
+      throw this.failed(
+        `Scryfall collection lookup returned HTTP ${response.status}; cached cards still work.`,
+      );
+    let data: { data?: Record<string, unknown>[] };
+    try {
+      data = await response.json();
+    } catch {
+      throw this.failed(
+        "Scryfall returned unreadable data; cached cards still work.",
+      );
+    }
+    for (const raw of data.data || []) {
+      const card = normalise(raw);
+      await this.store.cache(card.name, card);
+      for (const name of batch)
+        if (goesBy(card, askFor.get(name)!)) await this.store.cache(name, card);
     }
   }
   /**
@@ -163,15 +219,23 @@ export class ScryfallClient implements CardProvider {
     return [];
   }
   async resolve(name: string): Promise<[CardData | null, string]> {
-    const cached = await this.store.cached(name);
-    if (cached.hit) {
-      const card = cached.card;
-      const renamed =
-        card &&
-        nameKey(card.name) !== nameKey(name) &&
-        !card.card_faces.some((f) => nameKey(f.name) === nameKey(name));
-      return [card, renamed ? "cached normalisation" : "cache"];
+    const { hit, card: old } = await this.store.cached(name);
+    const fromCache =
+      old && !goesBy(old, name) ? "cached normalisation" : "cache";
+    if (hit) return [old, fromCache];
+    try {
+      const [card, mode] = await this.lookUp(lookupName(name, old));
+      // A card Scryfall no longer finds is better known by its old data.
+      if (old && !card) return [old, fromCache];
+      await this.store.cache(name, card);
+      if (card) await this.store.cache(card.name, card);
+      return [card, old ? fromCache : mode];
+    } catch (error) {
+      if (!old || !(error instanceof CardServiceError)) throw error;
+      return [old, fromCache];
     }
+  }
+  private async lookUp(name: string): Promise<[CardData | null, string]> {
     for (const mode of ["exact", "fuzzy"]) {
       const response = await this.request(
         "GET",
@@ -179,22 +243,21 @@ export class ScryfallClient implements CardProvider {
       );
       if (response.status === 404) continue;
       if (response.status !== 200)
-        throw new CardServiceError(
+        throw this.failed(
           `Scryfall returned HTTP ${response.status}; this is not an unknown-card result.`,
         );
-      let card: CardData;
       try {
-        card = normalise(await response.json());
+        const card: DatedCard = {
+          ...normalise(await response.json()),
+          captured: Date.now(),
+        };
+        return [card, mode];
       } catch {
-        throw new CardServiceError(
+        throw this.failed(
           "Scryfall returned unreadable data; cached cards still work.",
         );
       }
-      await this.store.cache(name, card);
-      await this.store.cache(card.name, card);
-      return [card, mode];
     }
-    await this.store.cache(name, null);
     return [null, "unmatched or ambiguous"];
   }
 }

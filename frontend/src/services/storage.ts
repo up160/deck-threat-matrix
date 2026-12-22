@@ -3,6 +3,12 @@ import type { CardData, CardStore } from "../analysis/model";
 import { readStoredProfiles, type OpponentProfile } from "../profiles";
 import { isSameDeck, type SeenDeck } from "../deckIdentity";
 const DB_NAME = "deck-threat-matrix";
+/** How old a cached card may be before an analysis looks it up again. */
+export const CARD_MAX_AGE = 7 * 24 * 3600000;
+/** How long a name Scryfall didn't know is remembered. */
+const MISS_MAX_AGE = 3600000;
+/** A card with the time (ms) it was looked up on Scryfall. */
+export type DatedCard = CardData & { captured?: number };
 export type LibraryState = {
   revision: number;
   backedUpRevision: number;
@@ -280,14 +286,25 @@ export class BrowserStore implements CardStore {
     tx.objectStore("meta").put(draft, "draft");
     await done;
   }
-  async cached(name: string): Promise<{ hit: boolean; card: CardData | null }> {
+  /**
+   * The cached card, with when it was looked up. One past its maximum age is
+   * not a hit, but still comes back, for use when it can't be looked up again.
+   */
+  async cached(
+    name: string,
+  ): Promise<{ hit: boolean; card: DatedCard | null }> {
     const db = await this.db();
     const row = await request(
       db.transaction("cards").objectStore("cards").get(name.toLowerCase()),
     );
-    return row && (row.payload !== null || Date.now() - row.fetched < 3600000)
-      ? { hit: true, card: row.payload }
-      : { hit: false, card: null };
+    if (!row) return { hit: false, card: null };
+    const age = Date.now() - row.fetched;
+    return row.payload
+      ? {
+          hit: age < CARD_MAX_AGE,
+          card: { ...row.payload, captured: row.fetched },
+        }
+      : { hit: age < MISS_MAX_AGE, card: null };
   }
   async cache(name: string, card: CardData | null): Promise<void> {
     const db = await this.db();
