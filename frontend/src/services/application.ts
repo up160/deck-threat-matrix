@@ -3,6 +3,7 @@ import { ScryfallClient } from "./scryfall";
 import { validateDeck } from "./backup";
 import { parseDraft } from "../draft";
 import type { SeenDeck } from "../deckIdentity";
+import { fixDeck } from "../fixCardName";
 import {
   builtInProfiles,
   restoreProfile,
@@ -110,6 +111,25 @@ export async function api<T>(
         ? deck
         : { ...deck, include_in_comparisons: include },
     );
+  } else if (/^\/decks\/\d+\/card-name$/.test(path) && verb === "PUT") {
+    const { seen, from, to } = body as {
+      seen: SeenDeck;
+      from: string;
+      to: string;
+    };
+    let fixed = false;
+    const deck = await store.updateDeck(
+      Number(path.split("/")[2]),
+      seen,
+      (stored) => {
+        const next = fixDeck(stored, from, to);
+        fixed = next !== stored;
+        return fixed
+          ? { ...validateDeck(next), updated: new Date().toISOString() }
+          : stored;
+      },
+    );
+    result = { deck, fixed };
   } else if (/^\/decks\/\d+$/.test(path)) {
     const id = Number(path.split("/").pop());
     if (!(await store.decks()).some((d) => d.id === id))

@@ -7,6 +7,7 @@ import {
   sum,
   unique,
   subset,
+  type CardData,
   type CardProvider,
   type DeckInput,
   type TaggedCard,
@@ -22,13 +23,32 @@ export async function analyseDeck(
     errors: string[] = [];
   const canonical = new Map<string, TaggedCard>(),
     commanderNames: string[] = [];
+  let commandersResolved = 0;
   let serviceDown = false;
+  const isCached = async (name: string) =>
+    (await client.store.cached(name)).hit;
+  /**
+   * The names to look a card up by. A commander can be written two ways, and
+   * the cache or Scryfall may know only one: the one with cached card data if
+   * there is one, otherwise all of them.
+   */
+  const lookupNames = async (name: string): Promise<string[]> => {
+    const others = parsed.spellings.get(name);
+    if (!others) return [name];
+    for (const spelling of [name, ...others])
+      if ((await client.store.cached(spelling)).card) return [spelling];
+    return [name, ...others];
+  };
+  const wanted: string[] = [];
   let hasMiss = false;
   for (const name of parsed.cards.keys())
-    if (!(await client.store.cached(name)).hit) hasMiss = true;
+    for (const spelling of await lookupNames(name)) {
+      wanted.push(spelling);
+      if (!(await isCached(spelling))) hasMiss = true;
+    }
   if (hasMiss) {
     try {
-      await client.prefetch([...parsed.cards.keys()]);
+      await client.prefetch(wanted);
     } catch (error) {
       if (!(error instanceof CardServiceError)) throw error;
       serviceDown = true;
@@ -39,13 +59,21 @@ export async function analyseDeck(
     const isCommander = parsed.commanders.some(
       (c) => c.toLowerCase() === name.toLowerCase(),
     );
-    if (serviceDown && !(await client.store.cached(name)).hit) {
+    const spellings = await lookupNames(name);
+    if (
+      serviceDown &&
+      !(await Promise.all(spellings.map(isCached))).every(Boolean)
+    ) {
       unresolved.push({ input: name, quantity, reason: "service unavailable" });
       continue;
     }
-    let card, mode;
+    let card: CardData | null = null,
+      mode = "";
     try {
-      [card, mode] = await client.resolve(name);
+      for (const spelling of spellings) {
+        [card, mode] = await client.resolve(spelling);
+        if (card) break;
+      }
     } catch (error) {
       if (!(error instanceof CardServiceError)) throw error;
       serviceDown = true;
@@ -59,11 +87,18 @@ export async function analyseDeck(
     }
     if (name.toLowerCase() !== card.name.toLowerCase())
       normalisations.push({ input: name, matched: card.name, method: mode });
-    if (isCommander) commanderNames.push(card.name);
+    if (isCommander) {
+      commandersResolved++;
+      if (!commanderNames.includes(card.name)) commanderNames.push(card.name);
+    }
     const existing = canonical.get(card.name);
     if (existing) {
-      existing.quantity += quantity;
+      // A second name for the commander is still the one card; a second name
+      // for anything else is another copy of it.
       existing.is_commander ||= isCommander;
+      existing.quantity = existing.is_commander
+        ? 1
+        : existing.quantity + quantity;
       continue;
     }
     const tags = tagCard(card),
@@ -96,14 +131,14 @@ export async function analyseDeck(
     });
   }
   const cards = [...canonical.values()],
-    supplied = sum([...parsed.cards.values()]),
-    resolved = sum(cards.map((c) => c.quantity));
+    resolved = sum(cards.map((c) => c.quantity)),
+    supplied = resolved + sum(unresolved.map((c) => c.quantity));
   const warnings = [...parsed.warnings, ...errors];
   if (!parsed.commanders.length)
     warnings.push(
       "Commander not identified. Enter it separately or use a COMMANDER section; colour-sensitive recommendations are withheld.",
     );
-  else if (commanderNames.length !== parsed.commanders.length)
+  else if (commandersResolved !== parsed.commanders.length)
     warnings.push(
       "One or more commanders could not be resolved; colour identity is uncertain.",
     );
@@ -114,7 +149,7 @@ export async function analyseDeck(
   const commanders = cards.filter((c) => c.is_commander),
     identity = unique(commanders.flatMap((c) => c.color_identity)).sort();
   const identityKnown =
-    commanders.length > 0 && commanderNames.length === parsed.commanders.length;
+    commanders.length > 0 && commandersResolved === parsed.commanders.length;
   for (const card of cards) {
     if (identityKnown && !subset(card.color_identity, identity))
       warnings.push(

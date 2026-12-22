@@ -3,7 +3,17 @@ import { createRoot } from "react-dom/client";
 import { listSummary } from "./listSummary";
 import { readDeckFile } from "./deckFile";
 import { openAllDetails } from "./printing";
-import { fixCardName, fixCommanderField } from "./fixCardName";
+import { fixDeck, fixMessage } from "./fixCardName";
+import {
+  analysedPanels,
+  fixedReportDeck,
+  panelHolding,
+  panelSaved,
+  reportKey,
+  swapPanels,
+  type AnalysedPanels,
+  type Side,
+} from "./reportDecks";
 import { revealResults } from "./revealResults";
 import { reportFilename } from "./reportFilename";
 import type { Deck, Report, Analysis, Row } from "./types";
@@ -304,7 +314,8 @@ function Warnings({
 }: {
   deck: Analysis;
   label: string;
-  onFix: (from: string, to: string) => void;
+  /** Resolves to whether the name was replaced. */
+  onFix: (from: string, to: string) => Promise<boolean>;
   onError: (message: string) => void;
 }) {
   const [suggestions, setSuggestions] = useState<Record<string, Suggestion>>(
@@ -365,8 +376,8 @@ function Warnings({
                     type="button"
                     className="secondary"
                     key={name}
-                    onClick={() => {
-                      onFix(c.input, name);
+                    onClick={async () => {
+                      if (!(await onFix(c.input, name))) return;
                       setSuggestions((s) => ({
                         ...s,
                         [c.input]: { names: found.names, fixed: name },
@@ -759,6 +770,12 @@ function App() {
   const [profilesLoaded, setProfilesLoaded] = useState(false);
   const [editingProfiles, setEditingProfiles] = useState(false);
   const [report, setReport] = useState<Report | null>(null);
+  // Which decks the report is about, so "Did you mean" fixes the right one.
+  const [analysed, setAnalysed] = useState<AnalysedPanels>(() =>
+    analysedPanels({}, null),
+  );
+  // My side of a report opened from a library comparison: a saved deck.
+  const [reportDeck, setReportDeck] = useState<Deck | null>(null);
   const [bulk, setBulk] = useState<
     {
       id: number;
@@ -909,10 +926,17 @@ function App() {
       setLibrary(await api<Deck[]>("/decks"));
       if (deck === opponent) setOpponent(saved);
       else setMine(saved);
+      const panel = deck === opponent ? "opponent" : "mine";
+      setAnalysed((a) => panelSaved(a, panel, deck.id, saved.id));
       setMessage("Saved on this device: " + saved.name);
     } catch (e) {
       setError(String(e));
     }
+  }
+  /** A change to a saved deck was refused: say why, and show the library as it is now. */
+  async function libraryChangedElsewhere(reason: unknown) {
+    setError(String(reason));
+    await api<Deck[]>("/decks").then(setLibrary, () => undefined);
   }
   /**
    * Changes a saved deck's comparison flag and nothing else. `seen` is the deck
@@ -938,9 +962,7 @@ function App() {
       setMine(sync);
       return saved;
     } catch (e) {
-      setError(String(e));
-      // The library changed elsewhere: show it as it is now.
-      await api<Deck[]>("/decks").then(setLibrary, () => undefined);
+      await libraryChangedElsewhere(e);
       return null;
     }
   }
@@ -963,6 +985,57 @@ function App() {
         ? `“${saved.name}” will be included in library comparisons.`
         : `“${saved.name}” will be left out of future library comparisons.`,
     );
+  }
+  /** Puts a suggested name into the deck the report is about. */
+  async function fixName(
+    side: Side,
+    from: string,
+    to: string,
+  ): Promise<boolean> {
+    setError("");
+    if (side === "mine" && reportDeck)
+      return fixSavedDeck(reportDeck, from, to);
+    const panel = panelHolding(analysed, side, { opponent, mine });
+    if (!panel) {
+      setMessage(
+        "Nothing was changed: the deck this report is about is no longer in a panel. Load it and edit the line yourself, then analyse again.",
+      );
+      return false;
+    }
+    const deck = panel === "opponent" ? opponent : mine;
+    const fixed = fixDeck(deck, from, to);
+    const changed = fixed !== deck;
+    if (changed) (panel === "opponent" ? alterOpponent : alterMine)(fixed);
+    const place = panel === "opponent" ? "the opponent list" : "my deck list";
+    setMessage(fixMessage(from, to, place, changed));
+    return changed;
+  }
+  async function fixSavedDeck(
+    seen: Deck,
+    from: string,
+    to: string,
+  ): Promise<boolean> {
+    try {
+      const { deck, fixed } = await api<{ deck: Deck; fixed: boolean }>(
+        `/decks/${seen.id}/card-name`,
+        { seen, from, to },
+        "PUT",
+      );
+      setLibrary(await api<Deck[]>("/decks"));
+      if (fixed) {
+        // A panel holding this deck gets the fix too, or saving it would undo it.
+        const sync = (d: Deck) => (d.id === deck.id ? fixDeck(d, from, to) : d);
+        setOpponent(sync);
+        setMine(sync);
+        setReportDeck((current) => fixedReportDeck(current, seen, deck));
+        setDirty(true);
+      }
+      setMessage(fixMessage(from, to, `your saved deck “${deck.name}”`, fixed));
+      return fixed;
+    } catch (e) {
+      await libraryChangedElsewhere(e);
+      return false;
+    }
   }
   async function remove(deck: Deck) {
     try {
@@ -1024,6 +1097,8 @@ function App() {
         setBulk([]);
         setReveal("report");
       }
+      setAnalysed(analysedPanels(opponent, all ? null : mine));
+      setReportDeck(null);
       setDirty(false);
       setTab(tabs[0]);
     } catch (e) {
@@ -1242,12 +1317,14 @@ function App() {
                 const next = swapDecks(opponent, mine);
                 setOpponent(next.opponent);
                 setMine(next.mine);
+                setAnalysed(swapPanels);
                 setDirty(true);
                 notifyWithUndo("Swapped the deck panels.", () => {
                   const now = panels.current;
                   const back = swapDecks(now.opponent, now.mine);
                   setOpponent(back.opponent);
                   setMine(back.mine);
+                  setAnalysed(swapPanels);
                   setMessage("Swapped back.");
                 });
               }}
@@ -1382,6 +1459,7 @@ function App() {
                             className="secondary"
                             onClick={() => {
                               setReport(row.report);
+                              setReportDeck(row.compared ?? null);
                               setTab(tabs[0]);
                               setReveal("report");
                             }}
@@ -1475,32 +1553,18 @@ function App() {
               </div>
             </div>
             <Warnings
+              key={"opponent " + reportKey(report, reportDeck?.id)}
               deck={report.opponent}
               label="Opponent"
               onError={setError}
-              onFix={(from, to) => {
-                alterOpponent({
-                  ...opponent,
-                  text: fixCardName(opponent.text, from, to),
-                  commander: fixCommanderField(opponent.commander, from, to),
-                });
-                setMessage(
-                  `Replaced “${from}” with “${to}” in the opponent list.`,
-                );
-              }}
+              onFix={(from, to) => fixName("opponent", from, to)}
             />
             <Warnings
+              key={"mine " + reportKey(report, reportDeck?.id)}
               deck={report.mine}
               label="My deck"
               onError={setError}
-              onFix={(from, to) => {
-                alterMine({
-                  ...mine,
-                  text: fixCardName(mine.text, from, to),
-                  commander: fixCommanderField(mine.commander, from, to),
-                });
-                setMessage(`Replaced “${from}” with “${to}” in my deck list.`);
-              }}
+              onFix={(from, to) => fixName("mine", from, to)}
             />
             <div className="tabs" role="tablist" aria-label="Report views">
               {tabs.map((t) => (
