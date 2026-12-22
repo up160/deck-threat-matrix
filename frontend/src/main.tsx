@@ -24,6 +24,7 @@ import "./print.css";
 import { afterImport } from "./afterImport";
 import { draftHasContent, reconcileDraft, type Draft } from "./draft";
 import { api } from "./services/application";
+import { cardDataAge } from "./analysis/report";
 import { MatchupOverview } from "./MatchupOverview";
 import { swapDecks } from "./swapDecks";
 import { tabKeyTarget } from "./tabKeys";
@@ -1367,7 +1368,8 @@ function App() {
           <small>
             Stored on this device. No connection to your Mac.
             <br />
-            Only uncached card names are sent to Scryfall.
+            Only card names that aren’t saved on this device, or were saved over
+            a week ago, are sent to Scryfall.
             <br />
             {comparisonNote(library, opponent.id)}
             {comparisonDecks(library, opponent.id).map((d) => (
@@ -1509,6 +1511,8 @@ function App() {
                 <small>
                   {new Date(report.generated).toLocaleString("en-GB")} ·{" "}
                   {report.environment} · {report.profile || "No profile"}
+                  <br />
+                  {cardDataAge(report)}
                 </small>
               </div>
               <div className="export-buttons">

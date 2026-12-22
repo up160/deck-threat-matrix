@@ -1,5 +1,39 @@
 import { oracle } from "./matchup";
 import type { DeckAnalysis, Report } from "./model";
+import { CARD_MAX_AGE, type DatedCard } from "../services/storage";
+const NOT_REFRESHED =
+  " It could not be refreshed from Scryfall, so legality and Game Changer flags may be out of date.";
+/** When the oldest card data in a report was looked up, and whether it is out of date. */
+export function cardDataAge(
+  report: Pick<Report, "opponent" | "mine" | "generated">,
+): string {
+  const cards = [...report.opponent.cards, ...report.mine.cards];
+  if (!cards.length) return "No card data was found for these decks.";
+  const generated = Date.parse(report.generated);
+  const captured = cards
+    .map((c) => (c as unknown as DatedCard).captured)
+    .filter((t) => t !== undefined);
+  if (!captured.length) return "The age of the card data is unknown.";
+  // Saved while the device clock was ahead.
+  if (captured.some((t) => t > generated))
+    return "Some card data has no reliable date." + NOT_REFRESHED;
+  const oldest = Math.min(...captured),
+    age = generated - oldest,
+    days = Math.floor(age / 86400000);
+  const date = new Date(oldest).toLocaleDateString("en-GB", {
+    day: "numeric",
+    month: "long",
+    year: "numeric",
+  });
+  const old =
+    days === 0
+      ? "less than a day old"
+      : `${days} day${days === 1 ? "" : "s"} old`;
+  return (
+    `Oldest card data: ${date} (${old}).` +
+    (age >= CARD_MAX_AGE ? NOT_REFRESHED : "")
+  );
+}
 export function bracketAdvisory(
   deck: DeckAnalysis,
 ): Report["bracket_advisory"] {
@@ -26,7 +60,7 @@ export function bracketAdvisory(
       )
       .map((c) => c.name),
     snapshot:
-      "Scryfall metadata captured at card lookup; cache may be stale. No maintained official restriction snapshot is bundled.",
+      "Scryfall metadata is kept from card lookup and looked up again after 7 days, when Scryfall can be reached. No maintained official restriction snapshot is bundled.",
     observed_tutors: deck.cards
       .filter((c) => "tutor" in c.tags)
       .map((c) => c.name),
@@ -72,6 +106,7 @@ export function markdown(report: Omit<Report, "markdown">): string {
     `# Deck Threat Matrix: ${md(opponent.name)} vs ${md(mine.name)}`,
     `Environment: ${report.environment}. Scoring version: ${matchup.version}.`,
     profileLine(report),
+    cardDataAge(report),
     `Observed readiness: ${matchup.readiness === null ? "Unavailable" : matchup.readiness + "%"} (not win probability).`,
     matchup.note,
     `Overreaction risk: ${matchup.overreaction.risk}`,

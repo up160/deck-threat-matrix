@@ -17,12 +17,12 @@ A report JSON is not a library backup. Backups contain names, commanders, lists,
 ## Privacy and security
 
 - The public app contains code, rules and synthetic examples. Your pasted lists and saved library are not published to GitHub.
-- GitHub receives normal static-site requests. Scryfall receives uncached card-name lookups, including names of potential recommendations. Requests omit credentials and referrers. No owner names, notes or full deck records are sent.
+- GitHub receives normal static-site requests. Scryfall receives lookups of card names that aren't cached or were cached more than 7 days ago, including names of potential recommendations. Requests omit credentials and referrers. No owner names, notes or full deck records are sent.
 - No analytics, advertising, remote application scripts, secrets, login, proxy, Docker, tunnels or router changes. Static assets include a restrictive Content Security Policy. Dependency integrity and GitHub account security still matter: delivered app code can access its own browser storage.
 - GitHub Pages project sites under the same account share the `up160.github.io` origin. URL paths do not isolate browser storage from other code on that origin; keep all apps published under that account trustworthy.
 - Storage uses IndexedDB, independently for each browser/origin/device. It is not encrypted storage or a backup. Persistent storage is best effort unless the browser grants persistence, and users can always clear it.
-- Internet access is required to load the site and resolve uncached cards. While the page is open, cached analysis works without new lookups. V1 does not include a service worker or promise offline application-shell loading.
-- Names are fetched in batches of up to 75, with exact/fuzzy fallback and at least 200 ms request spacing. Rate limits establish a cooldown; outages remain explicit unresolved slots rather than nonexistent cards. Successful cache entries remain available indefinitely; cached prices, legalities and Oracle text can become stale.
+- Internet access is required to load the site and resolve uncached cards. While the page is open, analysis of cached cards works offline. V1 does not include a service worker or promise offline application-shell loading.
+- Names are fetched in batches of up to 75, with exact/fuzzy fallback and at least 200 ms request spacing. Rate limits establish a cooldown; outages remain explicit unresolved slots rather than nonexistent cards. A cached card more than 7 days old is looked up again when an analysis needs it, so Commander legality, Game Changer flags, prices and Oracle text catch up with Scryfall. If that lookup fails, the cached copy is still used, however old, and refreshing is tried again after five minutes. A card Scryfall no longer finds also keeps its cached copy, and is asked for again a week later. The report gives the date of its oldest card data and says when that couldn't be refreshed.
 
 ## Analysis and limitations
 
