@@ -1368,7 +1368,8 @@ function App() {
           <small>
             Stored on this device. No connection to your Mac.
             <br />
-            Only uncached card names are sent to Scryfall.
+            Only card names that aren’t saved on this device, or were saved over
+            a week ago, are sent to Scryfall.
             <br />
             {comparisonNote(library, opponent.id)}
             {comparisonDecks(library, opponent.id).map((d) => (

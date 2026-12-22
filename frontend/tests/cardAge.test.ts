@@ -4,7 +4,7 @@ import { analyseDeck } from "../src/analysis/deckAnalyser";
 import { bracketAdvisory, cardDataAge } from "../src/analysis/report";
 import type { CardData } from "../src/analysis/model";
 import { ScryfallClient } from "../src/services/scryfall";
-import { BrowserStore } from "../src/services/storage";
+import { BrowserStore, type DatedCard } from "../src/services/storage";
 
 const DAY = 86400000;
 const START = Date.parse("2026-12-01T12:00:00Z");
@@ -89,6 +89,32 @@ describe("cards cached more than 7 days ago", () => {
   });
 });
 
+describe("a card saved while the device clock was ahead", () => {
+  const ahead = async (fetcher: unknown) => {
+    const { store, client } = setUp(fetcher);
+    now = Date.parse("2030-01-01T12:00:00Z");
+    await store.cache("Griselbrand", card("Griselbrand", "banned"));
+    now = START;
+    return analyseDeck({ text: "1 Griselbrand" }, client);
+  };
+  it("is looked up again", async () => {
+    const deck = await ahead(scryfall(card("Griselbrand")));
+    expect(deck.cards[0].legalities.commander).toBe("legal");
+  });
+  it("is not given an age when it can't be", async () => {
+    const deck = await ahead(offline());
+    expect(
+      cardDataAge({
+        opponent: deck,
+        mine: deck,
+        generated: new Date(now).toISOString(),
+      }),
+    ).toBe(
+      "Some card data has no reliable date. It could not be refreshed from Scryfall, so legality and Game Changer flags may be out of date.",
+    );
+  });
+});
+
 describe("when the new lookup fails", () => {
   for (const [name, fetcher] of [
     ["offline", offline],
@@ -135,6 +161,91 @@ describe("when the new lookup fails", () => {
     expect(deck.cards.map((c) => c.name)).toEqual(["Sol Ring"]);
     expect((await store.cached("Sol Ring")).card?.name).toBe("Sol Ring");
   });
+  it("doesn't ask again for a week for a card Scryfall no longer finds", async () => {
+    const fetcher = scryfall();
+    const { store, client } = setUp(fetcher);
+    await store.cache("Sol Ring", card("Sol Ring"));
+    now = START + 8 * DAY;
+    await analyseDeck({ text: "1 Sol Ring" }, client);
+    const asked = fetcher.mock.calls.length;
+    now += 6 * DAY;
+    const deck = await analyseDeck({ text: "1 Sol Ring" }, client);
+    expect(fetcher).toHaveBeenCalledTimes(asked);
+    // Its data is still as old as it was.
+    expect((deck.cards[0] as DatedCard).captured).toBe(START);
+    now += 2 * DAY;
+    await analyseDeck({ text: "1 Sol Ring" }, client);
+    expect(fetcher.mock.calls.length).toBeGreaterThan(asked);
+  });
+  it("never swaps a cached card for a similar name", async () => {
+    const fetcher = vi.fn(async (url: string) =>
+      url.includes("fuzzy=")
+        ? json(card("Soul Ring"))
+        : url.endsWith("/cards/collection")
+          ? json({ data: [] })
+          : json({}, 404),
+    );
+    const { store, client } = setUp(fetcher);
+    await store.cache("Sol Ring", card("Sol Ring"));
+    now = START + 8 * DAY;
+    const deck = await analyseDeck({ text: "1 Sol Ring" }, client);
+    expect(deck.cards.map((c) => c.name)).toEqual(["Sol Ring"]);
+    expect((await store.cached("Sol Ring")).card?.name).toBe("Sol Ring");
+  });
+  it("uses the cached card when looking it up on its own fails", async () => {
+    const { store, client } = setUp(offline());
+    await store.cache("Sol Ring", card("Sol Ring"));
+    now = START + 8 * DAY;
+    expect((await client.resolve("Sol Ring"))[0]?.name).toBe("Sol Ring");
+  });
+  it("fails a batch that holds a name with no cached card", async () => {
+    const { store, client } = setUp(offline());
+    await store.cache("Sol Ring", card("Sol Ring"));
+    now = START + 8 * DAY;
+    await expect(client.prefetch(["Sol Ring", "Griselbrand"])).rejects.toThrow(
+      "could not be reached",
+    );
+  });
+  for (const [name, hang] of [
+    [
+      "before answering",
+      (signal: AbortSignal) =>
+        new Promise<Response>((_, no) =>
+          signal.addEventListener("abort", () => no(new Error("aborted"))),
+        ),
+    ],
+    [
+      "halfway through the answer",
+      async (signal: AbortSignal) =>
+        new Response(
+          new ReadableStream({
+            start: (c) =>
+              signal.addEventListener("abort", () =>
+                c.error(new Error("aborted")),
+              ),
+          }),
+        ),
+    ],
+  ] as const)
+    it(`gives up within 8 seconds on a connection that hangs ${name}`, async () => {
+      const { store, client } = setUp((_: string, init: RequestInit) =>
+        hang(init.signal!),
+      );
+      await store.cache("Sol Ring", card("Sol Ring"));
+      now = START + 8 * DAY;
+      const real = globalThis.setTimeout;
+      const waits: number[] = [];
+      vi.spyOn(globalThis, "setTimeout").mockImplementation(((
+        run: () => void,
+        ms = 0,
+      ) => {
+        waits.push(ms);
+        return real(run, ms / 1000);
+      }) as never);
+      const deck = await analyseDeck({ text: "1 Sol Ring" }, client);
+      expect(deck.cards.map((c) => c.name)).toEqual(["Sol Ring"]);
+      expect(Math.max(...waits)).toBe(8000);
+    });
   it("tries again once a few minutes have passed", async () => {
     const fetcher = offline();
     const { store, client } = setUp(fetcher);

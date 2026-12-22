@@ -2,6 +2,9 @@ import type { CardData, CardProvider, CardStore } from "../analysis/model";
 import type { DatedCard } from "./storage";
 /** How long to use old cached cards as they are after a lookup fails. */
 const REFRESH_PAUSE = 5 * 60000;
+/** How long (ms) to wait for an answer: less when saved cards can stand in. */
+const PATIENCE = 20000,
+  PATIENCE_WITH_SAVED = 8000;
 export class CardServiceError extends Error {}
 export function normalise(raw: Record<string, unknown>): CardData {
   return {
@@ -70,6 +73,7 @@ export class ScryfallClient implements CardProvider {
     method: string,
     endpoint: string,
     body?: unknown,
+    patience = PATIENCE,
   ): Promise<Response> {
     if (Date.now() < this.cooldownUntil)
       throw this.failed(
@@ -80,7 +84,8 @@ export class ScryfallClient implements CardProvider {
       this.lastRequest = Date.now();
       let response: Response;
       const controller = new AbortController();
-      const timeout = setTimeout(() => controller.abort(), 20000);
+      // Left running after the headers arrive, so it also covers the body.
+      const timeout = setTimeout(() => controller.abort(), patience);
       try {
         response = await this.fetcher("https://api.scryfall.com" + endpoint, {
           method,
@@ -94,12 +99,11 @@ export class ScryfallClient implements CardProvider {
           signal: controller.signal,
         });
       } catch (error) {
+        clearTimeout(timeout);
         const detail = error instanceof Error ? error.message : String(error);
         throw this.failed(
           `Scryfall could not be reached (${detail}); cached cards still work.`,
         );
-      } finally {
-        clearTimeout(timeout);
       }
       if (response.status === 429) {
         const header = response.headers.get("Retry-After");
@@ -140,7 +144,11 @@ export class ScryfallClient implements CardProvider {
     const wanted = [...missing, ...old];
     for (let offset = 0; offset < wanted.length; offset += 75) {
       try {
-        await this.fetchBatch(wanted.slice(offset, offset + 75), askFor);
+        await this.fetchBatch(
+          wanted.slice(offset, offset + 75),
+          askFor,
+          offset < missing.length ? PATIENCE : PATIENCE_WITH_SAVED,
+        );
       } catch (error) {
         if (!(error instanceof CardServiceError) || offset < missing.length)
           throw error;
@@ -151,12 +159,18 @@ export class ScryfallClient implements CardProvider {
   private async fetchBatch(
     batch: string[],
     askFor: Map<string, string>,
+    patience: number,
   ): Promise<void> {
-    const response = await this.request("POST", "/cards/collection", {
-      identifiers: [...new Set(batch.map((name) => askFor.get(name)!))].map(
-        (name) => ({ name }),
-      ),
-    });
+    const response = await this.request(
+      "POST",
+      "/cards/collection",
+      {
+        identifiers: [...new Set(batch.map((name) => askFor.get(name)!))].map(
+          (name) => ({ name }),
+        ),
+      },
+      patience,
+    );
     if (response.status !== 200)
       throw this.failed(
         `Scryfall collection lookup returned HTTP ${response.status}; cached cards still work.`,
@@ -224,9 +238,15 @@ export class ScryfallClient implements CardProvider {
       old && !goesBy(old, name) ? "cached normalisation" : "cache";
     if (hit) return [old, fromCache];
     try {
-      const [card, mode] = await this.lookUp(lookupName(name, old));
-      // A card Scryfall no longer finds is better known by its old data.
-      if (old && !card) return [old, fromCache];
+      const [card, mode] = await (old
+        ? this.lookUp(lookupName(name, old), ["exact"], PATIENCE_WITH_SAVED)
+        : this.lookUp(name, ["exact", "fuzzy"], PATIENCE));
+      if (old && !card) {
+        // Scryfall no longer finds it. Keep the old data, with its own date,
+        // rather than take a similar name, and don't ask again for a while.
+        await this.store.cache(name, old);
+        return [old, fromCache];
+      }
       await this.store.cache(name, card);
       if (card) await this.store.cache(card.name, card);
       return [card, old ? fromCache : mode];
@@ -235,11 +255,17 @@ export class ScryfallClient implements CardProvider {
       return [old, fromCache];
     }
   }
-  private async lookUp(name: string): Promise<[CardData | null, string]> {
-    for (const mode of ["exact", "fuzzy"]) {
+  private async lookUp(
+    name: string,
+    modes: string[],
+    patience: number,
+  ): Promise<[CardData | null, string]> {
+    for (const mode of modes) {
       const response = await this.request(
         "GET",
         "/cards/named?" + new URLSearchParams({ [mode]: name }),
+        undefined,
+        patience,
       );
       if (response.status === 404) continue;
       if (response.status !== 200)

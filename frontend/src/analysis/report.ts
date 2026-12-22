@@ -1,6 +1,8 @@
 import { oracle } from "./matchup";
 import type { DeckAnalysis, Report } from "./model";
 import { CARD_MAX_AGE, type DatedCard } from "../services/storage";
+const NOT_REFRESHED =
+  " It could not be refreshed from Scryfall, so legality and Game Changer flags may be out of date.";
 /** When the oldest card data in a report was looked up, and whether it is out of date. */
 export function cardDataAge(
   report: Pick<Report, "opponent" | "mine" | "generated">,
@@ -12,8 +14,11 @@ export function cardDataAge(
     .map((c) => (c as unknown as DatedCard).captured)
     .filter((t) => t !== undefined);
   if (!captured.length) return "The age of the card data is unknown.";
+  // Saved while the device clock was ahead.
+  if (captured.some((t) => t > generated))
+    return "Some card data has no reliable date." + NOT_REFRESHED;
   const oldest = Math.min(...captured),
-    age = Math.max(0, generated - oldest),
+    age = generated - oldest,
     days = Math.floor(age / 86400000);
   const date = new Date(oldest).toLocaleDateString("en-GB", {
     day: "numeric",
@@ -26,9 +31,7 @@ export function cardDataAge(
       : `${days} day${days === 1 ? "" : "s"} old`;
   return (
     `Oldest card data: ${date} (${old}).` +
-    (age >= CARD_MAX_AGE
-      ? " It could not be refreshed from Scryfall, so legality and Game Changer flags may be out of date."
-      : "")
+    (age >= CARD_MAX_AGE ? NOT_REFRESHED : "")
   );
 }
 export function bracketAdvisory(

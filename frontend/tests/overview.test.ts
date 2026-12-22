@@ -1,7 +1,12 @@
 import { describe, expect, it } from "vitest";
 import fixture from "./parity.json";
 import { overview, type OverviewInput } from "../src/analysis/overview";
-import { markdown, blast, bracketAdvisory } from "../src/analysis/report";
+import {
+  markdown,
+  blast,
+  bracketAdvisory,
+  cardDataAge,
+} from "../src/analysis/report";
 import type { DeckAnalysis } from "../src/analysis/model";
 function input(): OverviewInput {
   const scenario = structuredClone(fixture.cases[0].expected);
@@ -188,6 +193,7 @@ describe("plain English matchup overview", () => {
     expect(text).toContain("Is their deck too powerful for the environment?");
     expect(text).toContain("Zero suggestions does not mean zero problems");
     expect(text).toContain("Opponent profile: none");
+    expect(text).toContain(cardDataAge(core));
     const tuned = markdown({
       ...core,
       profile: "Thursday group",

@@ -298,22 +298,29 @@ export class BrowserStore implements CardStore {
       db.transaction("cards").objectStore("cards").get(name.toLowerCase()),
     );
     if (!row) return { hit: false, card: null };
-    const age = Date.now() - row.fetched;
+    // A time in the future means the clock was wrong, so it proves nothing.
+    const age = Date.now() - (row.checked ?? row.fetched);
+    const within = (limit: number) => age >= 0 && age < limit;
     return row.payload
       ? {
-          hit: age < CARD_MAX_AGE,
+          hit: within(CARD_MAX_AGE),
           card: { ...row.payload, captured: row.fetched },
         }
-      : { hit: age < MISS_MAX_AGE, card: null };
+      : { hit: within(MISS_MAX_AGE), card: null };
   }
-  async cache(name: string, card: CardData | null): Promise<void> {
+  /**
+   * Saves a card. One that already has a lookup time keeps it, so data that
+   * could not be renewed still shows its age, but isn't due again for a week.
+   */
+  async cache(name: string, card: DatedCard | null): Promise<void> {
     const db = await this.db();
     const tx = db.transaction("cards", "readwrite");
     const done = complete(tx);
     tx.objectStore("cards").put({
       query: name.toLowerCase(),
       payload: card,
-      fetched: Date.now(),
+      fetched: card?.captured ?? Date.now(),
+      checked: Date.now(),
     });
     await done;
   }
