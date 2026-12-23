@@ -61,9 +61,25 @@ async function build(
   const report = { ...result, blast: blast(result), summary: overview(result) };
   return { ...report, markdown: markdown(report) };
 }
+/** Name suggestions may be asked for while an analysis runs; they queue with it. */
+async function suggest(id: number, name: string) {
+  try {
+    globalThis.postMessage({ id, result: await client.suggest(name) });
+  } catch (error) {
+    globalThis.postMessage({
+      id,
+      error: error instanceof Error ? error.message : String(error),
+    });
+  }
+}
 globalThis.onmessage = async (
-  event: MessageEvent<{ id: number; all: boolean; input: Input }>,
+  event: MessageEvent<
+    | { id: number; suggest: string }
+    | { id: number; suggest?: undefined; all: boolean; input: Input }
+  >,
 ) => {
+  if (event.data.suggest !== undefined)
+    return suggest(event.data.id, event.data.suggest);
   const { id, all, input } = event.data;
   if (busy) {
     globalThis.postMessage({
