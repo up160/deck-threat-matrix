@@ -5,6 +5,13 @@ const REFRESH_PAUSE = 5 * 60000;
 /** How long (ms) to wait for an answer: less when saved cards can stand in. */
 const PATIENCE = 20000,
   PATIENCE_WITH_SAVED = 8000;
+/**
+ * Least time (ms) from the start of one request to the start of the next, from
+ * https://scryfall.com/docs/api/rate-limits: two a second for looking cards up,
+ * ten a second for anything not listed there, such as autocomplete.
+ */
+const LOOKUP_GAP = 500,
+  OTHER_GAP = 100;
 export class CardServiceError extends Error {}
 export function normalise(raw: Record<string, unknown>): CardData {
   return {
@@ -42,7 +49,8 @@ const lookupName = (name: string, old: CardData | null) =>
 const sleep = (ms: number) => new Promise((resolve) => setTimeout(resolve, ms));
 export class ScryfallClient implements CardProvider {
   private cooldownUntil = 0;
-  private lastRequest = 0;
+  /** Settles when the next request may start. */
+  private turn: Promise<unknown> = Promise.resolve();
   private refreshPausedUntil = 0;
   /**
    * The card cache. For a few minutes after a failed lookup, a card that is due
@@ -69,62 +77,89 @@ export class ScryfallClient implements CardProvider {
     this.refreshPausedUntil = Date.now() + REFRESH_PAUSE;
     return new CardServiceError(message);
   }
+  /**
+   * Runs one request at a time, in the order asked for. The next waits until
+   * this one has finished and its gap has passed.
+   */
+  private inTurn<T>(gap: number, send: () => Promise<T>): Promise<T> {
+    const result = this.turn.then(send);
+    this.turn = this.turn.then(() => Promise.allSettled([result, sleep(gap)]));
+    return result;
+  }
   private async request(
     method: string,
     endpoint: string,
     body?: unknown,
     patience = PATIENCE,
-  ): Promise<Response> {
-    if (Date.now() < this.cooldownUntil)
-      throw this.failed(
-        "Scryfall rate limit cooldown is active. Try again later; cached cards still work.",
-      );
+  ): Promise<{ status: number; text: string }> {
+    const gap = endpoint.startsWith("/cards/autocomplete")
+      ? OTHER_GAP
+      : LOOKUP_GAP;
     for (let attempt = 0; attempt < 3; attempt++) {
-      await sleep(Math.max(0, 200 - (Date.now() - this.lastRequest)));
-      this.lastRequest = Date.now();
-      let response: Response;
-      const controller = new AbortController();
-      // Left running after the headers arrive, so it also covers the body.
-      const timeout = setTimeout(() => controller.abort(), patience);
-      try {
-        response = await this.fetcher("https://api.scryfall.com" + endpoint, {
-          method,
-          headers: {
-            Accept: "application/json",
-            ...(body ? { "Content-Type": "application/json" } : {}),
-          },
-          ...(body ? { body: JSON.stringify(body) } : {}),
-          credentials: "omit",
-          referrerPolicy: "no-referrer",
-          signal: controller.signal,
-        });
-      } catch (error) {
-        clearTimeout(timeout);
-        const detail = error instanceof Error ? error.message : String(error);
-        throw this.failed(
-          `Scryfall could not be reached (${detail}); cached cards still work.`,
-        );
-      }
-      if (response.status === 429) {
-        const header = response.headers.get("Retry-After");
-        const seconds =
-          header && Number.isFinite(Number(header))
-            ? Number(header)
-            : header
-              ? Math.max(0, (Date.parse(header) - Date.now()) / 1000)
-              : 60;
-        const delay = Math.max(30, Number.isFinite(seconds) ? seconds : 60);
-        this.cooldownUntil = Date.now() + delay * 1000;
-        throw this.failed(
-          `Scryfall rate limited this lookup. Wait at least ${Math.ceil(delay)} seconds before retrying; cached cards still work.`,
-        );
-      }
-      if (response.status < 500) return response;
+      const answer = await this.inTurn(gap, () =>
+        this.send(method, endpoint, body, patience),
+      );
+      if (answer.status < 500) return answer;
       await sleep((1 + attempt) * 1000);
     }
     throw this.failed(
       "Scryfall is temporarily unavailable; this is not an unknown-card result.",
     );
+  }
+  /** Sends one request and reads the whole answer, unless told to wait. */
+  private async send(
+    method: string,
+    endpoint: string,
+    body: unknown,
+    patience: number,
+  ): Promise<{ status: number; text: string }> {
+    // Checked here because the refusal may have come while this one waited.
+    const left = Math.ceil((this.cooldownUntil - Date.now()) / 1000);
+    if (left > 0)
+      throw this.failed(
+        `Scryfall rate limit cooldown is active. Try again in ${left} ${left === 1 ? "second" : "seconds"}; cached cards still work.`,
+      );
+    let response: Response, text: string;
+    const controller = new AbortController();
+    // Left running after the headers arrive, so it also covers the body.
+    const timeout = setTimeout(() => controller.abort(), patience);
+    try {
+      response = await this.fetcher("https://api.scryfall.com" + endpoint, {
+        method,
+        headers: {
+          Accept: "application/json",
+          ...(body ? { "Content-Type": "application/json" } : {}),
+        },
+        ...(body ? { body: JSON.stringify(body) } : {}),
+        credentials: "omit",
+        referrerPolicy: "no-referrer",
+        signal: controller.signal,
+      });
+      // A refusal counts even if the rest of it never arrives.
+      text = response.status === 429 ? "" : await response.text();
+    } catch (error) {
+      const detail = error instanceof Error ? error.message : String(error);
+      throw this.failed(
+        `Scryfall could not be reached (${detail}); cached cards still work.`,
+      );
+    } finally {
+      clearTimeout(timeout);
+    }
+    if (response.status === 429) {
+      const header = response.headers.get("Retry-After");
+      const seconds =
+        header && Number.isFinite(Number(header))
+          ? Number(header)
+          : header
+            ? Math.max(0, (Date.parse(header) - Date.now()) / 1000)
+            : 60;
+      const delay = Math.max(30, Number.isFinite(seconds) ? seconds : 60);
+      this.cooldownUntil = Date.now() + delay * 1000;
+      throw this.failed(
+        `Scryfall rate limited this lookup. Wait at least ${Math.ceil(delay)} seconds before retrying; cached cards still work.`,
+      );
+    }
+    return { status: response.status, text };
   }
   /**
    * Looks up the names that aren't cached and those whose cached card is due a
@@ -177,7 +212,7 @@ export class ScryfallClient implements CardProvider {
       );
     let data: { data?: Record<string, unknown>[] };
     try {
-      data = await response.json();
+      data = JSON.parse(response.text);
     } catch {
       throw this.failed(
         "Scryfall returned unreadable data; cached cards still work.",
@@ -220,7 +255,7 @@ export class ScryfallClient implements CardProvider {
       if (response.status !== 200) continue;
       let data: unknown;
       try {
-        data = await response.json();
+        data = JSON.parse(response.text);
       } catch {
         throw new CardServiceError("Scryfall returned unreadable data.");
       }
@@ -274,7 +309,7 @@ export class ScryfallClient implements CardProvider {
         );
       try {
         const card: DatedCard = {
-          ...normalise(await response.json()),
+          ...normalise(JSON.parse(response.text)),
           captured: Date.now(),
         };
         return [card, mode];

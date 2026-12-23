@@ -1,5 +1,4 @@
 import { BrowserStore } from "./storage";
-import { ScryfallClient } from "./scryfall";
 import { validateDeck } from "./backup";
 import { parseDraft } from "../draft";
 import type { SeenDeck } from "../deckIdentity";
@@ -11,14 +10,17 @@ import {
   validateProfile,
 } from "../profiles";
 const store = new BrowserStore();
-let suggestions: ScryfallClient | undefined;
 let worker: Worker | undefined;
 let nextId = 0;
 const pending = new Map<
   number,
   { resolve: (value: unknown) => void; reject: (reason: Error) => void }
 >();
-function analyse(input: unknown, all: boolean): Promise<unknown> {
+/**
+ * Runs a job in the worker. Everything that asks Scryfall goes there, so that
+ * one client keeps to its limits.
+ */
+function inWorker(job: Record<string, unknown>): Promise<unknown> {
   if (!worker) {
     worker = new Worker(new URL("./analysisWorker.ts", import.meta.url), {
       type: "module",
@@ -46,7 +48,7 @@ function analyse(input: unknown, all: boolean): Promise<unknown> {
   const id = ++nextId;
   return new Promise((resolve, reject) => {
     pending.set(id, { resolve, reject });
-    worker!.postMessage({ id, input, all });
+    worker!.postMessage({ ...job, id });
   });
 }
 // Preserve the existing UI's service contract while removing all HTTP /api calls.
@@ -141,11 +143,10 @@ export async function api<T>(
       result = await store.save({ ...validateDeck(body), id });
     else throw new Error("Unsupported library operation.");
   } else if (path === "/suggest" && verb === "POST") {
-    suggestions ??= new ScryfallClient(store);
     const name = String((body as { name?: unknown } | undefined)?.name ?? "");
-    result = await suggestions.suggest(name);
+    result = await inWorker({ suggest: name });
   } else if (path === "/analyse" || path === "/analyse-all")
-    result = await analyse(body, path === "/analyse-all");
+    result = await inWorker({ input: body, all: path === "/analyse-all" });
   else throw new Error("Unknown local application operation.");
   return result as T;
 }
